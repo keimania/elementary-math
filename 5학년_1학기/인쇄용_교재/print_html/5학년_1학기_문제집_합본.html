@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>초등학교 5학년 1학기 수학 연습 문제집 합본</title>
+  <style>/* A4 인쇄용 정식 교재 스타일 */
+@page {
+  size: A4 portrait;
+  margin: 17mm 14mm 18mm 14mm;
+  @top-left {
+    content: "초등 5학년 1학기 수학 · 연습 문제집 합본";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "2022 개정 교육과정";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-center {
+    content: "— " counter(page) " / " counter(pages) " —";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 9pt;
+    color: #475569;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Hancom Gothic", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 10pt;
+  line-height: 1.64;
+}
+
+/* 합본 교재 표지 (출판 교재 에디토리얼 디자인) */
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 24mm 20mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-left: 14mm solid #059669;
+  break-after: page;
+}
+.cover-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.book-cover > *:not(.cover-art-bg) { position: relative; z-index: 1; }
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-grade-emblem {
+  font-size: 26pt;
+  font-weight: 900;
+  color: #059669;
+  opacity: 0.9;
+  letter-spacing: -0.02em;
+}
+.cover-tag {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  padding: 5pt 14pt;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.cover-main { margin-top: 28mm; }
+.cover-sub {
+  font-family: "KoPubBatangBold", "Hancom Gothic", serif;
+  font-size: 16pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 8pt;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #059669;
+  margin: 0 0 14pt;
+  letter-spacing: -0.02em;
+}
+.cover-desc {
+  font-size: 11.8pt;
+  color: #334155;
+  max-width: 145mm;
+  line-height: 1.72;
+}
+.cover-info-box {
+  margin-top: 24mm;
+  border: 1.6pt solid #059669;
+  border-radius: 10pt;
+  padding: 14pt 18pt;
+  background: rgba(255, 255, 255, 0.94);
+}
+.cover-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6.5pt 0;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  font-size: 10.8pt;
+}
+.cover-info-row:last-child { border-bottom: 0; }
+.cover-footer {
+  font-family: "KoPubBatangMedium", "Hancom Gothic", serif;
+  font-size: 9.2pt;
+  color: #64748b;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 9pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 차례 페이지 */
+.book-toc {
+  break-after: page;
+  padding-top: 4mm;
+}
+.book-toc h1 {
+  font-size: 20pt;
+  color: #059669;
+  border-bottom: 2.5pt solid #059669;
+  padding-bottom: 6pt;
+  margin: 0 0 14pt;
+}
+.toc-book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10pt 12pt;
+  margin-bottom: 8pt;
+  border: 1pt solid #cbd5e1;
+  border-left: 5pt solid #059669;
+  border-radius: 6pt;
+  background: #ffffff;
+}
+.toc-unit-title { font-size: 12pt; font-weight: 800; color: #1e293b; }
+.toc-unit-code { font-size: 9pt; color: #64748b; font-family: "Consolas", monospace; }
+
+/* 단원 시작 구분 */
+.unit-chapter {
+  break-before: page;
+}
+.unit-chapter.first-single {
+  break-before: auto;
+}
+
+/* 본문 타이포그래피 & 챕터 배너 */
+.chapter-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin: 0 0 10pt;
+  padding: 7pt 10pt;
+  background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 78%);
+  border: 1.1pt solid #cbd5e1;
+  border-left: 5.5pt solid #059669;
+  border-radius: 8pt;
+  break-after: avoid;
+}
+.chapter-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38pt;
+  height: 38pt;
+  border-radius: 7pt;
+  background: #059669;
+  color: #ffffff;
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+.chapter-num-lbl { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; }
+.chapter-num-val { font-size: 14.5pt; font-weight: 900; }
+.chapter-h1 {
+  font-size: 16pt !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  font-size: 17pt;
+  line-height: 1.3;
+  color: #059669;
+  border-bottom: 2.2pt solid #059669;
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+}
+h2 {
+  font-size: 12pt;
+  color: #111827;
+  background: #ecfdf5;
+  border-left: 4pt solid #059669;
+  padding: 3.5pt 8pt;
+  margin: 12pt 0 6pt;
+  border-radius: 0 5pt 5pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.8pt;
+  color: #059669;
+  margin: 10pt 0 4.5pt;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10pt;
+  margin: 7pt 0 3.5pt;
+  break-after: avoid;
+}
+h4.warn-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 0.8pt solid #fca5a5;
+  font-size: 9.2pt;
+}
+h4.check-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 0.8pt solid #6ee7b7;
+  font-size: 9.2pt;
+}
+p { margin: 3.5pt 0 5.5pt; }
+ul, ol { margin: 3.5pt 0 6pt; padding-left: 17pt; }
+li { margin: 1.8pt 0; }
+hr { border: 0; border-top: 0.7pt dashed #cbd5e1; margin: 9pt 0; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 6.5pt 9.5pt;
+  background: #ecfdf5;
+  border-left: 3.5pt solid #059669;
+  border-radius: 0 6pt 6pt 0;
+  break-inside: avoid;
+}
+blockquote.box-rule {
+  background: #ffffff;
+  border: 1.4pt solid #059669;
+  border-left-width: 5pt;
+  border-radius: 7pt;
+}
+blockquote.box-guide {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-left: 3pt solid #64748b;
+  border-radius: 5pt;
+  font-size: 8.8pt;
+  color: #475569;
+}
+blockquote.box-tip {
+  background: #fffbeb;
+  border: 0.9pt solid #fcd34d;
+  border-left: 4pt solid #d97706;
+  border-radius: 6pt;
+}
+blockquote p { margin: 2pt 0; }
+
+.figure-box {
+  margin: 6pt 0 8pt;
+  padding: 6pt 8pt 5pt;
+  background: #fcfdff;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 7pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-box svg { max-width: 100%; height: auto; display: inline-block; }
+.figure-box figcaption {
+  margin-top: 3.5pt;
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.prob-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5pt;
+  margin: 5pt 0;
+}
+.prob-grid-2col .problem-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 28mm;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3pt;
+  font-size: 9.2pt;
+}
+pre {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 7pt 9pt;
+  margin: 6pt 0;
+  line-height: 1.45;
+  overflow: hidden;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  font-size: 8.9pt;
+}
+
+.table-wrap { margin: 7pt 0; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+}
+th, td {
+  border: 0.7pt solid #94a3b8;
+  padding: 4.5pt 6pt;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #ecfdf5;
+  font-weight: 700;
+}
+
+details {
+  margin: 6pt 0 9pt;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 0 8pt 5pt;
+  break-inside: avoid;
+}
+summary {
+  font-weight: 700;
+  color: #059669;
+  padding: 4pt 0;
+  list-style: none;
+}
+
+/* 수식 */
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 600;
+  gap: 0.07em;
+  line-height: 1.15;
+}
+.math-inline sup, .math-display sup {
+  align-self: flex-start;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  top: -0.22em;
+}
+.math-inline sub, .math-display sub {
+  align-self: flex-end;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  bottom: -0.18em;
+}
+.math-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  margin: 6pt 0;
+  padding: 5pt 8pt;
+  background: #f8fafc;
+  border: 0.6pt solid #e2e8f0;
+  border-radius: 6pt;
+  font-size: 11pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.math-mixed { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: middle; }
+.mwhole { font-size: 1.04em; }
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.mnum { padding: 0 0.22em 0.06em; border-bottom: 1.1pt solid #111827; text-align: center; }
+.mden { padding: 0.06em 0.22em 0; text-align: center; }
+.mop { padding: 0 0.15em; }
+.mtext { font-weight: 600; }
+.msym { font-size: 1.04em; padding: 0 0.05em; }
+.mparen-big { font-size: 1.3em; font-weight: 400; padding: 0 0.06em; }
+.mspace-thin { display: inline-block; width: 0.2em; }
+.mspace-med { display: inline-block; width: 0.36em; }
+.mspace-quad { display: inline-block; width: 0.9em; }
+.mspace-qquad { display: inline-block; width: 1.8em; }
+
+/* 문제집 전용 인쇄 카드 */
+.worksheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6pt 12pt;
+  padding: 7pt 10pt;
+  margin: 6pt 0 10pt;
+  border: 1.2pt solid #64748b;
+  border-radius: 6pt;
+  background: #f8fafc;
+  font-size: 9.5pt;
+}
+.problem-card {
+  border: 0.9pt solid #cbd5e1;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin: 7pt 0;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.problem-card.essay {
+  border-color: #059669;
+}
+.prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
+.prob-num {
+  display: inline-block;
+  min-width: 19pt;
+  text-align: center;
+  padding: 1pt 4pt;
+  margin-right: 5pt;
+  border-radius: 4pt;
+  background: #059669;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9pt;
+}
+.prob-expr { text-align: center; margin: 4pt 0; font-size: 10.5pt; }
+.svg-box {
+  display: flex;
+  justify-content: center;
+  margin: 5pt 0;
+  padding: 4pt;
+  break-inside: avoid;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+.work-space {
+  margin: 5pt 0;
+  padding: 4pt 7pt;
+  border: 0.8pt dashed #94a3b8;
+  border-radius: 5pt;
+  color: #64748b;
+  font-size: 8.5pt;
+}
+.work-space.small { min-height: 20mm; }
+.work-space.large {
+  min-height: 44mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 7.8mm,
+    #e2e8f0 8.1mm
+  );
+}
+.answer-line {
+  margin-top: 4pt;
+  text-align: right;
+  font-weight: 700;
+  font-size: 9.8pt;
+}
+</style>
+</head>
+<body>
+  <section class="book-cover">
+    <svg class="cover-art-bg" viewBox="0 0 595 842" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.1" fill="#059669" opacity="0.14"/>
+        </pattern>
+      </defs>
+      <rect width="595" height="842" fill="url(#dotGrid)"/>
+      <circle cx="525" cy="145" r="165" fill="#ecfdf5"/>
+      <circle cx="525" cy="145" r="118" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="7 5" opacity="0.26"/>
+      <polygon points="410,670 570,560 570,780" fill="#ecfdf5" opacity="0.9"/>
+      <polygon points="455,675 555,606 555,744" fill="none" stroke="#059669" stroke-width="2" opacity="0.25"/>
+      <text x="530" y="760" text-anchor="end" font-size="112" font-weight="900" fill="#059669" opacity="0.08">5-1</text>
+    </svg>
+    <div>
+      <div class="cover-top-row">
+        <span class="cover-tag">2022 개정 교육과정 · A4 정식 인쇄 교재</span>
+        <span class="cover-grade-emblem">5-1</span>
+      </div>
+      <div class="cover-main">
+        <p class="cover-sub">초등학교 5학년 1학기 수학</p>
+        <h1 class="cover-title" style="border:0; padding:0;">연습 문제집</h1>
+        <p class="cover-desc">기초 다지기(32점) · 응용 키우기(36점) · 서술형 도전하기(32점) 3단계 연습 문제집</p>
+      </div>
+      <div class="cover-info-box">
+        <div class="cover-info-row"><strong>학습자 이름</strong><span>__________________________</span></div>
+        <div class="cover-info-row"><strong>학습 기간</strong><span>202__년 __월 __일 ~ 202__년 __월 __일</span></div>
+        <div class="cover-info-row"><strong>수록 단원</strong><span>1단원 ~ 6단원 (총 6개 단원)</span></div>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>대한민국 2022 개정 수학과 교육과정(교육부 고시 제2022-33호)</span>
+      <span>자기주도 학습 교재 시리즈</span>
+    </div>
+  </section>
+
+  <section class="book-toc">
+    <h1>차례 (5학년 1학기 연습 문제집)</h1>
+    <ul class="toc-book-list">
+      <li><span class="toc-unit-title">1단원. 자연수의 혼합 계산</span><span class="toc-unit-code">[6수01-01]</span></li>
+<li><span class="toc-unit-title">2단원. 약수와 배수</span><span class="toc-unit-code">[6수01-04] · [6수01-05]</span></li>
+<li><span class="toc-unit-title">3단원. 규칙과 대응</span><span class="toc-unit-code">[6수02-01]</span></li>
+<li><span class="toc-unit-title">4단원. 약분과 통분</span><span class="toc-unit-code">[6수01-06] · [6수01-07]</span></li>
+<li><span class="toc-unit-title">5단원. 분수의 덧셈과 뺄셈</span><span class="toc-unit-code">[6수01-08]</span></li>
+<li><span class="toc-unit-title">6단원. 다각형의 둘레와 넓이</span><span class="toc-unit-code">[6수03-11] · [6수03-14]</span></li>
+    </ul>
+  </section>
+
+  <section id="unit-01" class="unit-chapter">
+<div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">01</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 자연수의 혼합 계산</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 1단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li>혼합 계산 황금 순서: <strong>① 괄호 <code>( )</code> 안 → ② 곱셈(<code>×</code>)·나눗셈(<code>÷</code>) 왼쪽부터 → ③ 덧셈(<code>+</code>)·뺄셈(<code>-</code>) 왼쪽부터</strong></li>
+<li>눈으로만 암산하지 말고, <strong>한 줄에 하나씩</strong> 식을 내려 쓰며 차근차근 풀어 보세요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="prob-grid-2col">
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">34<span class="mop">−</span>16<span class="mop">+</span>19</div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">52<span class="mop">−</span>(18<span class="mop">+</span>14)</div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">48<span class="mop">÷</span>6<span class="mop">×</span>4</div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">72<span class="mop">÷</span>(3<span class="mop">×</span>4)</div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">15<span class="mop">+</span>6<span class="mop">×</span>7</div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">45<span class="mop">−</span>32<span class="mop">÷</span>4<span class="mop">+</span>9</div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">(18<span class="mop">+</span>12)<span class="mop">÷</span>5<span class="mop">×</span>3</div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 다음 식의 계산 순서를 차례대로 쓰고, 답을 구하세요.</p>
+<p class="prob-expr"><div class="math-display">60<span class="mop">−</span>(14<span class="mop">+</span>6)<span class="mop">×</span>2<span class="mop">+</span>12<span class="mop">÷</span>3</div></p>
+<div class="work-space small">계산 순서와 풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> 두 식 <strong>가</strong>와 <strong>나</strong>의 계산 결과를 각각 구하고, 더 큰 식의 기호와 두 결과의 차를 구하세요.</p>
+<ul>
+<li><strong>가:</strong> <span class="math-inline">42<span class="mop">−</span>18<span class="mop">÷</span>3<span class="mop">×</span>2</span></li>
+<li><strong>나:</strong> <span class="math-inline">(42<span class="mop">−</span>18)<span class="mop">÷</span>3<span class="mop">×</span>2</span></li>
+</ul>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">더 큰 식: ________    두 결과의 차: ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 다음 식이 옳게 되도록 알맞은 곳에 괄호 <code>( )</code>를 그려 넣으세요.</p>
+<p class="prob-expr"><div class="math-display">24<span class="mop">−</span>12<span class="mop">÷</span>4<span class="mop">+</span>2<span class="mop">=</span>5</div></p>
+<div class="answer-line">괄호를 넣은 식: ____________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> <span class="math-inline"><span class="msym">□</span></span> 안에 알맞은 수를 구하세요.</p>
+<p class="prob-expr"><div class="math-display">50<span class="mop">−</span><span class="msym">□</span><span class="mop">×</span>4<span class="mop">+</span>6<span class="mop">=</span>28</div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 서연이가 문구점에서 1권에 1,200원인 공책 3권과 1자루에 600원인 연필 4자루를 사고 10,000원을 냈습니다. 거스름돈은 얼마인지 <strong>하나의 식</strong>으로 나타내고 구하세요.</p>
+<div class="work-space small">식:</div>
+<div class="answer-line">답: ________________ 원</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 다음 중 괄호를 <strong>없애도 계산 결과가 바뀌지 않는 식</strong>을 모두 찾아 기호를 쓰세요.</p>
+<ul>
+<li><strong>ㄱ.</strong> <span class="math-inline">(18<span class="mop">+</span>6)<span class="mop">×</span>3</span></li>
+<li><strong>ㄴ.</strong> <span class="math-inline">45<span class="mop">−</span>(7<span class="mop">×</span>5)</span></li>
+<li><strong>ㄷ.</strong> <span class="math-inline">36<span class="mop">÷</span>(4<span class="mop">×</span>3)</span></li>
+<li><strong>ㄹ.</strong> <span class="math-inline">(24<span class="mop">÷</span>6)<span class="mop">+</span>15</span></li>
+</ul>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 어느 놀이공원의 입장료는 어른 1명에 12,000원, 어린이 1명에 8,000원입니다. 어른 2명과 어린이 3명이 입장하고 5,000원 할인 쿠폰 1장을 사용했습니다. 실제로 낸 금액을 <strong>하나의 식</strong>으로 쓰고 계산하세요.</p>
+<div class="work-space small">식:</div>
+<div class="answer-line">답: ________________ 원</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 민준이가 <span class="math-inline">40<span class="mop">−</span>12<span class="mop">+</span>8<span class="mop">×</span>2</span>를 아래와 같이 계산했습니다. 민준이의 풀이에서 잘못된 이유를 설명하고, 바르게 계산한 풀이 과정과 답을 쓰세요.</p>
+<blockquote>
+<strong>민준이의 풀이:</strong> "먼저 <span class="math-inline">12<span class="mop">+</span>8<span class="mop">=</span>20</span>을 계산하고, <span class="math-inline">20<span class="mop">×</span>2<span class="mop">=</span>40</span>을 한 다음, <span class="math-inline">40<span class="mop">−</span>40<span class="mop">=</span>0</span>이야!"
+</blockquote>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">바른 답: ________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 감귤 68개가 있었습니다. 가족이 12개를 먹고, 남은 감귤을 4상자에 똑같이 나누어 담았습니다. 이 중 1상자에서 이웃에게 5개를 나누어 주었다면, 그 상자에 남은 감귤은 몇 개인지 <strong>하나의 식</strong>으로 세우고 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________ 개</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 두 식 <span class="math-inline">36<span class="mop">÷</span>6<span class="mop">+</span>3</span>과 <span class="math-inline">36<span class="mop">÷</span>(6<span class="mop">+</span>3)</span>의 계산 결과를 각각 구하고, 괄호 <code>( )</code>가 계산 결과에 어떤 차이를 만드는지 이유와 함께 설명하세요.</p>
+<div class="work-space large">풀이 과정 및 설명:</div>
+<div class="answer-line">두 결과의 차: ________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 연필 1다스(12자루)의 가격은 6,000원이고, 지우개 1개의 가격은 700원입니다. 지아가 연필 <strong>5자루</strong>와 지우개 <strong>3개</strong>를 샀을 때, 지아가 내야 할 총 금액을 <strong>하나의 식</strong>으로 세우고 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________ 원</div>
+</div>
+
+</section>
+<section id="unit-02" class="unit-chapter">
+<div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">02</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 약수와 배수</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 2단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li><strong>공약수</strong>는 <strong>최대공약수의 약수</strong>, <strong>공배수</strong>는 <strong>최소공배수의 배수</strong>와 같습니다!</li>
+<li><code>ㄴ</code>자 나눗셈에서 <strong>최대공약수</strong>는 왼쪽(<code>│</code>)만 곱하고, <strong>최소공배수</strong>는 <strong><code>ㄴ</code> 전체</strong>를 곱해요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> <span class="math-inline">20</span>의 약수를 모두 구하세요.</p>
+<div class="answer-line">답: ________________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> <span class="math-inline">8</span>의 배수를 가장 작은 수부터 <span class="math-inline">5</span>개 쓰세요.</p>
+<div class="answer-line">답: ________________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 곱셈식 <span class="math-inline">35<span class="mop">=</span>5<span class="mop">×</span>7</span>을 보고, 빈칸에 <strong>약수</strong> 또는 <strong>배수</strong>를 알맞게 쓰세요.</p>
+<ul>
+<li><span class="math-inline">35</span>는 <span class="math-inline">5</span>와 <span class="math-inline">7</span>의 (          )입니다.</li>
+<li><span class="math-inline">5</span>와 <span class="math-inline">7</span>은 <span class="math-inline">35</span>의 (          )입니다.</li>
+</ul>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> <span class="math-inline">18</span>과 <span class="math-inline">24</span>의 공약수를 모두 쓰고, 최대공약수를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">공약수: __________________    최대공약수: ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> <span class="math-inline">6</span>과 <span class="math-inline">9</span>의 최소공배수를 구하고, 공배수를 가장 작은 수부터 <span class="math-inline">3</span>개 쓰세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">최소공배수: ________    공배수 3개: __________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 공약수로 나누는 방법(<code>ㄴ</code>자 나눗셈)을 이용해 <span class="math-inline">24</span>와 <span class="math-inline">36</span>의 최대공약수와 최소공배수를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">최대공약수: ________    최소공배수: ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> <span class="math-inline">20</span>보다 크고 <span class="math-inline">50</span>보다 작은 <span class="math-inline">9</span>의 배수를 모두 구하세요.</p>
+<div class="answer-line">답: ________________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> <span class="math-inline">30</span>을 여러 수의 곱으로 나타냈습니다. <span class="math-inline"><span class="msym">□</span></span> 안에 알맞은 수를 넣으세요.</p>
+<p class="prob-expr"><div class="math-display">30<span class="mop">=</span>2<span class="mop">×</span><span class="msym">□</span><span class="mop">×</span>5</div></p>
+<div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> 어떤 두 수의 최대공약수가 <span class="math-inline">16</span>입니다. 이 두 수의 공약수는 모두 몇 개인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ 개</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 어떤 두 수의 최소공배수가 <span class="math-inline">14</span>입니다. 이 두 수의 공배수 중에서 <span class="math-inline">100</span>에 가장 가까운 수를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> <span class="math-inline">32</span>의 약수이면서 <span class="math-inline">4</span>의 배수인 수를 모두 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 두 자연수 <span class="math-inline">28</span>과 <span class="math-inline"><span class="msym">□</span></span>의 최대공약수는 <span class="math-inline">7</span>이고, 최소공배수는 <span class="math-inline">84</span>입니다. <span class="math-inline"><span class="msym">□</span></span> 안에 알맞은 수를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="7로 28과 네모를 나눈 몫이 4와 세모인 ㄴ자 나눗셈" height="86" role="img" viewbox="0 0 210 92" width="195">
+<polyline fill="none" points="56,14 56,50 184,50" stroke="#1e293b" stroke-width="2.2"></polyline>
+<g font-size="18" font-weight="bold" text-anchor="middle">
+<text fill="#059669" x="32" y="39">7</text>
+<text fill="#1e293b" x="94" y="39">28</text>
+<text fill="#2563eb" x="152" y="39">□</text>
+<text fill="#1e293b" x="94" y="76">4</text>
+<text fill="#2563eb" x="152" y="76">△</text>
+</g>
+</svg>
+</div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 초콜릿 <span class="math-inline">36</span>개와 사탕 <span class="math-inline">48</span>개를 <strong>가능한 한 많은</strong> 친구에게 남김없이 똑같이 나누어 주려고 합니다. 몇 명에게 나누어 줄 수 있고, 친구 한 명이 받는 초콜릿과 사탕은 각각 몇 개인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">친구: ______ 명 / 한 명당 초콜릿: ____ 개, 사탕: ____ 개</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 버스 정류장에서 A 버스는 <span class="math-inline">8</span>분마다, B 버스는 <span class="math-inline">12</span>분마다 출발합니다. 오전 9시에 두 버스가 동시에 출발했다면, 처음으로 다시 동시에 출발하는 시각은 오전 몇 시 몇 분인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: 오전 ____ 시 ____ 분</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 수호가 "두 수의 공배수 중 가장 큰 수를 최대공배수라고 부르면 돼!"라고 말했습니다. 수호의 말이 왜 잘못되었는지 이유를 쓰고, 대신 두 수의 공배수와 최소공배수 사이에는 어떤 관계가 있는지 설명하세요.</p>
+<div class="work-space large">설명:</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 가로가 <span class="math-inline">42<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">30<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직사각형 도화지를 남는 부분 없이 <strong>가장 큰 똑같은 정사각형</strong> 여러 장으로 자르려고 합니다. 정사각형의 한 변의 길이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>이고, 만들어지는 정사각형은 모두 몇 장인지 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">한 변의 길이: ________ cm    정사각형 수: ________ 장</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 가로가 <span class="math-inline">15<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직사각형 타일을 겹치지 않게 이어 붙여 <strong>가장 작은 정사각형</strong>을 만들려고 합니다. 완성된 정사각형의 한 변의 길이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>이고, 필요한 타일은 모두 몇 장인지 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">한 변의 길이: ________ cm    필요한 타일: ________ 장</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 상자에 들어 있는 사탕을 <span class="math-inline">6</span>명에게 똑같이 나누어 주어도 <span class="math-inline">2</span>개가 남고, <span class="math-inline">9</span>명에게 똑같이 나누어 주어도 <span class="math-inline">2</span>개가 남습니다. 상자 안의 사탕이 <span class="math-inline">30</span>개보다 많고 <span class="math-inline">50</span>개보다 적다면, 사탕은 모두 몇 개인지 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________ 개</div>
+</div>
+
+</section>
+<section id="unit-03" class="unit-chapter">
+<div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">03</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 규칙과 대응</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 3단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li>표를 볼 때는 가로 변화보다 <strong>위아래 세로 짝꿍</strong> 사이의 규칙을 찾으세요!</li>
+<li>기호(<code>□</code>, <code>△</code>)로 식을 세운 뒤에는 <strong><code>□ = 1</code>이나 표의 숫자를 직접 넣어 맞는지 꼭 검산</strong>해 보세요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 다음 중 두 양 사이에 <strong>일정한 대응 관계가 있는 것</strong>을 모두 찾아 기호를 쓰세요.</p>
+<ul>
+<li><strong>ㄱ.</strong> 정삼각형의 수와 변의 수</li>
+<li><strong>ㄴ.</strong> 학생의 키와 좋아하는 음식</li>
+<li><strong>ㄷ.</strong> 형의 나이와 <span class="math-inline">4</span>살 어린 동생의 나이</li>
+<li><strong>ㄹ.</strong> 한 자루에 <span class="math-inline">500</span>원인 연필의 수와 전체 가격</li>
+</ul>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 사각형의 수와 꼭짓점의 수 사이의 표입니다. (가), (나)에 알맞은 수를 쓰세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">사각형의 수 (개)</th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+<th style="text-align:center">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>꼭짓점의 수 (개)</strong></td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">12</td>
+<td style="text-align:center">(가)</td>
+<td style="text-align:center">(나)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="answer-line">답: (가) ________    (나) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 아래 표를 보고 오빠의 나이와 여동생의 나이 사이의 대응 관계를 말로 설명하세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">오빠의 나이 (살)</th>
+<th style="text-align:center">11</th>
+<th style="text-align:center">12</th>
+<th style="text-align:center">13</th>
+<th style="text-align:center">14</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>여동생의 나이 (살)</strong></td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">9</td>
+<td style="text-align:center">10</td>
+</tr>
+</tbody>
+</table></div>
+<div class="answer-line">답: 여동생의 나이는 오빠의 나이보다 ________________________.</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 거미 <span class="math-inline">1</span>마리에는 다리가 <span class="math-inline">8</span>개 있습니다. 거미의 수를 <span class="math-inline"><span class="msym">□</span></span>, 다리의 수를 <span class="math-inline"><span class="msym">△</span></span>이라 할 때, 두 양 사이의 대응 관계를 식으로 <strong>두 가지</strong> 나타내세요.</p>
+<div class="answer-line">답: ① __________________    ② __________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 한 상자에 달걀이 <span class="math-inline">10</span>개씩 들어 있습니다. 상자의 수를 <span class="math-inline"><span class="msym">○</span></span>, 전체 달걀의 수를 <span class="math-inline"><span class="mtext">☆</span></span>라 할 때, 대응식을 쓰고 상자가 <span class="math-inline">7</span>상자일 때 달걀은 몇 개인지 구하세요.</p>
+<div class="answer-line">식: __________________    달걀 수: ________ 개</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 두 양 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이에 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">+</span>7</span>의 관계가 있습니다. 빈칸을 채우세요.</p>
+<ul>
+<li><span class="math-inline"><span class="msym">□</span><span class="mop">=</span>15</span>일 때, <span class="math-inline"><span class="msym">△</span><span class="mop">=</span></span> (        )</li>
+<li><span class="math-inline"><span class="msym">△</span><span class="mop">=</span>30</span>일 때, <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> (        )</li>
+</ul>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 두 양 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이에 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>6</span>의 관계가 있습니다. 빈칸을 채우세요.</p>
+<ul>
+<li><span class="math-inline"><span class="msym">□</span><span class="mop">=</span>9</span>일 때, <span class="math-inline"><span class="msym">△</span><span class="mop">=</span></span> (        )</li>
+<li><span class="math-inline"><span class="msym">△</span><span class="mop">=</span>72</span>일 때, <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> (        )</li>
+</ul>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 아래 표에서 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이의 대응 관계를 식으로 나타내세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="math-inline"><span class="msym">□</span></span></th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><span class="math-inline"><span class="msym">△</span></span></strong></td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">8</td>
+</tr>
+</tbody>
+</table></div>
+<div class="answer-line">답: ____________________________</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> <span class="math-inline">1</span>시간은 <span class="math-inline">60</span>분입니다. 시간을 <span class="math-inline"><span class="msym">□</span></span>시간, 분을 <span class="math-inline"><span class="msym">△</span></span>분이라 할 때 대응식을 쓰고, <span class="math-inline"><span class="msym">△</span><span class="mop">=</span>240</span>분일 때 몇 시간인지 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: __________________    답: ________ 시간</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 아래 표에서 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이의 대응 관계를 식으로 나타내고, <span class="math-inline"><span class="msym">□</span><span class="mop">=</span>10</span>일 때 <span class="math-inline"><span class="msym">△</span></span>의 값을 구하세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="math-inline"><span class="msym">□</span></span></th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><span class="math-inline"><span class="msym">△</span></span></strong></td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">14</td>
+</tr>
+</tbody>
+</table></div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: ____________________    <span class="math-inline"><span class="msym">□</span><span class="mop">=</span>10</span>일 때 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span></span> ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> 처음에 <span class="math-inline">3,000</span>원이 들어 있는 저금통에 매일 <span class="math-inline">500</span>원씩 저금하려고 합니다. 지난 날 수를 <span class="math-inline"><span class="msym">□</span></span>일, 저금통에 모인 전체 돈을 <span class="math-inline"><span class="msym">△</span></span>원이라 할 때, 대응식을 쓰고 <span class="math-inline">14</span>일 뒤에 모인 돈을 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: ________________________    14일 뒤: ____________ 원</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 그림과 같이 성냥개비로 정삼각형을 옆으로 이어 붙였습니다. 정삼각형의 수를 <span class="math-inline"><span class="msym">□</span></span>, 성냥개비의 수를 <span class="math-inline"><span class="msym">△</span></span>이라 할 때, 대응식을 쓰고 정삼각형 <span class="math-inline">15</span>개를 만드는 데 필요한 성냥개비 수를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="성냥개비로 이어 붙인 정삼각형 1개, 2개, 3개" height="88" role="img" viewbox="0 0 460 95" width="430">
+<g fill="none" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<polygon points="45,18 20,62 70,62"></polygon>
+<polygon points="155,18 130,62 180,62"></polygon>
+<polygon points="155,18 205,18 180,62"></polygon>
+<polygon points="295,18 270,62 320,62"></polygon>
+<polygon points="295,18 345,18 320,62"></polygon>
+<polygon points="345,18 320,62 370,62"></polygon>
+</g>
+<g fill="#1e293b" font-size="13" text-anchor="middle">
+<text x="45" y="84">1개 (3개)</text>
+<text x="168" y="84">2개 (5개)</text>
+<text x="320" y="84">3개 (7개)</text>
+<text font-size="18" x="415" y="45">…</text>
+</g>
+</svg>
+</div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: ____________________    15개일 때: ________ 개</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 두 양 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이에 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>4<span class="mop">−</span>3</span>의 관계가 있습니다. 아래 표의 빈칸 (가), (나), (다)를 채우세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="math-inline"><span class="msym">□</span></span></th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">5</th>
+<th style="text-align:center">(다)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><span class="math-inline"><span class="msym">△</span></span></strong></td>
+<td style="text-align:center">(가)</td>
+<td style="text-align:center">(나)</td>
+<td style="text-align:center">29</td>
+</tr>
+</tbody>
+</table></div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: (가) ______   (나) ______   (다) ______</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 대응식 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">−</span>5</span>로 나타낼 수 있는 생활 속 상황으로 알맞은 것은 어느 것인가요?</p>
+<ul>
+<li>① 한 봉지에 <span class="math-inline">5</span>개씩 든 사탕 <span class="math-inline"><span class="msym">□</span></span>봉지의 전체 사탕 수 <span class="math-inline"><span class="msym">△</span></span></li>
+<li>② 누나의 나이 <span class="math-inline"><span class="msym">□</span></span>살과 누나보다 <span class="math-inline">5</span>살 어린 동생의 나이 <span class="math-inline"><span class="msym">△</span></span>살</li>
+<li>③ 지우개 가격 <span class="math-inline"><span class="msym">□</span></span>원보다 <span class="math-inline">500</span>원 더 비싼 자의 가격 <span class="math-inline"><span class="msym">△</span></span>원</li>
+<li>④ 사과 <span class="math-inline"><span class="msym">□</span></span>개를 <span class="math-inline">5</span>명에게 똑같이 나누어 줄 때 한 명이 받는 사과 수 <span class="math-inline"><span class="msym">△</span></span></li>
+</ul>
+<div class="answer-line">답: ________________</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 의자 <span class="math-inline">1</span>개에는 다리가 <span class="math-inline">4</span>개 있습니다. 의자의 수를 <span class="math-inline"><span class="msym">□</span></span>, 다리의 수를 <span class="math-inline"><span class="msym">△</span></span>이라고 할 때, 지훈이가 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">÷</span>4</span>라고 식을 썼습니다. 지훈이의 식이 왜 틀렸는지 <strong>숫자를 넣어</strong> 설명하고, 바른 식을 쓰세요.</p>
+<div class="work-space large">설명 및 바른 식:</div>
+<div class="answer-line">바른 식: ________________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 그림처럼 정사각형 탁자 <span class="math-inline">1</span>개에 의자를 사방으로 <span class="math-inline">4</span>개 놓을 수 있습니다. 탁자를 옆으로 나란히 붙이면 맞닿는 면에는 의자를 놓을 수 없습니다. 다음 물음에 풀이 과정과 답을 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="탁자 1개에 의자 4개, 탁자 2개에 의자 6개, 탁자 3개에 의자 8개" height="98" role="img" viewbox="0 0 460 105" width="430">
+<g stroke="#1e293b" stroke-width="2">
+<rect fill="#d1fae5" height="34" width="34" x="35" y="30"></rect>
+<circle cx="52" cy="19" fill="#059669" r="5"></circle><circle cx="52" cy="75" fill="#059669" r="5"></circle>
+<circle cx="24" cy="47" fill="#059669" r="5"></circle><circle cx="80" cy="47" fill="#059669" r="5"></circle>
+<rect fill="#d1fae5" height="34" width="34" x="135" y="30"></rect>
+<rect fill="#d1fae5" height="34" width="34" x="169" y="30"></rect>
+<circle cx="152" cy="19" fill="#059669" r="5"></circle><circle cx="186" cy="19" fill="#059669" r="5"></circle>
+<circle cx="152" cy="75" fill="#059669" r="5"></circle><circle cx="186" cy="75" fill="#059669" r="5"></circle>
+<circle cx="124" cy="47" fill="#059669" r="5"></circle><circle cx="214" cy="47" fill="#059669" r="5"></circle>
+<rect fill="#d1fae5" height="34" width="34" x="275" y="30"></rect>
+<rect fill="#d1fae5" height="34" width="34" x="309" y="30"></rect>
+<rect fill="#d1fae5" height="34" width="34" x="343" y="30"></rect>
+<circle cx="292" cy="19" fill="#059669" r="5"></circle><circle cx="326" cy="19" fill="#059669" r="5"></circle><circle cx="360" cy="19" fill="#059669" r="5"></circle>
+<circle cx="292" cy="75" fill="#059669" r="5"></circle><circle cx="326" cy="75" fill="#059669" r="5"></circle><circle cx="360" cy="75" fill="#059669" r="5"></circle>
+<circle cx="264" cy="47" fill="#059669" r="5"></circle><circle cx="388" cy="47" fill="#059669" r="5"></circle>
+</g>
+<g fill="#1e293b" font-size="12.5" text-anchor="middle">
+<text x="52" y="98">탁자 1개 → 의자 4개</text>
+<text x="169" y="98">탁자 2개 → 의자 6개</text>
+<text x="326" y="98">탁자 3개 → 의자 8개</text>
+</g>
+</svg>
+</div>
+<p>(1) 탁자의 수를 <span class="math-inline"><span class="msym">□</span></span>, 의자의 수를 <span class="math-inline"><span class="msym">△</span></span>이라 할 때 대응 관계를 식으로 나타내세요.<br/>
+(2) 손님 <strong><span class="math-inline">24</span>명</strong>이 모두 앉으려면 탁자는 몇 개가 필요한지 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">(1) 식: ____________________    (2) 필요한 탁자: ________ 개</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> A 놀이공원은 입장료가 없고 놀이기구를 <span class="math-inline">1</span>번 탈 때마다 <span class="math-inline">2,000</span>원입니다. B 놀이공원은 입장료 <span class="math-inline">4,000</span>원을 내고 놀이기구를 <span class="math-inline">1</span>번 탈 때마다 <span class="math-inline">1,000</span>원입니다. 놀이기구 타는 횟수를 <span class="math-inline"><span class="msym">□</span></span>번이라 할 때, 두 놀이공원의 이용 요금 식을 각각 쓰고 놀이기구를 <strong><span class="math-inline">6</span>번</strong> 탄다면 어느 놀이공원이 얼마나 더 저렴한지 구하세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ____ 놀이공원이 ____________ 원 더 저렴함</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 우리 주변에서 대응식 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>5</span>로 나타낼 수 있는 생활 속 상황 <span class="math-inline">1</span>가지를 직접 만들고, <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span>가 무엇을 뜻하는지 쓴 뒤 <span class="math-inline"><span class="msym">□</span><span class="mop">=</span>1,2,3,4</span>일 때의 표를 완성하세요.</p>
+<div class="work-space large">생활 속 상황, 기호의 뜻, 대응표:</div>
+</div>
+
+</section>
+<section id="unit-04" class="unit-chapter">
+<div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">04</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 약분과 통분</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 4단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li>크기가 같은 분수를 만들 때는 분모와 분자에 <strong>0이 아닌 같은 수</strong>를 곱하거나 나눕니다!</li>
+<li><strong>기약분수</strong>는 분모와 분자의 공약수가 <code>1</code>뿐인 분수! 답을 쓰기 전에 한 번 더 약분할 수 있는지 확인하세요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="prob-grid-2col">
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 크기가 같은 분수가 되도록 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 안에 알맞은 수를 넣으세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">3</span><span class="mden">5</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum"><span class="msym">□</span></span><span class="mden">20</span></span>, <span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">18</span><span class="mden">24</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">3</span><span class="mden"><span class="msym">△</span></span></span></div></p>
+<div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________    <span class="math-inline"><span class="msym">△</span><span class="mop">=</span></span> ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 다음 중 <span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span>과 크기가 같은 분수를 <strong>모두</strong> 고르세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">4</span><span class="mden">6</span></span><span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">6</span><span class="mden">8</span></span><span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">10</span><span class="mden">15</span></span><span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">12</span><span class="mden">20</span></span></div></p>
+<div class="answer-line">답: ________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 다음 분수를 <strong>기약분수</strong>로 나타내세요.</p>
+<p class="prob-expr">(1) <span class="math-inline"><span class="mfrac"><span class="mnum">15</span><span class="mden">25</span></span></span>          (2) <span class="math-inline"><span class="mfrac"><span class="mnum">18</span><span class="mden">42</span></span></span></p>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 다음 중 <strong>기약분수</strong>를 모두 찾아 쓰세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">5</span><span class="mden">9</span></span><span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">6</span><span class="mden">15</span></span><span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span><span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">14</span><span class="mden">21</span></span></div></p>
+<div class="answer-line">답: ________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 두 분모의 <strong>곱</strong>을 공통분모로 하여 통분하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mparen-big">(</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span>, <span class="mspace-med"></span><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span><span class="mparen-big">)</span></div></p>
+<div class="answer-line">답: ( ________ , ________ )</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 두 분모의 <strong>최소공배수</strong>를 공통분모로 하여 통분하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mparen-big">(</span><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span>, <span class="mspace-med"></span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span><span class="mparen-big">)</span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ( ________ , ________ )</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 두 분수의 크기를 비교하여 <span class="math-inline"><span class="msym">○</span></span> 안에 <code>&gt;</code>, <code>=</code>, <code>&lt;</code> 중 알맞은 것을 넣으세요.</p>
+<p class="prob-expr">(1) <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span><span class="mspace-med"></span><span class="msym">○</span><span class="mspace-med"></span><span class="mfrac"><span class="mnum">7</span><span class="mden">9</span></span></span>          (2) <span class="math-inline"><span class="mfrac"><span class="mnum">4</span><span class="mden">7</span></span><span class="mspace-med"></span><span class="msym">○</span><span class="mspace-med"></span><span class="mfrac"><span class="mnum">4</span><span class="mden">9</span></span></span></p>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 분수와 소수의 크기를 비교하여 <span class="math-inline"><span class="msym">○</span></span> 안에 <code>&gt;</code>, <code>=</code>, <code>&lt;</code> 중 알맞은 것을 넣으세요.</p>
+<p class="prob-expr">(1) <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">5</span></span><span class="mspace-med"></span><span class="msym">○</span><span class="mspace-med"></span>0.58</span>          (2) <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span><span class="mspace-med"></span><span class="msym">○</span><span class="mspace-med"></span>0.75</span></p>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> 분모와 분자의 합이 <span class="math-inline">35</span>이고, 약분하면 <span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span></span>가 되는 분수를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 세 분수 <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span>, <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span></span>, <span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span>을 <strong>작은 것부터</strong> 차례대로 쓰세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________ , ________ , ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> 분모가 <span class="math-inline">12</span>인 진분수 중에서 <strong>기약분수</strong>를 모두 찾아 쓰세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 다음 식이 참이 되도록 <span class="math-inline"><span class="msym">□</span></span> 안에 들어갈 수 있는 자연수를 모두 구하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">3</span><span class="mden">5</span></span><span class="mop">&lt;</span><span class="mfrac"><span class="mnum"><span class="msym">□</span></span><span class="mden">15</span></span><span class="mop">&lt;</span><span class="mfrac"><span class="mnum">4</span><span class="mden">5</span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 세 수 <span class="math-inline">0.65</span>, <span class="math-inline"><span class="mfrac"><span class="mnum">7</span><span class="mden">10</span></span></span>, <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">5</span></span></span>을 <strong>큰 것부터</strong> 차례대로 쓰세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________ , ________ , ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 같은 크기의 주스 병에서 민지는 <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span></span>병, 서준이는 <span class="math-inline"><span class="mfrac"><span class="mnum">7</span><span class="mden">8</span></span></span>병, 하은이는 <span class="math-inline">0.8</span>병을 마셨습니다. 주스를 <strong>가장 많이 마신 사람</strong>과 <strong>가장 적게 마신 사람</strong>을 각각 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">가장 많이: ________    가장 적게: ________</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 도윤이가 "<span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span>의 분모와 분자에 똑같이 <span class="math-inline">2</span>를 더하면 <span class="math-inline"><span class="mfrac"><span class="mnum">4</span><span class="mden">5</span></span></span>가 되니까 두 분수는 크기가 같아!"라고 말했습니다. 도윤이의 말이 틀린 이유를 <strong>통분을 이용해</strong> 설명하고, 크기가 같은 분수를 만드는 올바른 방법을 쓰세요.</p>
+<div class="work-space large">설명:</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> <span class="math-inline"><span class="mfrac"><span class="mnum">4</span><span class="mden">5</span></span></span>와 <span class="math-inline">0.75</span>의 크기를 아래의 <strong>두 가지 방법</strong>으로 각각 비교하는 풀이 과정을 쓰세요.</p>
+<ul>
+<li><strong>방법 ①</strong> 분수를 소수로 고쳐서 비교하기</li>
+<li><strong>방법 ②</strong> 소수를 분수로 고쳐서 비교하기</li>
+</ul>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">비교 결과: <span class="math-inline"><span class="mfrac"><span class="mnum">4</span><span class="mden">5</span></span></span> (    ) <span class="math-inline">0.75</span></div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 분모와 분자의 차가 <span class="math-inline">12</span>이고, 약분하면 <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span></span>이 되는 분수를 구하려고 합니다. 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span></span>과 <span class="math-inline">0.85</span>의 크기를 비교하려고 합니다. 소수를 분수로 고치는 방법과 분수를 소수로 고치는 방법 중 <strong>어느 방법이 더 편리한지 이유</strong>를 쓰고, 그 방법으로 두 수의 크기를 비교하세요.</p>
+<div class="work-space large">이유와 풀이 과정:</div>
+<div class="answer-line">비교 결과: <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span></span> (    ) <span class="math-inline">0.85</span></div>
+</div>
+
+</section>
+<section id="unit-05" class="unit-chapter">
+<div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">05</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 분수의 덧셈과 뺄셈</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 5단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li><strong>분모가 다르면 반드시 통분!</strong> 절대 분모끼리 더하거나 빼지 마세요!</li>
+<li>계산이 끝난 답은 <strong>가분수면 대분수로, 약분할 수 있으면 기약분수로</strong> 깔끔하게 정리해 주세요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="prob-grid-2col">
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">7</span><span class="mden">8</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">1</span><span class="mden">5</span></span></span></div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 다음을 계산하고 기약분수로 나타내세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span></span></div></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> 다음을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display">5<span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">3</span><span class="mden">8</span></span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 세 분수의 계산을 하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> <span class="math-inline"><span class="msym">□</span></span> 안에 알맞은 분수를 구하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="msym">□</span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">5</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 두 식의 계산 결과를 비교하여 <span class="math-inline"><span class="msym">○</span></span> 안에 <code>&gt;</code>, <code>=</code>, <code>&lt;</code> 중 알맞은 것을 넣으세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span><span class="mspace-quad"></span><span class="msym">○</span><span class="mspace-quad"></span>5<span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 빨간 리본 <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>와 파란 리본 <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>를 합친 뒤, 선물 포장에 <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>를 사용했습니다. 남은 리본은 몇 <span class="math-inline"><span class="mtext">m</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ m</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 어떤 수에서 <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span></span>을 빼야 할 것을 잘못하여 더했더니 <span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span></span>이 되었습니다. 바르게 계산한 답을 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 준서가 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span></span>를 아래와 같이 계산했습니다. 준서의 풀이가 왜 틀렸는지 이유를 설명하고, 바르게 계산한 풀이 과정과 답을 쓰세요.</p>
+<blockquote>
+<strong>준서의 풀이:</strong> <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1<span class="mop">+</span>2</span><span class="mden">2<span class="mop">+</span>5</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">3</span><span class="mden">7</span></span></span>
+</blockquote>
+<div class="work-space large">이유와 바른 풀이:</div>
+<div class="answer-line">바른 답: ________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span></span>을 아래의 <strong>두 가지 방법</strong>으로 각각 계산하는 풀이 과정을 쓰세요.</p>
+<ul>
+<li><strong>방법 ①</strong> 자연수에서 <span class="math-inline">1</span>을 받아내림하여 계산하기</li>
+<li><strong>방법 ②</strong> 모두 가분수로 고쳐서 계산하기</li>
+</ul>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 물통에 물이 <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mspace-thin"></span><span class="mtext">L</span></span> 들어 있었습니다. 아침에 <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span><span class="mspace-thin"></span><span class="mtext">L</span></span>를 마시고, 점심에 <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span></span><span class="mspace-thin"></span><span class="mtext">L</span></span>를 더 부었습니다. 지금 물통에 들어 있는 물은 몇 <span class="math-inline"><span class="mtext">L</span></span>인지 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________ L</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 길이가 <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">4</span><span class="mden">5</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>인 테이프와 길이가 <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>인 테이프를 그림처럼 <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">10</span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>만큼 겹치게 이어 붙였습니다. 이어 붙인 전체 테이프의 길이는 몇 <span class="math-inline"><span class="mtext">m</span></span>인지 풀이 과정과 답을 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="1과 4/5m 테이프와 1과 2/3m 테이프가 3/10m 겹쳐 이어진 그림" height="82" role="img" viewbox="0 0 460 88" width="430">
+<rect fill="#bfdbfe" height="24" stroke="#2563eb" stroke-width="2" width="215" x="30" y="34"></rect>
+<rect fill="#bbf7d0" fill-opacity="0.72" height="24" stroke="#059669" stroke-width="2" width="215" x="200" y="34"></rect>
+<rect fill="#86efac" fill-opacity="0.65" height="24" stroke="#0f766e" stroke-dasharray="4 2" stroke-width="2" width="45" x="200" y="34"></rect>
+<g fill="#1e293b" font-size="13" text-anchor="middle">
+<text x="120" y="24">1과 4/5 m</text>
+<text x="325" y="24">1과 2/3 m</text>
+<text fill="#0f766e" font-weight="bold" x="222" y="78">겹친 부분: 3/10 m</text>
+</g>
+</svg>
+</div>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________ m</div>
+</div>
+
+</section>
+<section id="unit-06" class="unit-chapter">
+<div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">06</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 다각형의 둘레와 넓이</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 6단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li><strong>둘레</strong> 단위는 <code>cm, m, km</code> / <strong>넓이</strong> 단위는 <strong><code>cm², m², km²</code></strong>! 단위를 꼭 확인하세요!</li>
+<li><strong>삼각형·마름모·사다리꼴</strong>의 넓이에는 <strong><code>÷ 2</code></strong>가 꼭 들어갑니다! 높이는 언제나 <strong>수직(<span class="math-inline">90°</span>)</strong> 선분이에요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 한 변의 길이가 <span class="math-inline">7<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정오각형의 둘레는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 가로가 <span class="math-inline">11<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직사각형의 둘레와 넓이를 각각 구하세요.</p>
+<div class="answer-line">둘레: ________ cm    넓이: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 빈칸에 알맞은 수를 써 넣으세요.</p>
+<ul>
+<li>(1) <span class="math-inline">4<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup><span class="mop">=</span>(</span>            <span class="math-inline">)<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span></li>
+<li>(2) <span class="math-inline">70,000<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup><span class="mop">=</span>(</span>        <span class="math-inline">)<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span></li>
+<li>(3) <span class="math-inline">3<span class="mspace-thin"></span><span class="mtext">km</span><sup>2</sup><span class="mop">=</span>(</span>              <span class="math-inline">)<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span></li>
+</ul>
+<div class="answer-line">답: (1) __________   (2) ______   (3) ____________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 다음 평행사변형의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="밑변 9cm, 높이 6cm, 옆변 7cm인 평행사변형" height="118" role="img" viewbox="0 0 300 130" width="270">
+<polygon fill="#e0f2fe" points="75,22 255,22 215,102 35,102" stroke="#0369a1" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="75" x2="75" y1="22" y2="102"></line>
+<polyline fill="none" points="75,90 87,90 87,102" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5">
+<text font-weight="bold" text-anchor="middle" x="125" y="122">9 cm</text>
+<text fill="#dc2626" font-weight="bold" x="83" y="66">6 cm</text>
+<text x="242" y="68">7 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 다음 삼각형의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="밑변 12cm, 높이 7cm인 삼각형" height="118" role="img" viewbox="0 0 300 130" width="270">
+<polygon fill="#dcfce7" points="130,20 260,102 40,102" stroke="#15803d" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="130" x2="130" y1="20" y2="102"></line>
+<polyline fill="none" points="130,90 142,90 142,102" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5">
+<text font-weight="bold" text-anchor="middle" x="150" y="122">12 cm</text>
+<text fill="#dc2626" font-weight="bold" x="138" y="68">7 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 두 대각선의 길이가 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">cm</span></span>, <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 마름모의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="두 대각선이 10cm, 6cm인 마름모" height="128" role="img" viewbox="0 0 300 142" width="270">
+<polygon fill="#fef3c7" points="150,18 250,65 150,112 50,65" stroke="#b45309" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="1.8" x1="50" x2="250" y1="65" y2="65"></line>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="1.8" x1="150" x2="150" y1="18" y2="112"></line>
+<polyline fill="none" points="150,55 160,55 160,65" stroke="#dc2626" stroke-width="1.6"></polyline>
+<line stroke="#dc2626" stroke-width="1.3" x1="50" x2="250" y1="124" y2="124"></line>
+<line stroke="#dc2626" stroke-width="1.3" x1="50" x2="50" y1="119" y2="129"></line>
+<line stroke="#dc2626" stroke-width="1.3" x1="250" x2="250" y1="119" y2="129"></line>
+<g fill="#dc2626" font-size="13" font-weight="bold">
+<text text-anchor="middle" x="150" y="139">10 cm</text>
+<text x="160" y="45">6 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 다음 사다리꼴의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="윗변 5cm, 아랫변 9cm, 높이 6cm인 사다리꼴" height="120" role="img" viewbox="0 0 300 132" width="270">
+<polygon fill="#ede9fe" points="95,28 205,28 255,104 45,104" stroke="#6d28d9" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="95" x2="95" y1="28" y2="104"></line>
+<polyline fill="none" points="95,92 107,92 107,104" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5" font-weight="bold">
+<text text-anchor="middle" x="150" y="21">5 cm</text>
+<text text-anchor="middle" x="150" y="123">9 cm</text>
+<text fill="#dc2626" x="103" y="72">6 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 한 변의 길이가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정사각형의 둘레와 넓이를 각각 구하세요.</p>
+<div class="answer-line">둘레: ________ cm    넓이: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> 둘레가 <span class="math-inline">44<span class="mspace-thin"></span><span class="mtext">cm</span></span>이고 세로가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직사각형의 <strong>넓이</strong>를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 넓이가 <span class="math-inline">45<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>이고 밑변이 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 삼각형의 <strong>높이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> 다음 색칠한 둔각삼각형의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="밑변 8cm, 바깥 연장선에 수직으로 내린 높이가 5cm인 둔각삼각형" height="118" role="img" viewbox="0 0 320 130" width="290">
+<polygon fill="#dcfce7" points="45,22 225,102 105,102" stroke="#15803d" stroke-width="2.2"></polygon>
+<line stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.8" x1="45" x2="105" y1="102" y2="102"></line>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="45" x2="45" y1="22" y2="102"></line>
+<polyline fill="none" points="45,90 57,90 57,102" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5" font-weight="bold">
+<text text-anchor="middle" x="165" y="122">8 cm</text>
+<text fill="#dc2626" x="10" y="68">5 cm</text>
+</g>
+</svg>
+</div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 넓이가 <span class="math-inline">48<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>이고 한 대각선의 길이가 <span class="math-inline">12<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 마름모가 있습니다. 다른 대각선의 길이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 윗변이 <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>이고 넓이가 <span class="math-inline">64<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>인 사다리꼴이 있습니다. 이 사다리꼴의 <strong>아랫변의 길이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 가로가 <span class="math-inline">40<span class="mspace-thin"></span><span class="mtext">m</span></span>, 세로가 <span class="math-inline">25<span class="mspace-thin"></span><span class="mtext">m</span></span>인 직사각형 모양 운동장의 넓이는 몇 <span class="math-inline"><span class="mtext">m</span><sup>2</sup></span>이고, 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: __________ <span class="math-inline"><span class="mtext">m</span><sup>2</sup></span> = ______________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 현우가 "<span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><span class="mop">=</span>100<span class="mspace-thin"></span><span class="mtext">cm</span></span>이니까, <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span>도 <span class="math-inline">100<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>와 같아!"라고 말했습니다. 현우의 말이 왜 틀렸는지 <strong>정사각형의 넓이 구하는 방법</strong>을 이용해 설명하고, <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span>가 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인지 바르게 쓰세요.</p>
+<div class="work-space large">설명:</div>
+<div class="answer-line">바른 답: <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup><span class="mop">=</span></span> ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 사다리꼴의 넓이 공식이 <code>(윗변 + 아랫변) × 높이 ÷ 2</code>가 되는 이유를, <strong>똑같은 사다리꼴 <span class="math-inline">2</span>개</strong>를 이용해 설명하세요.</p>
+<div class="work-space large">원리 설명:</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 그림과 같은 도형의 넓이를 <strong>두 가지 방법</strong>(① 도형을 나누어 더하기, ② 큰 직사각형에서 빈 부분을 빼기)으로 각각 구하는 풀이 과정을 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="전체 가로 12cm, 세로 10cm에서 오른쪽 위 가로 5cm, 세로 4cm가 빠진 ㄱ자 모양 도형" height="136" role="img" viewbox="0 0 320 150" width="290">
+<polygon fill="#e0f2fe" points="50,20 170,20 170,64 255,64 255,126 50,126" stroke="#0369a1" stroke-width="2.2"></polygon>
+<polyline fill="none" points="170,20 255,20 255,64" stroke="#94a3b8" stroke-dasharray="5 3" stroke-width="1.6"></polyline>
+<g fill="#1e293b" font-size="13" font-weight="bold">
+<text text-anchor="middle" x="152" y="144">12 cm</text>
+<text x="18" y="78">10 cm</text>
+<text fill="#64748b" text-anchor="middle" x="212" y="15">5 cm</text>
+<text fill="#64748b" x="262" y="46">4 cm</text>
+</g>
+</svg>
+</div>
+<div class="work-space large">방법 ①(나누어 더하기) &amp; 방법 ②(빼기):</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 아래 그림처럼 평행한 두 직선 사이의 거리가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>로 같고, 그 사이에 평행사변형 <strong>가</strong>, 삼각형 <strong>나</strong>, 사다리꼴 <strong>다</strong>가 놓여 있습니다. 세 도형의 넓이를 각각 구하고, 어떤 공통점이 있는지 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="평행선 사이 거리 8cm 안에 밑변 6cm 평행사변형 가, 밑변 12cm 삼각형 나, 윗변 4cm 아랫변 8cm 사다리꼴 다" height="126" role="img" viewbox="0 0 470 135" width="440">
+<line stroke="#64748b" stroke-dasharray="6 4" stroke-width="1.6" x1="15" x2="455" y1="24" y2="24"></line>
+<line stroke="#64748b" stroke-dasharray="6 4" stroke-width="1.6" x1="15" x2="455" y1="104" y2="104"></line>
+<line stroke="#dc2626" stroke-width="1.8" x1="28" x2="28" y1="24" y2="104"></line>
+<text fill="#dc2626" font-size="12.5" font-weight="bold" x="33" y="68">8 cm</text>
+<polygon fill="#dbeafe" points="90,24 150,24 130,104 70,104" stroke="#2563eb" stroke-width="2"></polygon>
+<text fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle" x="110" y="68">가</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="100" y="122">6 cm</text>
+<polygon fill="#dcfce7" points="225,24 295,104 175,104" stroke="#15803d" stroke-width="2"></polygon>
+<text fill="#166534" font-size="14" font-weight="bold" text-anchor="middle" x="233" y="80">나</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="235" y="122">12 cm</text>
+<polygon fill="#ede9fe" points="365,24 405,24 435,104 335,104" stroke="#6d28d9" stroke-width="2"></polygon>
+<text fill="#5b21b6" font-size="14" font-weight="bold" text-anchor="middle" x="385" y="72">다</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="385" y="18">4 cm</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="385" y="122">8 cm</text>
+</svg>
+</div>
+<div class="work-space large">세 도형의 넓이 계산 및 공통점:</div>
+<div class="answer-line">가: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>,   나: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>,   다: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+
+</section>
+</body>
+</html>

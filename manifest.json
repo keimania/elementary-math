@@ -1,0 +1,18 @@
+{
+  "name": "초등 수학 스스로 교실 — 2022 개정 교육과정",
+  "short_name": "초등수학",
+  "description": "한국 초등학교 수학 예습 개념서 · 난이도별 연습 문제집 · 정답과 해설 · A4 인쇄용 교재",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#2563eb",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

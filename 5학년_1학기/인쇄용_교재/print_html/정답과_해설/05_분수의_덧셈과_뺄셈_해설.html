@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>5단원 정답과 해설 — 분수의 덧셈과 뺄셈 (인쇄용)</title>
+  <style>/* A4 인쇄용 정식 교재 스타일 */
+@page {
+  size: A4 portrait;
+  margin: 17mm 14mm 18mm 14mm;
+  @top-left {
+    content: "초등 5학년 1학기 수학 · 정답과 해설";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "2022 개정 교육과정";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-center {
+    content: "— " counter(page) " / " counter(pages) " —";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 9pt;
+    color: #475569;
+  }
+}
+
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Hancom Gothic", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 10pt;
+  line-height: 1.64;
+}
+
+/* 합본 교재 표지 (출판 교재 에디토리얼 디자인) */
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 24mm 20mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-left: 14mm solid #7c3aed;
+  break-after: page;
+}
+.cover-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.book-cover > *:not(.cover-art-bg) { position: relative; z-index: 1; }
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-grade-emblem {
+  font-size: 26pt;
+  font-weight: 900;
+  color: #7c3aed;
+  opacity: 0.9;
+  letter-spacing: -0.02em;
+}
+.cover-tag {
+  display: inline-block;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  padding: 5pt 14pt;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.cover-main { margin-top: 28mm; }
+.cover-sub {
+  font-family: "KoPubBatangBold", "Hancom Gothic", serif;
+  font-size: 16pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 8pt;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #7c3aed;
+  margin: 0 0 14pt;
+  letter-spacing: -0.02em;
+}
+.cover-desc {
+  font-size: 11.8pt;
+  color: #334155;
+  max-width: 145mm;
+  line-height: 1.72;
+}
+.cover-info-box {
+  margin-top: 24mm;
+  border: 1.6pt solid #7c3aed;
+  border-radius: 10pt;
+  padding: 14pt 18pt;
+  background: rgba(255, 255, 255, 0.94);
+}
+.cover-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6.5pt 0;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  font-size: 10.8pt;
+}
+.cover-info-row:last-child { border-bottom: 0; }
+.cover-footer {
+  font-family: "KoPubBatangMedium", "Hancom Gothic", serif;
+  font-size: 9.2pt;
+  color: #64748b;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 9pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 차례 페이지 */
+.book-toc {
+  break-after: page;
+  padding-top: 4mm;
+}
+.book-toc h1 {
+  font-size: 20pt;
+  color: #7c3aed;
+  border-bottom: 2.5pt solid #7c3aed;
+  padding-bottom: 6pt;
+  margin: 0 0 14pt;
+}
+.toc-book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10pt 12pt;
+  margin-bottom: 8pt;
+  border: 1pt solid #cbd5e1;
+  border-left: 5pt solid #7c3aed;
+  border-radius: 6pt;
+  background: #ffffff;
+}
+.toc-unit-title { font-size: 12pt; font-weight: 800; color: #1e293b; }
+.toc-unit-code { font-size: 9pt; color: #64748b; font-family: "Consolas", monospace; }
+
+/* 단원 시작 구분 */
+.unit-chapter {
+  break-before: page;
+}
+.unit-chapter.first-single {
+  break-before: auto;
+}
+
+/* 본문 타이포그래피 & 챕터 배너 */
+.chapter-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin: 0 0 10pt;
+  padding: 7pt 10pt;
+  background: linear-gradient(120deg, #f5f3ff 0%, #ffffff 78%);
+  border: 1.1pt solid #cbd5e1;
+  border-left: 5.5pt solid #7c3aed;
+  border-radius: 8pt;
+  break-after: avoid;
+}
+.chapter-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38pt;
+  height: 38pt;
+  border-radius: 7pt;
+  background: #7c3aed;
+  color: #ffffff;
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+.chapter-num-lbl { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; }
+.chapter-num-val { font-size: 14.5pt; font-weight: 900; }
+.chapter-h1 {
+  font-size: 16pt !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  font-size: 17pt;
+  line-height: 1.3;
+  color: #7c3aed;
+  border-bottom: 2.2pt solid #7c3aed;
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+}
+h2 {
+  font-size: 12pt;
+  color: #111827;
+  background: #f5f3ff;
+  border-left: 4pt solid #7c3aed;
+  padding: 3.5pt 8pt;
+  margin: 12pt 0 6pt;
+  border-radius: 0 5pt 5pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.8pt;
+  color: #7c3aed;
+  margin: 10pt 0 4.5pt;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10pt;
+  margin: 7pt 0 3.5pt;
+  break-after: avoid;
+}
+h4.warn-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 0.8pt solid #fca5a5;
+  font-size: 9.2pt;
+}
+h4.check-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 0.8pt solid #6ee7b7;
+  font-size: 9.2pt;
+}
+p { margin: 3.5pt 0 5.5pt; }
+ul, ol { margin: 3.5pt 0 6pt; padding-left: 17pt; }
+li { margin: 1.8pt 0; }
+hr { border: 0; border-top: 0.7pt dashed #cbd5e1; margin: 9pt 0; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 6.5pt 9.5pt;
+  background: #f5f3ff;
+  border-left: 3.5pt solid #7c3aed;
+  border-radius: 0 6pt 6pt 0;
+  break-inside: avoid;
+}
+blockquote.box-rule {
+  background: #ffffff;
+  border: 1.4pt solid #7c3aed;
+  border-left-width: 5pt;
+  border-radius: 7pt;
+}
+blockquote.box-guide {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-left: 3pt solid #64748b;
+  border-radius: 5pt;
+  font-size: 8.8pt;
+  color: #475569;
+}
+blockquote.box-tip {
+  background: #fffbeb;
+  border: 0.9pt solid #fcd34d;
+  border-left: 4pt solid #d97706;
+  border-radius: 6pt;
+}
+blockquote p { margin: 2pt 0; }
+
+.figure-box {
+  margin: 6pt 0 8pt;
+  padding: 6pt 8pt 5pt;
+  background: #fcfdff;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 7pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-box svg { max-width: 100%; height: auto; display: inline-block; }
+.figure-box figcaption {
+  margin-top: 3.5pt;
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.prob-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5pt;
+  margin: 5pt 0;
+}
+.prob-grid-2col .problem-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 28mm;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3pt;
+  font-size: 9.2pt;
+}
+pre {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 7pt 9pt;
+  margin: 6pt 0;
+  line-height: 1.45;
+  overflow: hidden;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  font-size: 8.9pt;
+}
+
+.table-wrap { margin: 7pt 0; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+}
+th, td {
+  border: 0.7pt solid #94a3b8;
+  padding: 4.5pt 6pt;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #f5f3ff;
+  font-weight: 700;
+}
+
+details {
+  margin: 6pt 0 9pt;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 0 8pt 5pt;
+  break-inside: avoid;
+}
+summary {
+  font-weight: 700;
+  color: #7c3aed;
+  padding: 4pt 0;
+  list-style: none;
+}
+
+/* 수식 */
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 600;
+  gap: 0.07em;
+  line-height: 1.15;
+}
+.math-inline sup, .math-display sup {
+  align-self: flex-start;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  top: -0.22em;
+}
+.math-inline sub, .math-display sub {
+  align-self: flex-end;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  bottom: -0.18em;
+}
+.math-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  margin: 6pt 0;
+  padding: 5pt 8pt;
+  background: #f8fafc;
+  border: 0.6pt solid #e2e8f0;
+  border-radius: 6pt;
+  font-size: 11pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.math-mixed { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: middle; }
+.mwhole { font-size: 1.04em; }
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.mnum { padding: 0 0.22em 0.06em; border-bottom: 1.1pt solid #111827; text-align: center; }
+.mden { padding: 0.06em 0.22em 0; text-align: center; }
+.mop { padding: 0 0.15em; }
+.mtext { font-weight: 600; }
+.msym { font-size: 1.04em; padding: 0 0.05em; }
+.mparen-big { font-size: 1.3em; font-weight: 400; padding: 0 0.06em; }
+.mspace-thin { display: inline-block; width: 0.2em; }
+.mspace-med { display: inline-block; width: 0.36em; }
+.mspace-quad { display: inline-block; width: 0.9em; }
+.mspace-qquad { display: inline-block; width: 1.8em; }
+
+/* 문제집 전용 인쇄 카드 */
+.worksheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6pt 12pt;
+  padding: 7pt 10pt;
+  margin: 6pt 0 10pt;
+  border: 1.2pt solid #64748b;
+  border-radius: 6pt;
+  background: #f8fafc;
+  font-size: 9.5pt;
+}
+.problem-card {
+  border: 0.9pt solid #cbd5e1;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin: 7pt 0;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.problem-card.essay {
+  border-color: #7c3aed;
+}
+.prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
+.prob-num {
+  display: inline-block;
+  min-width: 19pt;
+  text-align: center;
+  padding: 1pt 4pt;
+  margin-right: 5pt;
+  border-radius: 4pt;
+  background: #7c3aed;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9pt;
+}
+.prob-expr { text-align: center; margin: 4pt 0; font-size: 10.5pt; }
+.svg-box {
+  display: flex;
+  justify-content: center;
+  margin: 5pt 0;
+  padding: 4pt;
+  break-inside: avoid;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+.work-space {
+  margin: 5pt 0;
+  padding: 4pt 7pt;
+  border: 0.8pt dashed #94a3b8;
+  border-radius: 5pt;
+  color: #64748b;
+  font-size: 8.5pt;
+}
+.work-space.small { min-height: 20mm; }
+.work-space.large {
+  min-height: 44mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 7.8mm,
+    #e2e8f0 8.1mm
+  );
+}
+.answer-line {
+  margin-top: 4pt;
+  text-align: right;
+  font-weight: 700;
+  font-size: 9.8pt;
+}
+</style>
+</head>
+<body>
+  <main class="unit-chapter first-single">
+    <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">05</span></div><div class="chapter-title-box"><h1 class="chapter-h1">정답과 해설 — 분수의 덧셈과 뺄셈</h1></div></div>
+<hr/>
+<h2 id="sec-1">1. 빠른 정답표</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">번호</th>
+<th style="text-align:center">단계</th>
+<th style="text-align:center">배점</th>
+<th style="text-align:left">정답</th>
+<th style="text-align:center">번호</th>
+<th style="text-align:center">단계</th>
+<th style="text-align:center">배점</th>
+<th style="text-align:left">정답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>01</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></td>
+<td style="text-align:center"><strong>10</strong></td>
+<td style="text-align:center">응용</td>
+<td style="text-align:center">6점</td>
+<td style="text-align:left"><span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>02</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">20</span></span></span></span></td>
+<td style="text-align:center"><strong>11</strong></td>
+<td style="text-align:center">응용</td>
+<td style="text-align:center">6점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">13</span><span class="mden">20</span></span></span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>03</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></td>
+<td style="text-align:center"><strong>12</strong></td>
+<td style="text-align:center">응용</td>
+<td style="text-align:center">6점</td>
+<td style="text-align:left"><code>&lt;</code></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>04</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">8</span></span></span></td>
+<td style="text-align:center"><strong>13</strong></td>
+<td style="text-align:center">응용</td>
+<td style="text-align:center">6점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">13</span><span class="mden">20</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>05</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">7</span><span class="mden">10</span></span></span></span></td>
+<td style="text-align:center"><strong>14</strong></td>
+<td style="text-align:center">응용</td>
+<td style="text-align:center">6점</td>
+<td style="text-align:left"><span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>06</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></span></td>
+<td style="text-align:center"><strong>15</strong></td>
+<td style="text-align:center">서술</td>
+<td style="text-align:center">8점</td>
+<td style="text-align:left"><span class="math-inline"><span class="mfrac"><span class="mnum">9</span><span class="mden">10</span></span></span> <em>(해설 참고)</em></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>07</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span></span></td>
+<td style="text-align:center"><strong>16</strong></td>
+<td style="text-align:center">서술</td>
+<td style="text-align:center">8점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span></span> <em>(두 방법 참고)</em></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>08</strong></td>
+<td style="text-align:center">기초</td>
+<td style="text-align:center">4점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></span></td>
+<td style="text-align:center"><strong>17</strong></td>
+<td style="text-align:center">서술</td>
+<td style="text-align:center">8점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span><span class="mspace-thin"></span><span class="mtext">L</span></span></td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>09</strong></td>
+<td style="text-align:center">응용</td>
+<td style="text-align:center">6점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span></span></span></td>
+<td style="text-align:center"><strong>18</strong></td>
+<td style="text-align:center">서술</td>
+<td style="text-align:center">8점</td>
+<td style="text-align:left"><span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="sec-2">2. 문항별 상세 해설</h2>
+<h3 id="sec-3">STEP 1. 기초 다지기</h3>
+<ul>
+<li>
+<p><strong>01번 — 정답: <span class="math-inline"><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></strong></p>
+<ul>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">4</span><span class="mden">12</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">3</span><span class="mden">12</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>02번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">20</span></span></span></span></strong></p>
+<ul>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">8</span><span class="mden">20</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">15</span><span class="mden">20</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">23</span><span class="mden">20</span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">20</span></span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>03번 — 정답: <span class="math-inline"><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></strong></p>
+<ul>
+<li><span class="math-inline">6</span>과 <span class="math-inline">4</span>의 최소공배수 <span class="math-inline">12</span>로 통분: <span class="math-inline"><span class="mfrac"><span class="mnum">10</span><span class="mden">12</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">3</span><span class="mden">12</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>04번 — 정답: <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">8</span></span></span></strong></p>
+<ul>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">7</span><span class="mden">8</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">6</span><span class="mden">8</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">8</span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>05번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">7</span><span class="mden">10</span></span></span></span></strong></p>
+<ul>
+<li><span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">5</span><span class="mden">10</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">2</span><span class="mden">10</span></span></span><span class="mop">=</span>(1<span class="mop">+</span>2)<span class="mop">+</span><span class="mparen-big">(</span><span class="mfrac"><span class="mnum">5</span><span class="mden">10</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">2</span><span class="mden">10</span></span><span class="mparen-big">)</span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">7</span><span class="mden">10</span></span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>06번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></span></strong></p>
+<ul>
+<li>통분: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">10</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">19</span><span class="mden">12</span></span></span></span>.</li>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">19</span><span class="mden">12</span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></span>이므로 받아올림하면 <span class="math-inline">3<span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>07번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span></span></strong></p>
+<ul>
+<li>통분: <span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">2</span><span class="mden">6</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">3</span><span class="mden">6</span></span></span></span>.</li>
+<li>분수 <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">6</span></span></span>을 <span class="math-inline">3</span>으로 약분하면 <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span></span>! <em>(약분 잊지 않기!)</em></li>
+</ul>
+</li>
+<li>
+<p><strong>08번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></span></strong></p>
+<ul>
+<li>통분: <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">3</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">8</span><span class="mden">12</span></span></span></span>.</li>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">12</span></span><span class="mop">&lt;</span><span class="mfrac"><span class="mnum">8</span><span class="mden">12</span></span></span>이므로 받아내림: <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">3</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">15</span><span class="mden">12</span></span></span></span>.</li>
+<li><span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">15</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">8</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">7</span><span class="mden">12</span></span></span></span>.</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-4">STEP 2. 응용 키우기</h3>
+<ul>
+<li>
+<p><strong>09번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span></span></span></strong></p>
+<ul>
+<li>자연수 <span class="math-inline">5</span>를 <span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">8</span><span class="mden">8</span></span></span></span>로 바꿉니다.</li>
+<li><span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">8</span><span class="mden">8</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">3</span><span class="mden">8</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>10번 — 정답: <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span></strong></p>
+<ul>
+<li>세 분모 <span class="math-inline">6,3,4</span>의 최소공배수 <span class="math-inline">12</span>로 한꺼번에 통분합니다.</li>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">10</span><span class="mden">12</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">4</span><span class="mden">12</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">14<span class="mop">−</span>9</span><span class="mden">12</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>11번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">13</span><span class="mden">20</span></span></span></span></strong></p>
+<ul>
+<li><span class="math-inline"><span class="msym">□</span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">5</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">5</span><span class="mden">20</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">12</span><span class="mden">20</span></span></span></span>.</li>
+<li>받아내림: <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">25</span><span class="mden">20</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">12</span><span class="mden">20</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">13</span><span class="mden">20</span></span></span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>12번 — 정답: <code>&lt;</code></strong></p>
+<ul>
+<li>왼쪽: <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">4</span><span class="mden">6</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">6</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">7</span><span class="mden">6</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span></span>.</li>
+<li>오른쪽: <span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">4</span><span class="mden">4</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span></span>.</li>
+<li>자연수가 <span class="math-inline">3</span>으로 같고, 분자가 <span class="math-inline">1</span>로 같을 때는 분모가 작은 쪽이 크므로 <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mop">&lt;</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span></span>!</li>
+</ul>
+</li>
+<li>
+<p><strong>13번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">13</span><span class="mden">20</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span></strong></p>
+<ul>
+<li>식: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span></span>.</li>
+<li>최소공배수 <span class="math-inline">20</span>으로 통분: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">8</span><span class="mden">20</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">15</span><span class="mden">20</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">10</span><span class="mden">20</span></span></span></span>.</li>
+<li>합: <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">23</span><span class="mden">20</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">3</span><span class="mden">20</span></span></span></span>.</li>
+<li>빼기: <span class="math-inline"><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">3</span><span class="mden">20</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">10</span><span class="mden">20</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">23</span><span class="mden">20</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">10</span><span class="mden">20</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">13</span><span class="mden">20</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>14번 — 정답: <span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span></strong></p>
+<ul>
+<li><strong>1단계 (어떤 수 구하기):</strong> <span class="math-inline"><span class="mtext">어떤 수</span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span></span>이므로
+<div class="math-display"><span class="mtext">어떤 수</span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">4</span><span class="mfrac"><span class="mnum">2</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">14</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span></div></li>
+<li><strong>2단계 (바르게 계산하기):</strong>
+<div class="math-display"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">17</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">8</span><span class="mden">12</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></div></li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-5">STEP 3. 서술형 도전하기 <em>(채점 기준 포함)</em></h3>
+<ul>
+<li>
+<p><strong>15번 — 정답: <span class="math-inline"><span class="mfrac"><span class="mnum">9</span><span class="mden">10</span></span></span></strong></p>
+<ul>
+<li><strong>모범 답안:</strong>
+<ul>
+<li><strong>틀린 이유:</strong> 분모가 다른 분수는 한 조각의 크기가 서로 다르므로 분모끼리 더할 수 없습니다. 반드시 <strong>통분하여 분모를 같게 만든 뒤 분자끼리만</strong> 더해야 합니다.</li>
+<li><strong>바른 풀이:</strong> <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">2</span><span class="mden">5</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">5</span><span class="mden">10</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">4</span><span class="mden">10</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">9</span><span class="mden">10</span></span></span>.</li>
+</ul>
+</li>
+<li><strong>채점 기준 (8점):</strong> 분모끼리 더할 수 없는 이유와 통분 필요성 설명(4점) / 바른 통분·계산 과정(2점) / 정답 <span class="math-inline"><span class="mfrac"><span class="mnum">9</span><span class="mden">10</span></span></span>(2점)</li>
+</ul>
+</li>
+<li>
+<p><strong>16번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span></span></strong></p>
+<ul>
+<li><strong>모범 답안:</strong>
+<ul>
+<li><strong>방법 ① (받아내림):</strong> <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">2</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">14</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span></span>.</li>
+<li><strong>방법 ② (가분수):</strong> <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mop">−</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">19</span><span class="mden">6</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">7</span><span class="mden">4</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">38</span><span class="mden">12</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">21</span><span class="mden">12</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">17</span><span class="mden">12</span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">5</span><span class="mden">12</span></span></span></span>.</li>
+</ul>
+</li>
+<li><strong>채점 기준 (8점):</strong> 방법 ① 받아내림 과정 정확(4점) / 방법 ② 가분수 변환·통분·대분수 정리 정확(4점)</li>
+</ul>
+</li>
+<li>
+<p><strong>17번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span><span class="mspace-thin"></span><span class="mtext">L</span></span></strong></p>
+<ul>
+<li><strong>모범 답안:</strong>
+<ul>
+<li>식: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span></span></span></li>
+<li>세 분모 <span class="math-inline">4,6,3</span>의 최소공배수 <span class="math-inline">12</span>로 통분: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">10</span><span class="mden">12</span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">4</span><span class="mden">12</span></span></span></span>.</li>
+<li>① 마시고 남은 물: <span class="math-inline"><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">9</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">10</span><span class="mden">12</span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">21</span><span class="mden">12</span></span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">10</span><span class="mden">12</span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">11</span><span class="mden">12</span></span></span><span class="mspace-thin"></span>(<span class="mtext">L</span>)</span>.</li>
+<li>② 더 부은 뒤 물: <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">11</span><span class="mden">12</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">4</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">15</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">3</span><span class="mden">12</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span><span class="mspace-thin"></span>(<span class="mtext">L</span>)</span>.</li>
+</ul>
+</li>
+<li><strong>채점 기준 (8점):</strong> 식 세우기 및 통분(3점) / 받아내림과 받아올림 계산 과정(3점) / 기약분수 정답 <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span><span class="mspace-thin"></span><span class="mtext">L</span></span>(2점, 약분 안 하면 1점 감점)</li>
+</ul>
+</li>
+<li>
+<p><strong>18번 — 정답: <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span></strong></p>
+<ul>
+<li><strong>모범 답안:</strong>
+<ul>
+<li>두 테이프를 겹쳐 붙이면 겹친 길이만큼 짧아지므로 <strong>두 길이의 합에서 겹친 길이를 뺍니다.</strong></li>
+<li>식: <span class="math-inline"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">4</span><span class="mden">5</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">3</span><span class="mden">10</span></span></span></li>
+<li>세 분모 <span class="math-inline">5,3,10</span>의 최소공배수 <span class="math-inline">30</span>으로 통분:
+<div class="math-display"><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">24</span><span class="mden">30</span></span></span><span class="mop">+</span><span class="math-mixed"><span class="mwhole">1</span><span class="mfrac"><span class="mnum">20</span><span class="mden">30</span></span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">9</span><span class="mden">30</span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">44</span><span class="mden">30</span></span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">9</span><span class="mden">30</span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">2</span><span class="mfrac"><span class="mnum">35</span><span class="mden">30</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">5</span><span class="mden">30</span></span></span><span class="mop">=</span><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mspace-thin"></span>(<span class="mtext">m</span>)</div></li>
+</ul>
+</li>
+<li><strong>채점 기준 (8점):</strong> 겹친 부분을 빼는 식 세우기(3점) / 통분 및 계산 과정(3점) / 기약분수 정답 <span class="math-inline"><span class="math-mixed"><span class="mwhole">3</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span><span class="mspace-thin"></span><span class="mtext">m</span></span>(2점)</li>
+</ul>
+</li>
+</ul>
+
+  </main>
+</body>
+</html>

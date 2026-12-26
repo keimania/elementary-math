@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>3단원 연습 문제집 — 규칙과 대응 (인쇄용)</title>
+  <style>/* A4 인쇄용 정식 교재 스타일 */
+@page {
+  size: A4 portrait;
+  margin: 17mm 14mm 18mm 14mm;
+  @top-left {
+    content: "초등 5학년 1학기 수학 · 연습 문제집";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "2022 개정 교육과정";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-center {
+    content: "— " counter(page) " / " counter(pages) " —";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 9pt;
+    color: #475569;
+  }
+}
+
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Hancom Gothic", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 10pt;
+  line-height: 1.64;
+}
+
+/* 합본 교재 표지 (출판 교재 에디토리얼 디자인) */
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 24mm 20mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-left: 14mm solid #059669;
+  break-after: page;
+}
+.cover-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.book-cover > *:not(.cover-art-bg) { position: relative; z-index: 1; }
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-grade-emblem {
+  font-size: 26pt;
+  font-weight: 900;
+  color: #059669;
+  opacity: 0.9;
+  letter-spacing: -0.02em;
+}
+.cover-tag {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  padding: 5pt 14pt;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.cover-main { margin-top: 28mm; }
+.cover-sub {
+  font-family: "KoPubBatangBold", "Hancom Gothic", serif;
+  font-size: 16pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 8pt;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #059669;
+  margin: 0 0 14pt;
+  letter-spacing: -0.02em;
+}
+.cover-desc {
+  font-size: 11.8pt;
+  color: #334155;
+  max-width: 145mm;
+  line-height: 1.72;
+}
+.cover-info-box {
+  margin-top: 24mm;
+  border: 1.6pt solid #059669;
+  border-radius: 10pt;
+  padding: 14pt 18pt;
+  background: rgba(255, 255, 255, 0.94);
+}
+.cover-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6.5pt 0;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  font-size: 10.8pt;
+}
+.cover-info-row:last-child { border-bottom: 0; }
+.cover-footer {
+  font-family: "KoPubBatangMedium", "Hancom Gothic", serif;
+  font-size: 9.2pt;
+  color: #64748b;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 9pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 차례 페이지 */
+.book-toc {
+  break-after: page;
+  padding-top: 4mm;
+}
+.book-toc h1 {
+  font-size: 20pt;
+  color: #059669;
+  border-bottom: 2.5pt solid #059669;
+  padding-bottom: 6pt;
+  margin: 0 0 14pt;
+}
+.toc-book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10pt 12pt;
+  margin-bottom: 8pt;
+  border: 1pt solid #cbd5e1;
+  border-left: 5pt solid #059669;
+  border-radius: 6pt;
+  background: #ffffff;
+}
+.toc-unit-title { font-size: 12pt; font-weight: 800; color: #1e293b; }
+.toc-unit-code { font-size: 9pt; color: #64748b; font-family: "Consolas", monospace; }
+
+/* 단원 시작 구분 */
+.unit-chapter {
+  break-before: page;
+}
+.unit-chapter.first-single {
+  break-before: auto;
+}
+
+/* 본문 타이포그래피 & 챕터 배너 */
+.chapter-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin: 0 0 10pt;
+  padding: 7pt 10pt;
+  background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 78%);
+  border: 1.1pt solid #cbd5e1;
+  border-left: 5.5pt solid #059669;
+  border-radius: 8pt;
+  break-after: avoid;
+}
+.chapter-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38pt;
+  height: 38pt;
+  border-radius: 7pt;
+  background: #059669;
+  color: #ffffff;
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+.chapter-num-lbl { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; }
+.chapter-num-val { font-size: 14.5pt; font-weight: 900; }
+.chapter-h1 {
+  font-size: 16pt !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  font-size: 17pt;
+  line-height: 1.3;
+  color: #059669;
+  border-bottom: 2.2pt solid #059669;
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+}
+h2 {
+  font-size: 12pt;
+  color: #111827;
+  background: #ecfdf5;
+  border-left: 4pt solid #059669;
+  padding: 3.5pt 8pt;
+  margin: 12pt 0 6pt;
+  border-radius: 0 5pt 5pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.8pt;
+  color: #059669;
+  margin: 10pt 0 4.5pt;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10pt;
+  margin: 7pt 0 3.5pt;
+  break-after: avoid;
+}
+h4.warn-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 0.8pt solid #fca5a5;
+  font-size: 9.2pt;
+}
+h4.check-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 0.8pt solid #6ee7b7;
+  font-size: 9.2pt;
+}
+p { margin: 3.5pt 0 5.5pt; }
+ul, ol { margin: 3.5pt 0 6pt; padding-left: 17pt; }
+li { margin: 1.8pt 0; }
+hr { border: 0; border-top: 0.7pt dashed #cbd5e1; margin: 9pt 0; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 6.5pt 9.5pt;
+  background: #ecfdf5;
+  border-left: 3.5pt solid #059669;
+  border-radius: 0 6pt 6pt 0;
+  break-inside: avoid;
+}
+blockquote.box-rule {
+  background: #ffffff;
+  border: 1.4pt solid #059669;
+  border-left-width: 5pt;
+  border-radius: 7pt;
+}
+blockquote.box-guide {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-left: 3pt solid #64748b;
+  border-radius: 5pt;
+  font-size: 8.8pt;
+  color: #475569;
+}
+blockquote.box-tip {
+  background: #fffbeb;
+  border: 0.9pt solid #fcd34d;
+  border-left: 4pt solid #d97706;
+  border-radius: 6pt;
+}
+blockquote p { margin: 2pt 0; }
+
+.figure-box {
+  margin: 6pt 0 8pt;
+  padding: 6pt 8pt 5pt;
+  background: #fcfdff;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 7pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-box svg { max-width: 100%; height: auto; display: inline-block; }
+.figure-box figcaption {
+  margin-top: 3.5pt;
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.prob-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5pt;
+  margin: 5pt 0;
+}
+.prob-grid-2col .problem-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 28mm;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3pt;
+  font-size: 9.2pt;
+}
+pre {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 7pt 9pt;
+  margin: 6pt 0;
+  line-height: 1.45;
+  overflow: hidden;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  font-size: 8.9pt;
+}
+
+.table-wrap { margin: 7pt 0; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+}
+th, td {
+  border: 0.7pt solid #94a3b8;
+  padding: 4.5pt 6pt;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #ecfdf5;
+  font-weight: 700;
+}
+
+details {
+  margin: 6pt 0 9pt;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 0 8pt 5pt;
+  break-inside: avoid;
+}
+summary {
+  font-weight: 700;
+  color: #059669;
+  padding: 4pt 0;
+  list-style: none;
+}
+
+/* 수식 */
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 600;
+  gap: 0.07em;
+  line-height: 1.15;
+}
+.math-inline sup, .math-display sup {
+  align-self: flex-start;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  top: -0.22em;
+}
+.math-inline sub, .math-display sub {
+  align-self: flex-end;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  bottom: -0.18em;
+}
+.math-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  margin: 6pt 0;
+  padding: 5pt 8pt;
+  background: #f8fafc;
+  border: 0.6pt solid #e2e8f0;
+  border-radius: 6pt;
+  font-size: 11pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.math-mixed { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: middle; }
+.mwhole { font-size: 1.04em; }
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.mnum { padding: 0 0.22em 0.06em; border-bottom: 1.1pt solid #111827; text-align: center; }
+.mden { padding: 0.06em 0.22em 0; text-align: center; }
+.mop { padding: 0 0.15em; }
+.mtext { font-weight: 600; }
+.msym { font-size: 1.04em; padding: 0 0.05em; }
+.mparen-big { font-size: 1.3em; font-weight: 400; padding: 0 0.06em; }
+.mspace-thin { display: inline-block; width: 0.2em; }
+.mspace-med { display: inline-block; width: 0.36em; }
+.mspace-quad { display: inline-block; width: 0.9em; }
+.mspace-qquad { display: inline-block; width: 1.8em; }
+
+/* 문제집 전용 인쇄 카드 */
+.worksheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6pt 12pt;
+  padding: 7pt 10pt;
+  margin: 6pt 0 10pt;
+  border: 1.2pt solid #64748b;
+  border-radius: 6pt;
+  background: #f8fafc;
+  font-size: 9.5pt;
+}
+.problem-card {
+  border: 0.9pt solid #cbd5e1;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin: 7pt 0;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.problem-card.essay {
+  border-color: #059669;
+}
+.prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
+.prob-num {
+  display: inline-block;
+  min-width: 19pt;
+  text-align: center;
+  padding: 1pt 4pt;
+  margin-right: 5pt;
+  border-radius: 4pt;
+  background: #059669;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9pt;
+}
+.prob-expr { text-align: center; margin: 4pt 0; font-size: 10.5pt; }
+.svg-box {
+  display: flex;
+  justify-content: center;
+  margin: 5pt 0;
+  padding: 4pt;
+  break-inside: avoid;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+.work-space {
+  margin: 5pt 0;
+  padding: 4pt 7pt;
+  border: 0.8pt dashed #94a3b8;
+  border-radius: 5pt;
+  color: #64748b;
+  font-size: 8.5pt;
+}
+.work-space.small { min-height: 20mm; }
+.work-space.large {
+  min-height: 44mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 7.8mm,
+    #e2e8f0 8.1mm
+  );
+}
+.answer-line {
+  margin-top: 4pt;
+  text-align: right;
+  font-weight: 700;
+  font-size: 9.8pt;
+}
+</style>
+</head>
+<body>
+  <main class="unit-chapter first-single">
+    <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">03</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 규칙과 대응</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 3단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li>표를 볼 때는 가로 변화보다 <strong>위아래 세로 짝꿍</strong> 사이의 규칙을 찾으세요!</li>
+<li>기호(<code>□</code>, <code>△</code>)로 식을 세운 뒤에는 <strong><code>□ = 1</code>이나 표의 숫자를 직접 넣어 맞는지 꼭 검산</strong>해 보세요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 다음 중 두 양 사이에 <strong>일정한 대응 관계가 있는 것</strong>을 모두 찾아 기호를 쓰세요.</p>
+<ul>
+<li><strong>ㄱ.</strong> 정삼각형의 수와 변의 수</li>
+<li><strong>ㄴ.</strong> 학생의 키와 좋아하는 음식</li>
+<li><strong>ㄷ.</strong> 형의 나이와 <span class="math-inline">4</span>살 어린 동생의 나이</li>
+<li><strong>ㄹ.</strong> 한 자루에 <span class="math-inline">500</span>원인 연필의 수와 전체 가격</li>
+</ul>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 사각형의 수와 꼭짓점의 수 사이의 표입니다. (가), (나)에 알맞은 수를 쓰세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">사각형의 수 (개)</th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+<th style="text-align:center">5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>꼭짓점의 수 (개)</strong></td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">12</td>
+<td style="text-align:center">(가)</td>
+<td style="text-align:center">(나)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="answer-line">답: (가) ________    (나) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 아래 표를 보고 오빠의 나이와 여동생의 나이 사이의 대응 관계를 말로 설명하세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">오빠의 나이 (살)</th>
+<th style="text-align:center">11</th>
+<th style="text-align:center">12</th>
+<th style="text-align:center">13</th>
+<th style="text-align:center">14</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>여동생의 나이 (살)</strong></td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">9</td>
+<td style="text-align:center">10</td>
+</tr>
+</tbody>
+</table></div>
+<div class="answer-line">답: 여동생의 나이는 오빠의 나이보다 ________________________.</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 거미 <span class="math-inline">1</span>마리에는 다리가 <span class="math-inline">8</span>개 있습니다. 거미의 수를 <span class="math-inline"><span class="msym">□</span></span>, 다리의 수를 <span class="math-inline"><span class="msym">△</span></span>이라 할 때, 두 양 사이의 대응 관계를 식으로 <strong>두 가지</strong> 나타내세요.</p>
+<div class="answer-line">답: ① __________________    ② __________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 한 상자에 달걀이 <span class="math-inline">10</span>개씩 들어 있습니다. 상자의 수를 <span class="math-inline"><span class="msym">○</span></span>, 전체 달걀의 수를 <span class="math-inline"><span class="mtext">☆</span></span>라 할 때, 대응식을 쓰고 상자가 <span class="math-inline">7</span>상자일 때 달걀은 몇 개인지 구하세요.</p>
+<div class="answer-line">식: __________________    달걀 수: ________ 개</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 두 양 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이에 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">+</span>7</span>의 관계가 있습니다. 빈칸을 채우세요.</p>
+<ul>
+<li><span class="math-inline"><span class="msym">□</span><span class="mop">=</span>15</span>일 때, <span class="math-inline"><span class="msym">△</span><span class="mop">=</span></span> (        )</li>
+<li><span class="math-inline"><span class="msym">△</span><span class="mop">=</span>30</span>일 때, <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> (        )</li>
+</ul>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 두 양 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이에 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>6</span>의 관계가 있습니다. 빈칸을 채우세요.</p>
+<ul>
+<li><span class="math-inline"><span class="msym">□</span><span class="mop">=</span>9</span>일 때, <span class="math-inline"><span class="msym">△</span><span class="mop">=</span></span> (        )</li>
+<li><span class="math-inline"><span class="msym">△</span><span class="mop">=</span>72</span>일 때, <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> (        )</li>
+</ul>
+<div class="answer-line">답: (1) ________    (2) ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 아래 표에서 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이의 대응 관계를 식으로 나타내세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="math-inline"><span class="msym">□</span></span></th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><span class="math-inline"><span class="msym">△</span></span></strong></td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">6</td>
+<td style="text-align:center">7</td>
+<td style="text-align:center">8</td>
+</tr>
+</tbody>
+</table></div>
+<div class="answer-line">답: ____________________________</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> <span class="math-inline">1</span>시간은 <span class="math-inline">60</span>분입니다. 시간을 <span class="math-inline"><span class="msym">□</span></span>시간, 분을 <span class="math-inline"><span class="msym">△</span></span>분이라 할 때 대응식을 쓰고, <span class="math-inline"><span class="msym">△</span><span class="mop">=</span>240</span>분일 때 몇 시간인지 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: __________________    답: ________ 시간</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 아래 표에서 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이의 대응 관계를 식으로 나타내고, <span class="math-inline"><span class="msym">□</span><span class="mop">=</span>10</span>일 때 <span class="math-inline"><span class="msym">△</span></span>의 값을 구하세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="math-inline"><span class="msym">□</span></span></th>
+<th style="text-align:center">1</th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">3</th>
+<th style="text-align:center">4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><span class="math-inline"><span class="msym">△</span></span></strong></td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">8</td>
+<td style="text-align:center">11</td>
+<td style="text-align:center">14</td>
+</tr>
+</tbody>
+</table></div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: ____________________    <span class="math-inline"><span class="msym">□</span><span class="mop">=</span>10</span>일 때 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span></span> ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> 처음에 <span class="math-inline">3,000</span>원이 들어 있는 저금통에 매일 <span class="math-inline">500</span>원씩 저금하려고 합니다. 지난 날 수를 <span class="math-inline"><span class="msym">□</span></span>일, 저금통에 모인 전체 돈을 <span class="math-inline"><span class="msym">△</span></span>원이라 할 때, 대응식을 쓰고 <span class="math-inline">14</span>일 뒤에 모인 돈을 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: ________________________    14일 뒤: ____________ 원</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 그림과 같이 성냥개비로 정삼각형을 옆으로 이어 붙였습니다. 정삼각형의 수를 <span class="math-inline"><span class="msym">□</span></span>, 성냥개비의 수를 <span class="math-inline"><span class="msym">△</span></span>이라 할 때, 대응식을 쓰고 정삼각형 <span class="math-inline">15</span>개를 만드는 데 필요한 성냥개비 수를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="성냥개비로 이어 붙인 정삼각형 1개, 2개, 3개" height="88" role="img" viewbox="0 0 460 95" width="430">
+<g fill="none" stroke="#0f766e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<polygon points="45,18 20,62 70,62"></polygon>
+<polygon points="155,18 130,62 180,62"></polygon>
+<polygon points="155,18 205,18 180,62"></polygon>
+<polygon points="295,18 270,62 320,62"></polygon>
+<polygon points="295,18 345,18 320,62"></polygon>
+<polygon points="345,18 320,62 370,62"></polygon>
+</g>
+<g fill="#1e293b" font-size="13" text-anchor="middle">
+<text x="45" y="84">1개 (3개)</text>
+<text x="168" y="84">2개 (5개)</text>
+<text x="320" y="84">3개 (7개)</text>
+<text font-size="18" x="415" y="45">…</text>
+</g>
+</svg>
+</div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">식: ____________________    15개일 때: ________ 개</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 두 양 <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span> 사이에 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>4<span class="mop">−</span>3</span>의 관계가 있습니다. 아래 표의 빈칸 (가), (나), (다)를 채우세요.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="math-inline"><span class="msym">□</span></span></th>
+<th style="text-align:center">2</th>
+<th style="text-align:center">5</th>
+<th style="text-align:center">(다)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><span class="math-inline"><span class="msym">△</span></span></strong></td>
+<td style="text-align:center">(가)</td>
+<td style="text-align:center">(나)</td>
+<td style="text-align:center">29</td>
+</tr>
+</tbody>
+</table></div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: (가) ______   (나) ______   (다) ______</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 대응식 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">−</span>5</span>로 나타낼 수 있는 생활 속 상황으로 알맞은 것은 어느 것인가요?</p>
+<ul>
+<li>① 한 봉지에 <span class="math-inline">5</span>개씩 든 사탕 <span class="math-inline"><span class="msym">□</span></span>봉지의 전체 사탕 수 <span class="math-inline"><span class="msym">△</span></span></li>
+<li>② 누나의 나이 <span class="math-inline"><span class="msym">□</span></span>살과 누나보다 <span class="math-inline">5</span>살 어린 동생의 나이 <span class="math-inline"><span class="msym">△</span></span>살</li>
+<li>③ 지우개 가격 <span class="math-inline"><span class="msym">□</span></span>원보다 <span class="math-inline">500</span>원 더 비싼 자의 가격 <span class="math-inline"><span class="msym">△</span></span>원</li>
+<li>④ 사과 <span class="math-inline"><span class="msym">□</span></span>개를 <span class="math-inline">5</span>명에게 똑같이 나누어 줄 때 한 명이 받는 사과 수 <span class="math-inline"><span class="msym">△</span></span></li>
+</ul>
+<div class="answer-line">답: ________________</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 의자 <span class="math-inline">1</span>개에는 다리가 <span class="math-inline">4</span>개 있습니다. 의자의 수를 <span class="math-inline"><span class="msym">□</span></span>, 다리의 수를 <span class="math-inline"><span class="msym">△</span></span>이라고 할 때, 지훈이가 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">÷</span>4</span>라고 식을 썼습니다. 지훈이의 식이 왜 틀렸는지 <strong>숫자를 넣어</strong> 설명하고, 바른 식을 쓰세요.</p>
+<div class="work-space large">설명 및 바른 식:</div>
+<div class="answer-line">바른 식: ________________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 그림처럼 정사각형 탁자 <span class="math-inline">1</span>개에 의자를 사방으로 <span class="math-inline">4</span>개 놓을 수 있습니다. 탁자를 옆으로 나란히 붙이면 맞닿는 면에는 의자를 놓을 수 없습니다. 다음 물음에 풀이 과정과 답을 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="탁자 1개에 의자 4개, 탁자 2개에 의자 6개, 탁자 3개에 의자 8개" height="98" role="img" viewbox="0 0 460 105" width="430">
+<g stroke="#1e293b" stroke-width="2">
+<rect fill="#d1fae5" height="34" width="34" x="35" y="30"></rect>
+<circle cx="52" cy="19" fill="#059669" r="5"></circle><circle cx="52" cy="75" fill="#059669" r="5"></circle>
+<circle cx="24" cy="47" fill="#059669" r="5"></circle><circle cx="80" cy="47" fill="#059669" r="5"></circle>
+<rect fill="#d1fae5" height="34" width="34" x="135" y="30"></rect>
+<rect fill="#d1fae5" height="34" width="34" x="169" y="30"></rect>
+<circle cx="152" cy="19" fill="#059669" r="5"></circle><circle cx="186" cy="19" fill="#059669" r="5"></circle>
+<circle cx="152" cy="75" fill="#059669" r="5"></circle><circle cx="186" cy="75" fill="#059669" r="5"></circle>
+<circle cx="124" cy="47" fill="#059669" r="5"></circle><circle cx="214" cy="47" fill="#059669" r="5"></circle>
+<rect fill="#d1fae5" height="34" width="34" x="275" y="30"></rect>
+<rect fill="#d1fae5" height="34" width="34" x="309" y="30"></rect>
+<rect fill="#d1fae5" height="34" width="34" x="343" y="30"></rect>
+<circle cx="292" cy="19" fill="#059669" r="5"></circle><circle cx="326" cy="19" fill="#059669" r="5"></circle><circle cx="360" cy="19" fill="#059669" r="5"></circle>
+<circle cx="292" cy="75" fill="#059669" r="5"></circle><circle cx="326" cy="75" fill="#059669" r="5"></circle><circle cx="360" cy="75" fill="#059669" r="5"></circle>
+<circle cx="264" cy="47" fill="#059669" r="5"></circle><circle cx="388" cy="47" fill="#059669" r="5"></circle>
+</g>
+<g fill="#1e293b" font-size="12.5" text-anchor="middle">
+<text x="52" y="98">탁자 1개 → 의자 4개</text>
+<text x="169" y="98">탁자 2개 → 의자 6개</text>
+<text x="326" y="98">탁자 3개 → 의자 8개</text>
+</g>
+</svg>
+</div>
+<p>(1) 탁자의 수를 <span class="math-inline"><span class="msym">□</span></span>, 의자의 수를 <span class="math-inline"><span class="msym">△</span></span>이라 할 때 대응 관계를 식으로 나타내세요.<br/>
+(2) 손님 <strong><span class="math-inline">24</span>명</strong>이 모두 앉으려면 탁자는 몇 개가 필요한지 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">(1) 식: ____________________    (2) 필요한 탁자: ________ 개</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> A 놀이공원은 입장료가 없고 놀이기구를 <span class="math-inline">1</span>번 탈 때마다 <span class="math-inline">2,000</span>원입니다. B 놀이공원은 입장료 <span class="math-inline">4,000</span>원을 내고 놀이기구를 <span class="math-inline">1</span>번 탈 때마다 <span class="math-inline">1,000</span>원입니다. 놀이기구 타는 횟수를 <span class="math-inline"><span class="msym">□</span></span>번이라 할 때, 두 놀이공원의 이용 요금 식을 각각 쓰고 놀이기구를 <strong><span class="math-inline">6</span>번</strong> 탄다면 어느 놀이공원이 얼마나 더 저렴한지 구하세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ____ 놀이공원이 ____________ 원 더 저렴함</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 우리 주변에서 대응식 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>5</span>로 나타낼 수 있는 생활 속 상황 <span class="math-inline">1</span>가지를 직접 만들고, <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span>가 무엇을 뜻하는지 쓴 뒤 <span class="math-inline"><span class="msym">□</span><span class="mop">=</span>1,2,3,4</span>일 때의 표를 완성하세요.</p>
+<div class="work-space large">생활 속 상황, 기호의 뜻, 대응표:</div>
+</div>
+
+  </main>
+</body>
+</html>

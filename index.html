@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="초등수학" />
+  <title>초등 수학 스스로 교실 — 2022 개정 교육과정</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="portal-header">
+    <div class="header-inner">
+      <a class="logo-wrap" href="./index.html">
+        <img class="logo-icon" src="./assets/icon.svg" alt="" width="40" height="40" />
+        <span class="logo-text">
+          <span class="logo-title">초등 수학 스스로 교실</span>
+          <span class="logo-sub">2022 개정 교육과정 · 태블릿 &amp; 노트북 학습 포털</span>
+        </span>
+      </a>
+      <div class="header-tools" role="toolbar" aria-label="화면 설정 및 안내">
+        <button class="icon-btn accent" type="button" data-action="open-install">📱 태블릿에 앱 추가</button>
+        <button class="icon-btn" type="button" data-action="font-dec" aria-label="글자 작게">가-</button>
+        <button class="icon-btn" type="button" data-action="font-reset" aria-label="기본 글자 크기">가</button>
+        <button class="icon-btn" type="button" data-action="font-inc" aria-label="글자 크게">가+</button>
+        <button class="icon-btn" type="button" data-action="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="portal-main">
+    <section class="hero-panel">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker">2022 개정 교육과정 (2026년 5·6학년 전면 적용)</span>
+          <h1>글과 그림으로 혼자 이해하는<br />초등학교 수학 교재실</h1>
+          <p class="hero-desc">
+            태블릿·노트북에서 바로 읽는 <strong>웹 HTML 교재</strong>와 가정에서 출력하는 <strong>A4 인쇄용 PDF 교재</strong>를 단원별로 한곳에 모았습니다.
+          </p>
+        </div>
+        <div class="progress-widget" aria-live="polite">
+          <div class="progress-top">
+            <span class="progress-label">⭐ 나의 학습 도장 진도</span>
+            <span id="progress-pct" class="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-count">도장 0 / 36개 완료</span>
+            <button class="reset-btn" type="button" data-action="reset-progress">초기화</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume-banner" class="resume-banner" aria-label="최근 학습 이어하기">
+      <div class="resume-info">
+        <span class="resume-icon">✨</span>
+        <div>
+          <p class="resume-kicker">방금 공부하던 곳 이어서 하기</p>
+          <p id="resume-title" class="resume-title"></p>
+        </div>
+      </div>
+      <a id="resume-link" class="resume-go" href="#">바로 이어보기 →</a>
+    </section>
+
+    <div class="control-bar">
+      <div class="semester-tabs" role="tablist" aria-label="학기 선택">
+        <button class="sem-tab active" type="button" role="tab" aria-selected="true" data-sem-filter="all">🌟 전체 보기 (12단원)</button><button class="sem-tab" type="button" role="tab" aria-selected="false" data-sem-filter="5학년_1학기">📘 5학년 1학기 (6단원)</button><button class="sem-tab" type="button" role="tab" aria-selected="false" data-sem-filter="5학년_2학기">📗 5학년 2학기 (6단원)</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="unit-search" class="search-input" type="search" placeholder="단원명 검색 (예: 분수, 약수, 직육면체, 넓이)" aria-label="단원 검색" />
+      </div>
+    </div>
+
+    <section aria-labelledby="shelf-title">
+      <div class="section-heading">
+        <h2 id="shelf-title">📚 한 번에 인쇄하는 합본 교재 (A4 PDF)</h2>
+        <span class="section-hint">표지 · 차례 · 단원별 페이지 나눔 · 쪽번호 포함</span>
+      </div>
+      <div class="shelf-grid">
+        
+        <div class="shelf-card" data-sem="5학년_1학기">
+          <div class="shelf-top">
+            <span class="sem-pill sem-1">5학년 1학기</span>
+            <a href="./5학년_1학기/html/index.html" style="font-size:0.82rem; font-weight:700; color:var(--blue); text-decoration:none;">학기 대시보드 →</a>
+          </div>
+          <h3>A4 정식 합본 교재 (한 번에 인쇄)</h3>
+          <div class="shelf-actions">
+            <a class="pdf-chip" href="./5학년_1학기/인쇄용_교재/5학년_1학기_개념서_합본.pdf" target="_blank" rel="noopener">📖 개념서<small>합본 PDF</small></a>
+            <a class="pdf-chip" href="./5학년_1학기/인쇄용_교재/5학년_1학기_문제집_합본.pdf" target="_blank" rel="noopener">✏️ 문제집<small>합본 PDF</small></a>
+            <a class="pdf-chip" href="./5학년_1학기/인쇄용_교재/5학년_1학기_정답과_해설_합본.pdf" target="_blank" rel="noopener">✅ 정답·해설<small>합본 PDF</small></a>
+          </div>
+        </div>
+        <div class="shelf-card" data-sem="5학년_2학기">
+          <div class="shelf-top">
+            <span class="sem-pill sem-2">5학년 2학기</span>
+            <a href="./5학년_2학기/html/index.html" style="font-size:0.82rem; font-weight:700; color:var(--blue); text-decoration:none;">학기 대시보드 →</a>
+          </div>
+          <h3>A4 정식 합본 교재 (한 번에 인쇄)</h3>
+          <div class="shelf-actions">
+            <a class="pdf-chip" href="./5학년_2학기/인쇄용_교재/5학년_2학기_개념서_합본.pdf" target="_blank" rel="noopener">📖 개념서<small>합본 PDF</small></a>
+            <a class="pdf-chip" href="./5학년_2학기/인쇄용_교재/5학년_2학기_문제집_합본.pdf" target="_blank" rel="noopener">✏️ 문제집<small>합본 PDF</small></a>
+            <a class="pdf-chip" href="./5학년_2학기/인쇄용_교재/5학년_2학기_정답과_해설_합본.pdf" target="_blank" rel="noopener">✅ 정답·해설<small>합본 PDF</small></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="units-title">
+      <div class="section-heading">
+        <h2 id="units-title">🗂️ 단원별 바로 공부하기</h2>
+        <span class="section-hint">공부를 마치면 카드 아래 <strong>도장 버튼</strong>을 눌러 체크해 보세요!</span>
+      </div>
+      <div class="unit-cards-grid">
+        
+        <article class="u-card" data-sem="5학년_1학기" data-search="5학년 1학기 5-1 1단원 자연수의 혼합 계산 [6수01-01]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-1">5-1 · 1단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수01-01]</span>
+          </div>
+          <h3 class="u-title">자연수의 혼합 계산</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_1학기/html/개념서/01_자연수의_혼합_계산.html" data-sem="5학년 1학기" data-title="1단원 자연수의 혼합 계산 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_1학기/html/문제집/01_자연수의_혼합_계산_문제.html" data-sem="5학년 1학기" data-title="1단원 자연수의 혼합 계산 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_1학기/html/정답과_해설/01_자연수의_혼합_계산_해설.html" data-sem="5학년 1학기" data-title="1단원 자연수의 혼합 계산 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_1학기/인쇄용_교재/개념서/01_자연수의_혼합_계산.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_1학기/인쇄용_교재/문제집/01_자연수의_혼합_계산_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_1학기/인쇄용_교재/정답과_해설/01_자연수의_혼합_계산_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_1학기:01:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:01:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:01:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_1학기" data-search="5학년 1학기 5-1 2단원 약수와 배수 [6수01-04] · [6수01-05]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-1">5-1 · 2단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수01-04] · [6수01-05]</span>
+          </div>
+          <h3 class="u-title">약수와 배수</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_1학기/html/개념서/02_약수와_배수.html" data-sem="5학년 1학기" data-title="2단원 약수와 배수 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_1학기/html/문제집/02_약수와_배수_문제.html" data-sem="5학년 1학기" data-title="2단원 약수와 배수 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_1학기/html/정답과_해설/02_약수와_배수_해설.html" data-sem="5학년 1학기" data-title="2단원 약수와 배수 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_1학기/인쇄용_교재/개념서/02_약수와_배수.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_1학기/인쇄용_교재/문제집/02_약수와_배수_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_1학기/인쇄용_교재/정답과_해설/02_약수와_배수_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_1학기:02:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:02:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:02:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_1학기" data-search="5학년 1학기 5-1 3단원 규칙과 대응 [6수02-01]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-1">5-1 · 3단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수02-01]</span>
+          </div>
+          <h3 class="u-title">규칙과 대응</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_1학기/html/개념서/03_규칙과_대응.html" data-sem="5학년 1학기" data-title="3단원 규칙과 대응 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_1학기/html/문제집/03_규칙과_대응_문제.html" data-sem="5학년 1학기" data-title="3단원 규칙과 대응 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_1학기/html/정답과_해설/03_규칙과_대응_해설.html" data-sem="5학년 1학기" data-title="3단원 규칙과 대응 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_1학기/인쇄용_교재/개념서/03_규칙과_대응.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_1학기/인쇄용_교재/문제집/03_규칙과_대응_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_1학기/인쇄용_교재/정답과_해설/03_규칙과_대응_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_1학기:03:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:03:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:03:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_1학기" data-search="5학년 1학기 5-1 4단원 약분과 통분 [6수01-06] · [6수01-07]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-1">5-1 · 4단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수01-06] · [6수01-07]</span>
+          </div>
+          <h3 class="u-title">약분과 통분</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_1학기/html/개념서/04_약분과_통분.html" data-sem="5학년 1학기" data-title="4단원 약분과 통분 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_1학기/html/문제집/04_약분과_통분_문제.html" data-sem="5학년 1학기" data-title="4단원 약분과 통분 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_1학기/html/정답과_해설/04_약분과_통분_해설.html" data-sem="5학년 1학기" data-title="4단원 약분과 통분 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_1학기/인쇄용_교재/개념서/04_약분과_통분.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_1학기/인쇄용_교재/문제집/04_약분과_통분_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_1학기/인쇄용_교재/정답과_해설/04_약분과_통분_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_1학기:04:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:04:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:04:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_1학기" data-search="5학년 1학기 5-1 5단원 분수의 덧셈과 뺄셈 [6수01-08]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-1">5-1 · 5단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수01-08]</span>
+          </div>
+          <h3 class="u-title">분수의 덧셈과 뺄셈</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_1학기/html/개념서/05_분수의_덧셈과_뺄셈.html" data-sem="5학년 1학기" data-title="5단원 분수의 덧셈과 뺄셈 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_1학기/html/문제집/05_분수의_덧셈과_뺄셈_문제.html" data-sem="5학년 1학기" data-title="5단원 분수의 덧셈과 뺄셈 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_1학기/html/정답과_해설/05_분수의_덧셈과_뺄셈_해설.html" data-sem="5학년 1학기" data-title="5단원 분수의 덧셈과 뺄셈 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_1학기/인쇄용_교재/개념서/05_분수의_덧셈과_뺄셈.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_1학기/인쇄용_교재/문제집/05_분수의_덧셈과_뺄셈_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_1학기/인쇄용_교재/정답과_해설/05_분수의_덧셈과_뺄셈_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_1학기:05:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:05:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:05:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_1학기" data-search="5학년 1학기 5-1 6단원 다각형의 둘레와 넓이 [6수03-11] · [6수03-14]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-1">5-1 · 6단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수03-11] · [6수03-14]</span>
+          </div>
+          <h3 class="u-title">다각형의 둘레와 넓이</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_1학기/html/개념서/06_다각형의_둘레와_넓이.html" data-sem="5학년 1학기" data-title="6단원 다각형의 둘레와 넓이 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_1학기/html/문제집/06_다각형의_둘레와_넓이_문제.html" data-sem="5학년 1학기" data-title="6단원 다각형의 둘레와 넓이 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_1학기/html/정답과_해설/06_다각형의_둘레와_넓이_해설.html" data-sem="5학년 1학기" data-title="6단원 다각형의 둘레와 넓이 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_1학기/인쇄용_교재/개념서/06_다각형의_둘레와_넓이.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_1학기/인쇄용_교재/문제집/06_다각형의_둘레와_넓이_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_1학기/인쇄용_교재/정답과_해설/06_다각형의_둘레와_넓이_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_1학기:06:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:06:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_1학기:06:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_2학기" data-search="5학년 2학기 5-2 1단원 수의 범위와 어림하기 [6수01-02] · [6수01-03]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-2">5-2 · 1단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수01-02] · [6수01-03]</span>
+          </div>
+          <h3 class="u-title">수의 범위와 어림하기</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_2학기/html/개념서/01_수의_범위와_어림하기.html" data-sem="5학년 2학기" data-title="1단원 수의 범위와 어림하기 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_2학기/html/문제집/01_수의_범위와_어림하기_문제.html" data-sem="5학년 2학기" data-title="1단원 수의 범위와 어림하기 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_2학기/html/정답과_해설/01_수의_범위와_어림하기_해설.html" data-sem="5학년 2학기" data-title="1단원 수의 범위와 어림하기 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_2학기/인쇄용_교재/개념서/01_수의_범위와_어림하기.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_2학기/인쇄용_교재/문제집/01_수의_범위와_어림하기_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_2학기/인쇄용_교재/정답과_해설/01_수의_범위와_어림하기_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_2학기:01:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:01:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:01:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_2학기" data-search="5학년 2학기 5-2 2단원 분수의 곱셈 [6수01-09]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-2">5-2 · 2단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수01-09]</span>
+          </div>
+          <h3 class="u-title">분수의 곱셈</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_2학기/html/개념서/02_분수의_곱셈.html" data-sem="5학년 2학기" data-title="2단원 분수의 곱셈 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_2학기/html/문제집/02_분수의_곱셈_문제.html" data-sem="5학년 2학기" data-title="2단원 분수의 곱셈 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_2학기/html/정답과_해설/02_분수의_곱셈_해설.html" data-sem="5학년 2학기" data-title="2단원 분수의 곱셈 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_2학기/인쇄용_교재/개념서/02_분수의_곱셈.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_2학기/인쇄용_교재/문제집/02_분수의_곱셈_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_2학기/인쇄용_교재/정답과_해설/02_분수의_곱셈_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_2학기:02:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:02:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:02:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_2학기" data-search="5학년 2학기 5-2 3단원 합동과 대칭 [6수03-01] · [6수03-02]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-2">5-2 · 3단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수03-01] · [6수03-02]</span>
+          </div>
+          <h3 class="u-title">합동과 대칭</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_2학기/html/개념서/03_합동과_대칭.html" data-sem="5학년 2학기" data-title="3단원 합동과 대칭 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_2학기/html/문제집/03_합동과_대칭_문제.html" data-sem="5학년 2학기" data-title="3단원 합동과 대칭 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_2학기/html/정답과_해설/03_합동과_대칭_해설.html" data-sem="5학년 2학기" data-title="3단원 합동과 대칭 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_2학기/인쇄용_교재/개념서/03_합동과_대칭.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_2학기/인쇄용_교재/문제집/03_합동과_대칭_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_2학기/인쇄용_교재/정답과_해설/03_합동과_대칭_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_2학기:03:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:03:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:03:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_2학기" data-search="5학년 2학기 5-2 4단원 소수의 곱셈 [6수01-13]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-2">5-2 · 4단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수01-13]</span>
+          </div>
+          <h3 class="u-title">소수의 곱셈</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_2학기/html/개념서/04_소수의_곱셈.html" data-sem="5학년 2학기" data-title="4단원 소수의 곱셈 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_2학기/html/문제집/04_소수의_곱셈_문제.html" data-sem="5학년 2학기" data-title="4단원 소수의 곱셈 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_2학기/html/정답과_해설/04_소수의_곱셈_해설.html" data-sem="5학년 2학기" data-title="4단원 소수의 곱셈 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_2학기/인쇄용_교재/개념서/04_소수의_곱셈.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_2학기/인쇄용_교재/문제집/04_소수의_곱셈_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_2학기/인쇄용_교재/정답과_해설/04_소수의_곱셈_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_2학기:04:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:04:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:04:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_2학기" data-search="5학년 2학기 5-2 5단원 직육면체 [6수03-03] · [6수03-04]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-2">5-2 · 5단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수03-03] · [6수03-04]</span>
+          </div>
+          <h3 class="u-title">직육면체</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_2학기/html/개념서/05_직육면체.html" data-sem="5학년 2학기" data-title="5단원 직육면체 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_2학기/html/문제집/05_직육면체_문제.html" data-sem="5학년 2학기" data-title="5단원 직육면체 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_2학기/html/정답과_해설/05_직육면체_해설.html" data-sem="5학년 2학기" data-title="5단원 직육면체 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_2학기/인쇄용_교재/개념서/05_직육면체.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_2학기/인쇄용_교재/문제집/05_직육면체_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_2학기/인쇄용_교재/정답과_해설/05_직육면체_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_2학기:05:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:05:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:05:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+        <article class="u-card" data-sem="5학년_2학기" data-search="5학년 2학기 5-2 6단원 평균과 가능성 [6수04-01] · [6수04-04] · [6수04-05] · [6수04-06]">
+          <div class="u-head">
+            <div class="u-badges">
+              <span class="sem-pill sem-2">5-2 · 6단원</span>
+              <span class="u-master-tag">🏆 마스터!</span>
+            </div>
+            <span class="u-code">[6수04-01] · [6수04-04] · [6수04-05] · [6수04-06]</span>
+          </div>
+          <h3 class="u-title">평균과 가능성</h3>
+          <div class="u-web-grid"><a class="study-btn concept" href="./5학년_2학기/html/개념서/06_평균과_가능성.html" data-sem="5학년 2학기" data-title="6단원 평균과 가능성 (개념서)"><span class="emoji">📖</span>개념서</a><a class="study-btn workbook" href="./5학년_2학기/html/문제집/06_평균과_가능성_문제.html" data-sem="5학년 2학기" data-title="6단원 평균과 가능성 (연습 문제집)"><span class="emoji">✏️</span>문제집</a><a class="study-btn solution" href="./5학년_2학기/html/정답과_해설/06_평균과_가능성_해설.html" data-sem="5학년 2학기" data-title="6단원 평균과 가능성 (정답과 해설)"><span class="emoji">✅</span>정답·해설</a></div>
+          <div class="u-pdf-row">
+            <span class="u-pdf-label">🖨️ A4 인쇄 PDF</span>
+            <div class="u-pdf-links"><a href="./5학년_2학기/인쇄용_교재/개념서/06_평균과_가능성.pdf" target="_blank" rel="noopener">개념</a><a href="./5학년_2학기/인쇄용_교재/문제집/06_평균과_가능성_문제.pdf" target="_blank" rel="noopener">문제</a><a href="./5학년_2학기/인쇄용_교재/정답과_해설/06_평균과_가능성_해설.pdf" target="_blank" rel="noopener">해설</a></div>
+          </div>
+          <div class="stamp-row" aria-label="학습 완료 도장"><button class="stamp-btn" type="button" data-stamp="5학년_2학기:06:concept" data-label="개념" aria-pressed="false">○ 개념</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:06:workbook" data-label="문제" aria-pressed="false">○ 문제</button><button class="stamp-btn" type="button" data-stamp="5학년_2학기:06:solution" data-label="채점" aria-pressed="false">○ 채점</button></div>
+        </article>
+      </div>
+      <div id="empty-state" class="empty-state">
+        검색어와 일치하는 단원이 없어요. 다른 단어로 검색해 보세요!
+      </div>
+    </section>
+  </main>
+
+  <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-title">
+    <div class="dialog-head">
+      <h3 id="install-title">📱 태블릿·스마트폰 홈 화면에 앱처럼 추가하기</h3>
+      <button class="icon-btn" type="button" data-action="close-install" aria-label="닫기">✕</button>
+    </div>
+    <p style="margin-top:0; font-size:0.9rem; color:var(--text-muted);">
+      아이들이 브라우저 주소를 매번 입력하지 않고, 홈 화면 아이콘을 한 번만 눌러 바로 공부할 수 있어요!
+    </p>
+    <div class="dialog-step">
+      <strong>🍎 아이패드 / 아이폰 (Safari)</strong>
+      1. Safari로 이 사이트 주소를 엽니다.<br />
+      2. 화면 위쪽 <strong>공유 버튼(⬆️)</strong>을 누릅니다.<br />
+      3. <strong>「홈 화면에 추가」</strong> → 오른쪽 위 <strong>「추가」</strong>를 누르면 완료!
+    </div>
+    <div class="dialog-step">
+      <strong>🤖 갤럭시 탭 / 안드로이드 (Chrome · 삼성 인터넷)</strong>
+      1. Chrome 또는 삼성 인터넷으로 이 사이트를 엽니다.<br />
+      2. 오른쪽 위 <strong>메뉴(⋮ 또는 ≡)</strong>를 누릅니다.<br />
+      3. <strong>「홈 화면에 추가」</strong>(또는 앱 설치)를 누르면 아이콘이 생깁니다!
+    </div>
+    <div class="dialog-step">
+      <strong>💻 노트북 (Chrome · Edge)</strong>
+      주소창 오른쪽 끝 <strong>별표(⭐ 북마크)</strong>를 누르거나, 메뉴 → <strong>「바로가기 만들기」</strong>로 바탕화면에 놓아두세요.
+    </div>
+  </dialog>
+
+  <footer class="portal-footer">
+    2022 개정 교육과정 기준 · 한국 초등학교 수학 자기주도 학습 교재실 (학습 도장과 최근 본 단원은 현재 기기 브라우저에 자동 저장됩니다)
+  </footer>
+  <script src="./assets/portal.js"></script>
+</body>
+</html>

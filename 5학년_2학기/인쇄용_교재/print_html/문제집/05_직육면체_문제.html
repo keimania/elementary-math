@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>5단원 연습 문제집 — 직육면체 (인쇄용)</title>
+  <style>/* A4 인쇄용 정식 교재 스타일 */
+@page {
+  size: A4 portrait;
+  margin: 17mm 14mm 18mm 14mm;
+  @top-left {
+    content: "초등 5학년 2학기 수학 · 연습 문제집";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "2022 개정 교육과정";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-center {
+    content: "— " counter(page) " / " counter(pages) " —";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 9pt;
+    color: #475569;
+  }
+}
+
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Hancom Gothic", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 10pt;
+  line-height: 1.64;
+}
+
+/* 합본 교재 표지 (출판 교재 에디토리얼 디자인) */
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 24mm 20mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-left: 14mm solid #059669;
+  break-after: page;
+}
+.cover-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.book-cover > *:not(.cover-art-bg) { position: relative; z-index: 1; }
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-grade-emblem {
+  font-size: 26pt;
+  font-weight: 900;
+  color: #059669;
+  opacity: 0.9;
+  letter-spacing: -0.02em;
+}
+.cover-tag {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  padding: 5pt 14pt;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.cover-main { margin-top: 28mm; }
+.cover-sub {
+  font-family: "KoPubBatangBold", "Hancom Gothic", serif;
+  font-size: 16pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 8pt;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #059669;
+  margin: 0 0 14pt;
+  letter-spacing: -0.02em;
+}
+.cover-desc {
+  font-size: 11.8pt;
+  color: #334155;
+  max-width: 145mm;
+  line-height: 1.72;
+}
+.cover-info-box {
+  margin-top: 24mm;
+  border: 1.6pt solid #059669;
+  border-radius: 10pt;
+  padding: 14pt 18pt;
+  background: rgba(255, 255, 255, 0.94);
+}
+.cover-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6.5pt 0;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  font-size: 10.8pt;
+}
+.cover-info-row:last-child { border-bottom: 0; }
+.cover-footer {
+  font-family: "KoPubBatangMedium", "Hancom Gothic", serif;
+  font-size: 9.2pt;
+  color: #64748b;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 9pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 차례 페이지 */
+.book-toc {
+  break-after: page;
+  padding-top: 4mm;
+}
+.book-toc h1 {
+  font-size: 20pt;
+  color: #059669;
+  border-bottom: 2.5pt solid #059669;
+  padding-bottom: 6pt;
+  margin: 0 0 14pt;
+}
+.toc-book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10pt 12pt;
+  margin-bottom: 8pt;
+  border: 1pt solid #cbd5e1;
+  border-left: 5pt solid #059669;
+  border-radius: 6pt;
+  background: #ffffff;
+}
+.toc-unit-title { font-size: 12pt; font-weight: 800; color: #1e293b; }
+.toc-unit-code { font-size: 9pt; color: #64748b; font-family: "Consolas", monospace; }
+
+/* 단원 시작 구분 */
+.unit-chapter {
+  break-before: page;
+}
+.unit-chapter.first-single {
+  break-before: auto;
+}
+
+/* 본문 타이포그래피 & 챕터 배너 */
+.chapter-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin: 0 0 10pt;
+  padding: 7pt 10pt;
+  background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 78%);
+  border: 1.1pt solid #cbd5e1;
+  border-left: 5.5pt solid #059669;
+  border-radius: 8pt;
+  break-after: avoid;
+}
+.chapter-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38pt;
+  height: 38pt;
+  border-radius: 7pt;
+  background: #059669;
+  color: #ffffff;
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+.chapter-num-lbl { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; }
+.chapter-num-val { font-size: 14.5pt; font-weight: 900; }
+.chapter-h1 {
+  font-size: 16pt !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  font-size: 17pt;
+  line-height: 1.3;
+  color: #059669;
+  border-bottom: 2.2pt solid #059669;
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+}
+h2 {
+  font-size: 12pt;
+  color: #111827;
+  background: #ecfdf5;
+  border-left: 4pt solid #059669;
+  padding: 3.5pt 8pt;
+  margin: 12pt 0 6pt;
+  border-radius: 0 5pt 5pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.8pt;
+  color: #059669;
+  margin: 10pt 0 4.5pt;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10pt;
+  margin: 7pt 0 3.5pt;
+  break-after: avoid;
+}
+h4.warn-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 0.8pt solid #fca5a5;
+  font-size: 9.2pt;
+}
+h4.check-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 0.8pt solid #6ee7b7;
+  font-size: 9.2pt;
+}
+p { margin: 3.5pt 0 5.5pt; }
+ul, ol { margin: 3.5pt 0 6pt; padding-left: 17pt; }
+li { margin: 1.8pt 0; }
+hr { border: 0; border-top: 0.7pt dashed #cbd5e1; margin: 9pt 0; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 6.5pt 9.5pt;
+  background: #ecfdf5;
+  border-left: 3.5pt solid #059669;
+  border-radius: 0 6pt 6pt 0;
+  break-inside: avoid;
+}
+blockquote.box-rule {
+  background: #ffffff;
+  border: 1.4pt solid #059669;
+  border-left-width: 5pt;
+  border-radius: 7pt;
+}
+blockquote.box-guide {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-left: 3pt solid #64748b;
+  border-radius: 5pt;
+  font-size: 8.8pt;
+  color: #475569;
+}
+blockquote.box-tip {
+  background: #fffbeb;
+  border: 0.9pt solid #fcd34d;
+  border-left: 4pt solid #d97706;
+  border-radius: 6pt;
+}
+blockquote p { margin: 2pt 0; }
+
+.figure-box {
+  margin: 6pt 0 8pt;
+  padding: 6pt 8pt 5pt;
+  background: #fcfdff;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 7pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-box svg { max-width: 100%; height: auto; display: inline-block; }
+.figure-box figcaption {
+  margin-top: 3.5pt;
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.prob-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5pt;
+  margin: 5pt 0;
+}
+.prob-grid-2col .problem-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 28mm;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3pt;
+  font-size: 9.2pt;
+}
+pre {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 7pt 9pt;
+  margin: 6pt 0;
+  line-height: 1.45;
+  overflow: hidden;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  font-size: 8.9pt;
+}
+
+.table-wrap { margin: 7pt 0; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+}
+th, td {
+  border: 0.7pt solid #94a3b8;
+  padding: 4.5pt 6pt;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #ecfdf5;
+  font-weight: 700;
+}
+
+details {
+  margin: 6pt 0 9pt;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 0 8pt 5pt;
+  break-inside: avoid;
+}
+summary {
+  font-weight: 700;
+  color: #059669;
+  padding: 4pt 0;
+  list-style: none;
+}
+
+/* 수식 */
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 600;
+  gap: 0.07em;
+  line-height: 1.15;
+}
+.math-inline sup, .math-display sup {
+  align-self: flex-start;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  top: -0.22em;
+}
+.math-inline sub, .math-display sub {
+  align-self: flex-end;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  bottom: -0.18em;
+}
+.math-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  margin: 6pt 0;
+  padding: 5pt 8pt;
+  background: #f8fafc;
+  border: 0.6pt solid #e2e8f0;
+  border-radius: 6pt;
+  font-size: 11pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.math-mixed { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: middle; }
+.mwhole { font-size: 1.04em; }
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.mnum { padding: 0 0.22em 0.06em; border-bottom: 1.1pt solid #111827; text-align: center; }
+.mden { padding: 0.06em 0.22em 0; text-align: center; }
+.mop { padding: 0 0.15em; }
+.mtext { font-weight: 600; }
+.msym { font-size: 1.04em; padding: 0 0.05em; }
+.mparen-big { font-size: 1.3em; font-weight: 400; padding: 0 0.06em; }
+.mspace-thin { display: inline-block; width: 0.2em; }
+.mspace-med { display: inline-block; width: 0.36em; }
+.mspace-quad { display: inline-block; width: 0.9em; }
+.mspace-qquad { display: inline-block; width: 1.8em; }
+
+/* 문제집 전용 인쇄 카드 */
+.worksheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6pt 12pt;
+  padding: 7pt 10pt;
+  margin: 6pt 0 10pt;
+  border: 1.2pt solid #64748b;
+  border-radius: 6pt;
+  background: #f8fafc;
+  font-size: 9.5pt;
+}
+.problem-card {
+  border: 0.9pt solid #cbd5e1;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin: 7pt 0;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.problem-card.essay {
+  border-color: #059669;
+}
+.prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
+.prob-num {
+  display: inline-block;
+  min-width: 19pt;
+  text-align: center;
+  padding: 1pt 4pt;
+  margin-right: 5pt;
+  border-radius: 4pt;
+  background: #059669;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9pt;
+}
+.prob-expr { text-align: center; margin: 4pt 0; font-size: 10.5pt; }
+.svg-box {
+  display: flex;
+  justify-content: center;
+  margin: 5pt 0;
+  padding: 4pt;
+  break-inside: avoid;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+.work-space {
+  margin: 5pt 0;
+  padding: 4pt 7pt;
+  border: 0.8pt dashed #94a3b8;
+  border-radius: 5pt;
+  color: #64748b;
+  font-size: 8.5pt;
+}
+.work-space.small { min-height: 20mm; }
+.work-space.large {
+  min-height: 44mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 7.8mm,
+    #e2e8f0 8.1mm
+  );
+}
+.answer-line {
+  margin-top: 4pt;
+  text-align: right;
+  font-weight: 700;
+  font-size: 9.8pt;
+}
+</style>
+</head>
+<body>
+  <main class="unit-chapter first-single">
+    <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">05</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 직육면체</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 2학기 5단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li>직육면체·정육면체 공통: <strong>면 6개, 모서리 12개, 꼭짓점 8개</strong> / 한 면과 <strong>평행한 면 1개</strong>, <strong>수직인 면 4개</strong>!</li>
+<li><strong>겨냥도</strong>(보이는 선 실선 9개, 안 보이는 선 점선 3개) vs <strong>전개도</strong>(바깥 잘린 선 실선, 안쪽 접는 선 점선)!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="prob-grid-2col">
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 직육면체의 구성 요소 개수를 쓰세요.</p>
+<p>면: ___개,   모서리: ___개,   꼭짓점: ___개</p>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 정육면체에 대한 설명으로 <strong>옳은 것</strong>을 고르세요.</p>
+<p>① 직사각형 중 정사각형이 아닌 면이 있다.<br/>② 모든 정육면체는 직육면체라고 할 수 있다.</p>
+<div class="answer-line">답: ________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 직육면체의 겨냥도에서 보이는 모서리는 (      )으로 ___개, 보이지 않는 모서리는 (      )으로 ___개 그립니다.</p>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 직육면체에서 한 면과 <strong>평행한 면</strong>은 ___개이고, <strong>수직인 면</strong>은 ___개입니다.</p>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 가로 <span class="math-inline">7<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">4<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이 <span class="math-inline">5<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직육면체의 모든 모서리 길이의 합을 구하세요.</p>
+<div class="answer-line">답: ________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 한 모서리의 길이가 <span class="math-inline">9<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정육면체의 모든 모서리 길이의 합을 구하세요.</p>
+<div class="answer-line">답: ________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 전개도에서 면 <strong>나</strong>와 평행한 면, 면 <strong>가</strong>와 평행한 면을 각각 찾으세요.</p>
+<div class="svg-box">
+<svg aria-label="1-4-1 모양 전개도: 위 가, 가운데 나 다 라 마, 아래 바" height="104" role="img" viewbox="0 0 210 112" width="195">
+<g fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6">
+<rect height="28" width="32" x="64" y="8"></rect><rect height="36" width="32" x="32" y="36"></rect><rect height="36" width="32" x="64" y="36"></rect>
+<rect height="36" width="32" x="96" y="36"></rect><rect height="36" width="32" x="128" y="36"></rect><rect height="28" width="32" x="64" y="72"></rect>
+</g>
+<g fill="#1e293b" font-size="12" font-weight="bold" text-anchor="middle">
+<text x="80" y="26">가</text><text x="48" y="58">나</text><text x="80" y="58">다</text><text x="112" y="58">라</text><text x="144" y="58">마</text><text x="80" y="91">바</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">나↔____,   가↔____</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 전개도에서 잘린 바깥 테두리는 (      )으로, 안쪽 접히는 선은 (      )으로 그립니다.</p>
+</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> 그림의 직육면체에서 <strong>밑면 1개의 넓이</strong>와 <strong>가장 작은 옆면 1개의 넓이</strong>를 각각 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="가로 10cm, 세로 6cm, 높이 4cm인 직육면체 겨냥도" height="122" role="img" viewbox="0 0 270 132" width="250">
+<polygon fill="#dbeafe" points="36,48 166,48 206,20 76,20" stroke="#1d4ed8" stroke-width="2"></polygon>
+<polygon fill="#eff6ff" points="36,48 166,48 166,104 36,104" stroke="#1d4ed8" stroke-width="2"></polygon>
+<polygon fill="#bfdbfe" points="166,48 206,20 206,76 166,104" stroke="#1d4ed8" stroke-width="2"></polygon>
+<g stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.5">
+<line x1="76" x2="76" y1="20" y2="76"></line><line x1="76" x2="36" y1="76" y2="104"></line><line x1="76" x2="206" y1="76" y2="76"></line>
+</g>
+<g fill="#1e293b" font-size="12.5" font-weight="bold">
+<text text-anchor="middle" x="101" y="122">10 cm</text>
+<text x="200" y="102">6 cm</text>
+<text fill="#dc2626" x="214" y="54">4 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">밑면: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>    가장 작은 옆면: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 모든 모서리 길이의 합이 <span class="math-inline">84<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정육면체가 있습니다. 이 정육면체의 <strong>한 면의 넓이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> 가로가 <span class="math-inline">12<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>이고 모든 모서리 길이의 합이 <span class="math-inline">100<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직육면체의 <strong>높이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 다음 정육면체 전개도 중에서 접었을 때 <strong>정육면체를 만들 수 없는 것</strong>을 찾아 기호를 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="정육면체 전개도 보기 1번, 2번(가능), 3번(면이 겹쳐 불가능)" height="100" role="img" viewbox="0 0 460 108" width="430">
+<g fill="#ecfdf5" stroke="#047857" stroke-width="1.7">
+<rect height="22" width="22" x="44" y="12"></rect><rect height="22" width="22" x="22" y="34"></rect><rect height="22" width="22" x="44" y="34"></rect><rect height="22" width="22" x="66" y="34"></rect><rect height="22" width="22" x="88" y="34"></rect><rect height="22" width="22" x="66" y="56"></rect>
+<rect height="22" width="22" x="172" y="12"></rect><rect height="22" width="22" x="194" y="12"></rect><rect height="22" width="22" x="194" y="34"></rect><rect height="22" width="22" x="216" y="34"></rect><rect height="22" width="22" x="238" y="34"></rect><rect height="22" width="22" x="238" y="56"></rect>
+<rect height="22" width="22" x="330" y="12"></rect><rect height="22" width="22" x="352" y="12"></rect><rect height="22" width="22" x="330" y="34"></rect><rect height="22" width="22" x="352" y="34"></rect><rect height="22" width="22" x="374" y="34"></rect><rect height="22" width="22" x="396" y="34"></rect>
+</g>
+<g fill="#1e293b" font-size="13" font-weight="bold" text-anchor="middle">
+<text x="66" y="98">①</text><text x="216" y="98">②</text><text x="368" y="98">③</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 가로 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">5<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이 <span class="math-inline">3<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직육면체의 전개도를 펼쳤을 때, <strong><span class="math-inline">6</span>개 면의 넓이의 합</strong>은 모두 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 주사위는 마주 보는 두 면의 눈의 합이 항상 <span class="math-inline">7</span>입니다. 아래 주사위 전개도에서 ㄱ, ㄴ, ㄷ에 알맞은 수를 각각 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="주사위 전개도: 위 1, 가운데 2, 3, ㄱ, ㄴ, 아래 ㄷ" height="104" role="img" viewbox="0 0 210 112" width="195">
+<g fill="#fef3c7" stroke="#b45309" stroke-width="1.7">
+<rect height="28" width="32" x="64" y="8"></rect><rect height="32" width="32" x="32" y="36"></rect><rect height="32" width="32" x="64" y="36"></rect>
+<rect height="32" width="32" x="96" y="36"></rect><rect height="32" width="32" x="128" y="36"></rect><rect height="28" width="32" x="64" y="68"></rect>
+</g>
+<g fill="#1e293b" font-size="14" font-weight="bold" text-anchor="middle">
+<text x="80" y="27">1</text><text x="48" y="57">2</text><text x="80" y="57">3</text>
+<text fill="#dc2626" x="112" y="57">ㄱ</text><text fill="#dc2626" x="144" y="57">ㄴ</text><text fill="#dc2626" x="80" y="87">ㄷ</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">ㄱ: ____   ㄴ: ____   ㄷ: ____</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 서준이가 "직육면체는 모두 정육면체야!"라고 말했고, 하윤이는 "아니야, 정육면체가 모두 직육면체야!"라고 말했습니다. 누구의 말이 맞는지 쓰고, 그 이유를 직사각형과 정사각형의 성질과 연결해 설명하세요.</p>
+<div class="work-space large">설명:</div>
+<div class="answer-line">맞는 사람: ________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 가로 <span class="math-inline">20<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">15<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 선물 상자를 그림처럼 십자 모양으로 끈으로 묶으려고 합니다. 매듭을 묶는 데 <span class="math-inline">25<span class="mspace-thin"></span><span class="mtext">cm</span></span>가 더 필요하다면, 필요한 끈의 전체 길이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인지 풀이 과정과 답을 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="가로 20cm, 세로 15cm, 높이 10cm 상자를 십자 모양으로 묶은 선물 상자" height="115" role="img" viewbox="0 0 260 125" width="240">
+<polygon fill="#fef3c7" points="36,46 156,46 196,20 76,20" stroke="#b45309" stroke-width="2"></polygon>
+<polygon fill="#fffbeb" points="36,46 156,46 156,102 36,102" stroke="#b45309" stroke-width="2"></polygon>
+<polygon fill="#fde68a" points="156,46 196,20 196,76 156,102" stroke="#b45309" stroke-width="2"></polygon>
+<g stroke="#dc2626" stroke-width="3">
+<line x1="96" x2="96" y1="46" y2="102"></line><line x1="96" x2="136" y1="46" y2="20"></line>
+<line x1="56" x2="176" y1="33" y2="33"></line><line x1="176" x2="176" y1="33" y2="89"></line>
+</g>
+<circle cx="116" cy="33" fill="#dc2626" r="5"></circle>
+<g fill="#1e293b" font-size="12" font-weight="bold">
+<text text-anchor="middle" x="96" y="118">20 cm</text><text x="190" y="96">15 cm</text><text x="202" y="54">10 cm</text>
+</g>
+</svg>
+</div>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 어떤 학생이 직육면체 전개도를 그렸는데, 가운데 4개 면의 <strong>위쪽에 밑면 2개를 나란히</strong> 붙여 그려서 접었더니 상자가 완성되지 않았습니다. 이 전개도로 직육면체를 만들 수 없는 이유를 설명하세요.</p>
+<div class="work-space large">설명:</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 한 모서리가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정육면체와 <strong>모든 모서리 길이의 합이 같은 직육면체</strong>를 만들려고 합니다. 직육면체의 가로가 <span class="math-inline">11<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">7<span class="mspace-thin"></span><span class="mtext">cm</span></span>라면 높이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인지 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+
+  </main>
+</body>
+</html>

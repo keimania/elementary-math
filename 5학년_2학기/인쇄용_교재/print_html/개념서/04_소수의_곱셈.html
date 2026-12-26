@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>4단원. 소수의 곱셈 (인쇄용)</title>
+  <style>/* A4 인쇄용 정식 교재 스타일 */
+@page {
+  size: A4 portrait;
+  margin: 17mm 14mm 18mm 14mm;
+  @top-left {
+    content: "초등 5학년 2학기 수학 · 개념서";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "2022 개정 교육과정";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-center {
+    content: "— " counter(page) " / " counter(pages) " —";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 9pt;
+    color: #475569;
+  }
+}
+
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Hancom Gothic", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 10pt;
+  line-height: 1.64;
+}
+
+/* 합본 교재 표지 (출판 교재 에디토리얼 디자인) */
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 24mm 20mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-left: 14mm solid #2563eb;
+  break-after: page;
+}
+.cover-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.book-cover > *:not(.cover-art-bg) { position: relative; z-index: 1; }
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-grade-emblem {
+  font-size: 26pt;
+  font-weight: 900;
+  color: #2563eb;
+  opacity: 0.9;
+  letter-spacing: -0.02em;
+}
+.cover-tag {
+  display: inline-block;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  padding: 5pt 14pt;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.cover-main { margin-top: 28mm; }
+.cover-sub {
+  font-family: "KoPubBatangBold", "Hancom Gothic", serif;
+  font-size: 16pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 8pt;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #2563eb;
+  margin: 0 0 14pt;
+  letter-spacing: -0.02em;
+}
+.cover-desc {
+  font-size: 11.8pt;
+  color: #334155;
+  max-width: 145mm;
+  line-height: 1.72;
+}
+.cover-info-box {
+  margin-top: 24mm;
+  border: 1.6pt solid #2563eb;
+  border-radius: 10pt;
+  padding: 14pt 18pt;
+  background: rgba(255, 255, 255, 0.94);
+}
+.cover-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6.5pt 0;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  font-size: 10.8pt;
+}
+.cover-info-row:last-child { border-bottom: 0; }
+.cover-footer {
+  font-family: "KoPubBatangMedium", "Hancom Gothic", serif;
+  font-size: 9.2pt;
+  color: #64748b;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 9pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 차례 페이지 */
+.book-toc {
+  break-after: page;
+  padding-top: 4mm;
+}
+.book-toc h1 {
+  font-size: 20pt;
+  color: #2563eb;
+  border-bottom: 2.5pt solid #2563eb;
+  padding-bottom: 6pt;
+  margin: 0 0 14pt;
+}
+.toc-book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10pt 12pt;
+  margin-bottom: 8pt;
+  border: 1pt solid #cbd5e1;
+  border-left: 5pt solid #2563eb;
+  border-radius: 6pt;
+  background: #ffffff;
+}
+.toc-unit-title { font-size: 12pt; font-weight: 800; color: #1e293b; }
+.toc-unit-code { font-size: 9pt; color: #64748b; font-family: "Consolas", monospace; }
+
+/* 단원 시작 구분 */
+.unit-chapter {
+  break-before: page;
+}
+.unit-chapter.first-single {
+  break-before: auto;
+}
+
+/* 본문 타이포그래피 & 챕터 배너 */
+.chapter-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin: 0 0 10pt;
+  padding: 7pt 10pt;
+  background: linear-gradient(120deg, #eff6ff 0%, #ffffff 78%);
+  border: 1.1pt solid #cbd5e1;
+  border-left: 5.5pt solid #2563eb;
+  border-radius: 8pt;
+  break-after: avoid;
+}
+.chapter-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38pt;
+  height: 38pt;
+  border-radius: 7pt;
+  background: #2563eb;
+  color: #ffffff;
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+.chapter-num-lbl { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; }
+.chapter-num-val { font-size: 14.5pt; font-weight: 900; }
+.chapter-h1 {
+  font-size: 16pt !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  font-size: 17pt;
+  line-height: 1.3;
+  color: #2563eb;
+  border-bottom: 2.2pt solid #2563eb;
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+}
+h2 {
+  font-size: 12pt;
+  color: #111827;
+  background: #eff6ff;
+  border-left: 4pt solid #2563eb;
+  padding: 3.5pt 8pt;
+  margin: 12pt 0 6pt;
+  border-radius: 0 5pt 5pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.8pt;
+  color: #2563eb;
+  margin: 10pt 0 4.5pt;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10pt;
+  margin: 7pt 0 3.5pt;
+  break-after: avoid;
+}
+h4.warn-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 0.8pt solid #fca5a5;
+  font-size: 9.2pt;
+}
+h4.check-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 0.8pt solid #6ee7b7;
+  font-size: 9.2pt;
+}
+p { margin: 3.5pt 0 5.5pt; }
+ul, ol { margin: 3.5pt 0 6pt; padding-left: 17pt; }
+li { margin: 1.8pt 0; }
+hr { border: 0; border-top: 0.7pt dashed #cbd5e1; margin: 9pt 0; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 6.5pt 9.5pt;
+  background: #eff6ff;
+  border-left: 3.5pt solid #2563eb;
+  border-radius: 0 6pt 6pt 0;
+  break-inside: avoid;
+}
+blockquote.box-rule {
+  background: #ffffff;
+  border: 1.4pt solid #2563eb;
+  border-left-width: 5pt;
+  border-radius: 7pt;
+}
+blockquote.box-guide {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-left: 3pt solid #64748b;
+  border-radius: 5pt;
+  font-size: 8.8pt;
+  color: #475569;
+}
+blockquote.box-tip {
+  background: #fffbeb;
+  border: 0.9pt solid #fcd34d;
+  border-left: 4pt solid #d97706;
+  border-radius: 6pt;
+}
+blockquote p { margin: 2pt 0; }
+
+.figure-box {
+  margin: 6pt 0 8pt;
+  padding: 6pt 8pt 5pt;
+  background: #fcfdff;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 7pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-box svg { max-width: 100%; height: auto; display: inline-block; }
+.figure-box figcaption {
+  margin-top: 3.5pt;
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.prob-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5pt;
+  margin: 5pt 0;
+}
+.prob-grid-2col .problem-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 28mm;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3pt;
+  font-size: 9.2pt;
+}
+pre {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 7pt 9pt;
+  margin: 6pt 0;
+  line-height: 1.45;
+  overflow: hidden;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  font-size: 8.9pt;
+}
+
+.table-wrap { margin: 7pt 0; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+}
+th, td {
+  border: 0.7pt solid #94a3b8;
+  padding: 4.5pt 6pt;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #eff6ff;
+  font-weight: 700;
+}
+
+details {
+  margin: 6pt 0 9pt;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 0 8pt 5pt;
+  break-inside: avoid;
+}
+summary {
+  font-weight: 700;
+  color: #2563eb;
+  padding: 4pt 0;
+  list-style: none;
+}
+
+/* 수식 */
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 600;
+  gap: 0.07em;
+  line-height: 1.15;
+}
+.math-inline sup, .math-display sup {
+  align-self: flex-start;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  top: -0.22em;
+}
+.math-inline sub, .math-display sub {
+  align-self: flex-end;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  bottom: -0.18em;
+}
+.math-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  margin: 6pt 0;
+  padding: 5pt 8pt;
+  background: #f8fafc;
+  border: 0.6pt solid #e2e8f0;
+  border-radius: 6pt;
+  font-size: 11pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.math-mixed { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: middle; }
+.mwhole { font-size: 1.04em; }
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.mnum { padding: 0 0.22em 0.06em; border-bottom: 1.1pt solid #111827; text-align: center; }
+.mden { padding: 0.06em 0.22em 0; text-align: center; }
+.mop { padding: 0 0.15em; }
+.mtext { font-weight: 600; }
+.msym { font-size: 1.04em; padding: 0 0.05em; }
+.mparen-big { font-size: 1.3em; font-weight: 400; padding: 0 0.06em; }
+.mspace-thin { display: inline-block; width: 0.2em; }
+.mspace-med { display: inline-block; width: 0.36em; }
+.mspace-quad { display: inline-block; width: 0.9em; }
+.mspace-qquad { display: inline-block; width: 1.8em; }
+
+/* 문제집 전용 인쇄 카드 */
+.worksheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6pt 12pt;
+  padding: 7pt 10pt;
+  margin: 6pt 0 10pt;
+  border: 1.2pt solid #64748b;
+  border-radius: 6pt;
+  background: #f8fafc;
+  font-size: 9.5pt;
+}
+.problem-card {
+  border: 0.9pt solid #cbd5e1;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin: 7pt 0;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.problem-card.essay {
+  border-color: #2563eb;
+}
+.prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
+.prob-num {
+  display: inline-block;
+  min-width: 19pt;
+  text-align: center;
+  padding: 1pt 4pt;
+  margin-right: 5pt;
+  border-radius: 4pt;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9pt;
+}
+.prob-expr { text-align: center; margin: 4pt 0; font-size: 10.5pt; }
+.svg-box {
+  display: flex;
+  justify-content: center;
+  margin: 5pt 0;
+  padding: 4pt;
+  break-inside: avoid;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+.work-space {
+  margin: 5pt 0;
+  padding: 4pt 7pt;
+  border: 0.8pt dashed #94a3b8;
+  border-radius: 5pt;
+  color: #64748b;
+  font-size: 8.5pt;
+}
+.work-space.small { min-height: 20mm; }
+.work-space.large {
+  min-height: 44mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 7.8mm,
+    #e2e8f0 8.1mm
+  );
+}
+.answer-line {
+  margin-top: 4pt;
+  text-align: right;
+  font-weight: 700;
+  font-size: 9.8pt;
+}
+</style>
+</head>
+<body>
+  <main class="unit-chapter first-single">
+    <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">04</span></div><div class="chapter-title-box"><h1 class="chapter-h1">소수의 곱셈</h1></div></div>
+<blockquote class="box-guide">
+<p><strong>[학습 안내]</strong> 2022 개정 교육과정 · 수와 연산 · 성취기준 <code>[6수01-13]</code>
+<em>"소수의 곱셈의 계산 원리를 탐구하고 그 계산을 할 수 있다."</em></p>
+</blockquote>
+<hr/>
+<h2 id="sec-1">1. 단원 한눈에 보기</h2>
+<h3 id="sec-2">이 단원에서 배울 내용</h3>
+<ol>
+<li><code>(소수) × (자연수)</code> 계산하기</li>
+<li><code>(자연수) × (소수)</code> 계산하기 (곱이 원래 수보다 작아지는 경우!)</li>
+<li><code>(소수) × (소수)</code> 계산하기 (소수점 아래 자릿수 규칙!)</li>
+<li>곱의 소수점 위치 변화 (<code>× 10, 100, 1000</code> vs <code>× 0.1, 0.01, 0.001</code>)</li>
+</ol>
+<h3 id="sec-3">미리 알면 좋아요 (4학년 + 5-2 2단원 복습)</h3>
+<ul>
+<li>소수의 자릿값(소수 첫째 자리 <span class="math-inline">0.1</span>, 소수 둘째 자리 <span class="math-inline">0.01</span>)과 소수를 분수로 고치기 (<span class="math-inline">0.4<span class="mop">=</span><span class="mfrac"><span class="mnum">4</span><span class="mden">10</span></span></span>)</li>
+<li>자연수의 세로셈 곱셈</li>
+</ul>
+<hr/>
+<h2 id="sec-4">2. 이야기로 시작하기 — 소수점만 정확히 찍으면 자연수 곱셈과 똑같아요!</h2>
+<p>한 병에 <strong><span class="math-inline">0.4<span class="mspace-thin"></span><span class="mtext">L</span></span></strong>씩 들어 있는 음료수 <strong>3병</strong>이 있어요. 모두 몇 <span class="math-inline"><span class="mtext">L</span></span>일까요?
+<span class="math-inline">0.4</span>를 세 번 더하면 <span class="math-inline">0.4<span class="mop">+</span>0.4<span class="mop">+</span>0.4<span class="mop">=</span><strong class="mbold">1.2<span class="mspace-thin"></span><span class="mtext">L</span></strong></span>!
+잘 보세요: 자연수 곱셈 <span class="math-inline">4<span class="mop">×</span>3<span class="mop">=</span>12</span>와 숫자는 똑같은데, <strong>소수점 위치만 한 칸 왼쪽</strong>으로 와서 <span class="math-inline">1.2</span>가 되었어요!
+이 단원에서는 <strong>자연수 곱셈을 먼저 한 뒤 소수점을 정확히 찍는 원리</strong>를 완벽히 익혀 볼 거예요!</p>
+<hr/>
+<h2 id="sec-5">3. 소단원별 개념 설명</h2>
+<h3 id="sec-6">3-1. <code>(소수) × (자연수)</code></h3>
+<p><span class="math-inline">0.4<span class="mop">×</span>3</span>을 두 가지 원리로 이해해 봅시다!</p>
+<ul>
+<li><strong>원리 ① 수직선 점프:</strong> <span class="math-inline">0.4</span>씩 3번 뛰면 <span class="math-inline">0<span class="mop">→</span>0.4<span class="mop">→</span>0.8<span class="mop">→</span>1.2</span>!</li>
+<li><strong>원리 ② 분수로 바꾸기:</strong> <span class="math-inline">0.4<span class="mop">×</span>3<span class="mop">=</span><span class="mfrac"><span class="mnum">4</span><span class="mden">10</span></span><span class="mop">×</span>3<span class="mop">=</span><span class="mfrac"><span class="mnum">12</span><span class="mden">10</span></span><span class="mop">=</span><strong class="mbold">1.2</strong></span>!</li>
+</ul>
+<figure class="figure-box">
+<svg aria-label="수직선에서 0.4씩 3번 점프해 0.4, 0.8, 1.2에 도착하는 그림" height="88" role="img" viewbox="0 0 510 92" width="490">
+<line stroke="#64748b" stroke-width="2" x1="36" x2="474" y1="62" y2="62"></line>
+<g stroke="#64748b" stroke-width="1.5">
+<line x1="56" x2="56" y1="54" y2="70"></line><line x1="176" x2="176" y1="54" y2="70"></line><line x1="296" x2="296" y1="54" y2="70"></line><line x1="416" x2="416" y1="54" y2="70"></line>
+</g>
+<g fill="none" stroke="#2563eb" stroke-width="2.2">
+<path d="M 56 54 Q 116 14 174 52"></path><polygon fill="#2563eb" points="176,54 167,50 173,44"></polygon>
+<path d="M 176 54 Q 236 14 294 52"></path><polygon fill="#2563eb" points="296,54 287,50 293,44"></polygon>
+<path d="M 296 54 Q 356 14 414 52"></path><polygon fill="#2563eb" points="416,54 407,50 413,44"></polygon>
+</g>
+<g fill="#1d4ed8" font-size="12.5" font-weight="bold" text-anchor="middle">
+<text x="116" y="25">+0.4</text><text x="236" y="25">+0.4</text><text x="356" y="25">+0.4</text>
+</g>
+<g fill="#1e293b" font-size="13.5" font-weight="bold" text-anchor="middle">
+<text x="56" y="85">0</text><text x="176" y="85">0.4</text><text x="296" y="85">0.8</text><text fill="#dc2626" x="416" y="85">1.2</text>
+</g>
+</svg>
+</figure>
+<blockquote class="box-rule">
+<p><strong>핵심 약속 ①</strong></p>
+<ul>
+<li><code>(소수) × (자연수)</code>는 <strong>자연수의 곱셈처럼 먼저 계산한 뒤</strong>, 곱해지는 소수의 <strong>소수점 아래 자릿수만큼</strong> 뒤에서 왼쪽으로 세어 소수점을 찍습니다!</li>
+<li>예: <span class="math-inline">1.25<span class="mop">×</span>3</span> → <span class="math-inline">125<span class="mop">×</span>3<span class="mop">=</span>375</span> → 소수점 아래 <code>2</code>자리 → <strong><span class="math-inline">3.75</span></strong>!</li>
+<li>끝자리가 <code>0</code>이면 생략합니다! (예: <span class="math-inline">0.5<span class="mop">×</span>4<span class="mop">=</span>2.0<span class="mop">=</span><strong class="mbold">2</strong></span>)</li>
+</ul>
+</blockquote>
+<h4 class="check-heading">잠깐! 스스로 확인하기</h4>
+<ol>
+<li><span class="math-inline">0.7<span class="mop">×</span>6</span></li>
+<li><span class="math-inline">2.15<span class="mop">×</span>4</span></li>
+</ol>
+<details open="">
+<summary>정답과 풀이 보기</summary>
+<ol>
+<li><strong><span class="math-inline">4.2</span></strong> (<span class="math-inline">7<span class="mop">×</span>6<span class="mop">=</span>42</span>, 소수점 아래 1자리 → <span class="math-inline">4.2</span>)</li>
+<li><strong><span class="math-inline">8.6</span></strong> (<span class="math-inline">215<span class="mop">×</span>4<span class="mop">=</span>860</span>, 소수점 아래 2자리 → <span class="math-inline">8.60<span class="mop">=</span>8.6</span>)</li>
+</ol>
+</details>
+<hr/>
+<h3 id="sec-7">3-2. <code>(자연수) × (소수)</code> — 곱했는데 왜 더 작아질까요?</h3>
+<p>끈 <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">m</span></span>의 <strong><span class="math-inline">1.5</span>배</strong>는 <span class="math-inline">6<span class="mop">×</span>1.5<span class="mop">=</span>9<span class="mspace-thin"></span><span class="mtext">m</span></span>로 원래보다 <strong>커집니다.</strong>
+그런데 끈 <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">m</span></span>의 <strong><span class="math-inline">0.5</span>배</strong>(절반!)는 <span class="math-inline">6<span class="mop">×</span>0.5<span class="mop">=</span>3<span class="mspace-thin"></span><span class="mtext">m</span></span>로 원래보다 <strong>작아져요!</strong></p>
+<figure class="figure-box">
+<svg aria-label="6에 1보다 작은 0.5를 곱하면 3으로 작아지고, 1을 곱하면 6 그대로, 1보다 큰 1.5를 곱하면 9로 커지는 비교" height="108" role="img" viewbox="0 0 520 112" width="500">
+<rect fill="#fef2f2" height="84" rx="10" stroke="#fca5a5" stroke-width="1.6" width="152" x="14" y="14"></rect>
+<rect fill="#f8fafc" height="84" rx="10" stroke="#cbd5e1" stroke-width="1.6" width="152" x="184" y="14"></rect>
+<rect fill="#ecfdf5" height="84" rx="10" stroke="#6ee7b7" stroke-width="1.6" width="152" x="354" y="14"></rect>
+<g font-weight="bold" text-anchor="middle">
+<text fill="#dc2626" font-size="13" x="90" y="38">곱하는 수 &lt; 1</text>
+<text fill="#1e293b" font-size="15.5" x="90" y="64">6 × 0.5 = 3</text>
+<text fill="#b91c1c" font-size="12" x="90" y="86">원래(6)보다 작아짐!</text>
+<text fill="#475569" font-size="13" x="260" y="38">곱하는 수 = 1</text>
+<text fill="#1e293b" font-size="15.5" x="260" y="64">6 × 1 = 6</text>
+<text fill="#475569" font-size="12" x="260" y="86">그대로!</text>
+<text fill="#047857" font-size="13" x="430" y="38">곱하는 수 &gt; 1</text>
+<text fill="#1e293b" font-size="15.5" x="430" y="64">6 × 1.5 = 9</text>
+<text fill="#047857" font-size="12" x="430" y="86">원래(6)보다 커짐!</text>
+</g>
+</svg>
+</figure>
+<blockquote class="box-rule">
+<p><strong>핵심 약속 ② (곱의 크기 변화)</strong></p>
+<ul>
+<li>곱하는 수가 <strong><span class="math-inline">1</span>보다 작으면</strong> → 결과는 원래 수보다 <strong>작아집니다.</strong></li>
+<li>곱하는 수가 <strong><span class="math-inline">1</span>보다 크면</strong> → 결과는 원래 수보다 <strong>커집니다.</strong>
+<em>(계산하지 않고도 크기 비교 문제에서 1초 만에 답을 찾는 초특급 무기예요!)</em></li>
+</ul>
+</blockquote>
+<h4 class="check-heading">잠깐! 스스로 확인하기</h4>
+<p>계산하지 않고 <code>&gt;</code>, <code>=</code>, <code>&lt;</code>를 써 넣으세요: <span class="math-inline">12<span class="mop">×</span>0.8</span> (    ) <span class="math-inline">12</span></p>
+<details open="">
+<summary>정답과 풀이 보기</summary>
+<p><strong><code>&lt;</code></strong> (<span class="math-inline">0.8<span class="mop">&lt;</span>1</span>이므로 <span class="math-inline">12</span>보다 작아집니다! 실제 계산: <span class="math-inline">9.6<span class="mop">&lt;</span>12</span>)</p>
+</details>
+<hr/>
+<h3 id="sec-8">3-3. <code>(소수) × (소수)</code> — 두 소수의 소수점 아래 자릿수를 더해요!</h3>
+<p><span class="math-inline">2.4<span class="mop">×</span>0.3</span>을 분수로 고쳐 볼까요?
+<div class="math-display">2.4<span class="mop">×</span>0.3<span class="mop">=</span><span class="mfrac"><span class="mnum">24</span><span class="mden">10</span></span><span class="mop">×</span><span class="mfrac"><span class="mnum">3</span><span class="mden">10</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">24<span class="mop">×</span>3</span><span class="mden">100</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">72</span><span class="mden">100</span></span><span class="mop">=</span><strong class="mbold">0.72</strong></div></p>
+<p>분모가 <span class="math-inline">10<span class="mop">×</span>10<span class="mop">=</span>100</span>이 되었으니 소수점 아래가 <strong>2자리</strong>가 되었네요!
+즉, <strong><span class="math-inline">2.4</span>(소수 1자리) + <span class="math-inline">0.3</span>(소수 1자리) = 총 2자리!</strong></p>
+<figure class="figure-box">
+<svg aria-label="2.4(소수 1자리) × 0.3(소수 1자리) = 0.72(소수 2자리) 세로셈 원리" height="144" role="img" viewbox="0 0 470 150" width="450">
+<rect fill="#eff6ff" height="118" rx="10" stroke="#93c5fd" stroke-width="1.6" width="160" x="26" y="16"></rect>
+<g fill="#1e293b" font-size="18" font-weight="bold" text-anchor="end">
+<text x="148" y="48">2.<tspan fill="#dc2626">4</tspan></text>
+<text x="72" y="76">×</text><text x="148" y="76">0.<tspan fill="#dc2626">3</tspan></text>
+<line stroke="#1e293b" stroke-width="2" x1="48" x2="162" y1="86" y2="86"></line>
+<text fill="#1d4ed8" x="148" y="114">0.<tspan fill="#dc2626">72</tspan></text>
+</g>
+<g fill="#334155" font-size="13" font-weight="bold">
+<text x="206" y="48">← 소수점 아래 <tspan fill="#dc2626">1자리</tspan></text>
+<text x="206" y="76">← 소수점 아래 <tspan fill="#dc2626">1자리</tspan></text>
+<line stroke="#cbd5e1" stroke-width="1.5" x1="206" x2="438" y1="88" y2="88"></line>
+<text fill="#1d4ed8" x="206" y="114">← 합해서 <tspan fill="#dc2626">1 + 1 = 2자리</tspan>!</text>
+</g>
+</svg>
+</figure>
+<blockquote class="box-rule">
+<p><strong>핵심 약속 ③</strong></p>
+<ol>
+<li>두 소수를 <strong>자연수처럼 곱합니다.</strong></li>
+<li>곱하는 두 소수의 <strong>소수점 아래 자릿수를 모두 더한 만큼</strong>, 곱의 오른쪽 끝에서 왼쪽으로 옮겨 소수점을 찍습니다!</li>
+<li><strong>앞자리가 모자라면 <code>0.</code>을 채워 넣습니다!</strong> (예: <span class="math-inline">0.2<span class="mop">×</span>0.3</span> → <span class="math-inline">2<span class="mop">×</span>3<span class="mop">=</span>6</span> → 소수 2자리 → <strong><span class="math-inline">0.06</span></strong>!)</li>
+</ol>
+</blockquote>
+<h4 class="warn-heading">자주 하는 실수 주의보!</h4>
+<ul>
+<li><strong>함정:</strong> <span class="math-inline">0.2<span class="mop">×</span>0.3<span class="mop">=</span>0.6</span>이라고 쓰는 실수! ❌
+<ul>
+<li><span class="math-inline">0.2</span>(1자리) × <span class="math-inline">0.3</span>(1자리)는 소수점 아래 <strong>2자리</strong>여야 합니다! 빈칸에 <code>0</code>을 꼭 채워 <strong><span class="math-inline">0.06</span></strong>! ✅</li>
+</ul>
+</li>
+<li><strong>함정 2:</strong> <span class="math-inline">0.4<span class="mop">×</span>0.5</span>처럼 끝이 <code>0</code>으로 끝날 때(<span class="math-inline">4<span class="mop">×</span>5<span class="mop">=</span>20</span>), 소수점을 찍기 <strong>전에</strong> <code>0</code>을 지워 버리는 실수! ❌
+<ul>
+<li><strong>반드시 <code>20</code>에서 먼저 2칸 옮겨 <code>0.20</code>을 만든 뒤</strong>, 마지막에 끝의 <code>0</code>을 지워 <strong><span class="math-inline">0.2</span></strong>로 만드세요! ✅</li>
+</ul>
+</li>
+</ul>
+<h4 class="check-heading">잠깐! 스스로 확인하기</h4>
+<ol>
+<li><span class="math-inline">0.4<span class="mop">×</span>0.6</span></li>
+<li><span class="math-inline">0.2<span class="mop">×</span>0.04</span></li>
+<li><span class="math-inline">1.5<span class="mop">×</span>0.4</span></li>
+</ol>
+<details open="">
+<summary>정답과 풀이 보기</summary>
+<ol>
+<li><strong><span class="math-inline">0.24</span></strong> (<span class="math-inline">4<span class="mop">×</span>6<span class="mop">=</span>24</span>, 소수 2자리 → <span class="math-inline">0.24</span>)</li>
+<li><strong><span class="math-inline">0.008</span></strong> (<span class="math-inline">2<span class="mop">×</span>4<span class="mop">=</span>8</span>, 소수 <span class="math-inline">1<span class="mop">+</span>2<span class="mop">=</span>3</span>자리 → <span class="math-inline">0.008</span>)</li>
+<li><strong><span class="math-inline">0.6</span></strong> (<span class="math-inline">15<span class="mop">×</span>4<span class="mop">=</span>60</span>, 소수 2자리 → <span class="math-inline">0.60<span class="mop">=</span>0.6</span>)</li>
+</ol>
+</details>
+<hr/>
+<h3 id="sec-9">3-4. 곱의 소수점 위치 규칙 (<code>10, 100, 1000</code> vs <code>0.1, 0.01, 0.001</code>)</h3>
+<figure class="figure-box">
+<svg aria-label="10, 100, 1000을 곱하면 소수점이 오른쪽으로, 0.1, 0.01, 0.001을 곱하면 소수점이 왼쪽으로 이동" height="135" role="img" viewbox="0 0 540 140" width="520">
+<rect fill="#ecfdf5" height="120" rx="10" stroke="#6ee7b7" stroke-width="1.6" width="252" x="10" y="10"></rect>
+<rect fill="#eff6ff" height="120" rx="10" stroke="#93c5fd" stroke-width="1.6" width="252" x="278" y="10"></rect>
+<text fill="#047857" font-size="13.5" font-weight="bold" text-anchor="middle" x="136" y="34">× 10, 100, 1000 (오른쪽 →)</text>
+<g fill="#1e293b" font-size="13.5" font-weight="bold">
+<text x="34" y="64">3.45 × 10   = <tspan fill="#047857">34.5</tspan>  (1칸 →)</text>
+<text x="34" y="90">3.45 × 100  = <tspan fill="#047857">345</tspan>   (2칸 →)</text>
+<text x="34" y="116">3.45 × 1000 = <tspan fill="#047857">3450</tspan>  (3칸 →)</text>
+</g>
+<text fill="#1d4ed8" font-size="13.5" font-weight="bold" text-anchor="middle" x="404" y="34">× 0.1, 0.01, 0.001 (← 왼쪽)</text>
+<g fill="#1e293b" font-size="13.5" font-weight="bold">
+<text x="298" y="64">345 × 0.1   = <tspan fill="#1d4ed8">34.5</tspan>  (← 1칸)</text>
+<text x="298" y="90">345 × 0.01  = <tspan fill="#1d4ed8">3.45</tspan>  (← 2칸)</text>
+<text x="298" y="116">345 × 0.001 = <tspan fill="#1d4ed8">0.345</tspan> (← 3칸)</text>
+</g>
+</svg>
+</figure>
+<h4 class="check-heading">잠깐! 스스로 확인하기</h4>
+<p><span class="math-inline">42<span class="mop">×</span>35<span class="mop">=</span>1,470</span>을 이용하여 계산하세요: (1) <span class="math-inline">4.2<span class="mop">×</span>3.5</span>   (2) <span class="math-inline">0.42<span class="mop">×</span>3.5</span></p>
+<details open="">
+<summary>정답과 풀이 보기</summary>
+<ol>
+<li><strong><span class="math-inline">14.7</span></strong> (소수 <span class="math-inline">1<span class="mop">+</span>1<span class="mop">=</span>2</span>자리 → <span class="math-inline">14.70<span class="mop">=</span>14.7</span>)</li>
+<li><strong><span class="math-inline">1.47</span></strong> (소수 <span class="math-inline">2<span class="mop">+</span>1<span class="mop">=</span>3</span>자리 → <span class="math-inline">1.470<span class="mop">=</span>1.47</span>)</li>
+</ol>
+</details>
+<hr/>
+<h2 id="sec-10">4. 단원 핵심 한눈에 정리</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">핵심 내용</th>
+<th style="text-align:left">규칙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>소수의 곱셈</strong></td>
+<td style="text-align:left">자연수처럼 곱한 뒤, <strong>두 수의 소수점 아래 자릿수 합</strong>만큼 왼쪽으로 소수점 찍기</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>자릿수 부족 / 끝 0</strong></td>
+<td style="text-align:left">앞이 모자라면 <strong><code>0</code> 채우기</strong> / 소수점 찍은 뒤 맨 끝 <code>0</code>은 생략</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>곱의 크기</strong></td>
+<td style="text-align:left">곱하는 수가 <code>$1$</code>보다 작으면 작아지고, <code>$1$</code>보다 크면 커짐</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>10배 / 0.1배 이동</strong></td>
+<td style="text-align:left"><code>× 10, 100, 1000</code>은 오른쪽 이동 / <code>× 0.1, 0.01, 0.001</code>은 왼쪽 이동</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="sec-11">5. 다음 단원과의 연결</h2>
+<p>소수점의 비밀까지 마스터했어요! 이 실력은 6학년 <strong>소수의 나눗셈</strong>으로 바로 연결됩니다.
+이제 입체도형의 세계로 들어가 상자의 구조를 해부하는 <strong>5단원: 직육면체</strong>를 만나 볼까요?</p>
+
+  </main>
+</body>
+</html>

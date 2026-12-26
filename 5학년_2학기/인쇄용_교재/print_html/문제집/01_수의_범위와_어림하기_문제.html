@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>1단원 연습 문제집 — 수의 범위와 어림하기 (인쇄용)</title>
+  <style>/* A4 인쇄용 정식 교재 스타일 */
+@page {
+  size: A4 portrait;
+  margin: 17mm 14mm 18mm 14mm;
+  @top-left {
+    content: "초등 5학년 2학기 수학 · 연습 문제집";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "2022 개정 교육과정";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-center {
+    content: "— " counter(page) " / " counter(pages) " —";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 9pt;
+    color: #475569;
+  }
+}
+
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Hancom Gothic", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 10pt;
+  line-height: 1.64;
+}
+
+/* 합본 교재 표지 (출판 교재 에디토리얼 디자인) */
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 24mm 20mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-left: 14mm solid #059669;
+  break-after: page;
+}
+.cover-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.book-cover > *:not(.cover-art-bg) { position: relative; z-index: 1; }
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-grade-emblem {
+  font-size: 26pt;
+  font-weight: 900;
+  color: #059669;
+  opacity: 0.9;
+  letter-spacing: -0.02em;
+}
+.cover-tag {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  padding: 5pt 14pt;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.cover-main { margin-top: 28mm; }
+.cover-sub {
+  font-family: "KoPubBatangBold", "Hancom Gothic", serif;
+  font-size: 16pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 8pt;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #059669;
+  margin: 0 0 14pt;
+  letter-spacing: -0.02em;
+}
+.cover-desc {
+  font-size: 11.8pt;
+  color: #334155;
+  max-width: 145mm;
+  line-height: 1.72;
+}
+.cover-info-box {
+  margin-top: 24mm;
+  border: 1.6pt solid #059669;
+  border-radius: 10pt;
+  padding: 14pt 18pt;
+  background: rgba(255, 255, 255, 0.94);
+}
+.cover-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6.5pt 0;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  font-size: 10.8pt;
+}
+.cover-info-row:last-child { border-bottom: 0; }
+.cover-footer {
+  font-family: "KoPubBatangMedium", "Hancom Gothic", serif;
+  font-size: 9.2pt;
+  color: #64748b;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 9pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 차례 페이지 */
+.book-toc {
+  break-after: page;
+  padding-top: 4mm;
+}
+.book-toc h1 {
+  font-size: 20pt;
+  color: #059669;
+  border-bottom: 2.5pt solid #059669;
+  padding-bottom: 6pt;
+  margin: 0 0 14pt;
+}
+.toc-book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10pt 12pt;
+  margin-bottom: 8pt;
+  border: 1pt solid #cbd5e1;
+  border-left: 5pt solid #059669;
+  border-radius: 6pt;
+  background: #ffffff;
+}
+.toc-unit-title { font-size: 12pt; font-weight: 800; color: #1e293b; }
+.toc-unit-code { font-size: 9pt; color: #64748b; font-family: "Consolas", monospace; }
+
+/* 단원 시작 구분 */
+.unit-chapter {
+  break-before: page;
+}
+.unit-chapter.first-single {
+  break-before: auto;
+}
+
+/* 본문 타이포그래피 & 챕터 배너 */
+.chapter-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin: 0 0 10pt;
+  padding: 7pt 10pt;
+  background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 78%);
+  border: 1.1pt solid #cbd5e1;
+  border-left: 5.5pt solid #059669;
+  border-radius: 8pt;
+  break-after: avoid;
+}
+.chapter-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38pt;
+  height: 38pt;
+  border-radius: 7pt;
+  background: #059669;
+  color: #ffffff;
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+.chapter-num-lbl { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; }
+.chapter-num-val { font-size: 14.5pt; font-weight: 900; }
+.chapter-h1 {
+  font-size: 16pt !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  font-size: 17pt;
+  line-height: 1.3;
+  color: #059669;
+  border-bottom: 2.2pt solid #059669;
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+}
+h2 {
+  font-size: 12pt;
+  color: #111827;
+  background: #ecfdf5;
+  border-left: 4pt solid #059669;
+  padding: 3.5pt 8pt;
+  margin: 12pt 0 6pt;
+  border-radius: 0 5pt 5pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.8pt;
+  color: #059669;
+  margin: 10pt 0 4.5pt;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10pt;
+  margin: 7pt 0 3.5pt;
+  break-after: avoid;
+}
+h4.warn-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 0.8pt solid #fca5a5;
+  font-size: 9.2pt;
+}
+h4.check-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 0.8pt solid #6ee7b7;
+  font-size: 9.2pt;
+}
+p { margin: 3.5pt 0 5.5pt; }
+ul, ol { margin: 3.5pt 0 6pt; padding-left: 17pt; }
+li { margin: 1.8pt 0; }
+hr { border: 0; border-top: 0.7pt dashed #cbd5e1; margin: 9pt 0; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 6.5pt 9.5pt;
+  background: #ecfdf5;
+  border-left: 3.5pt solid #059669;
+  border-radius: 0 6pt 6pt 0;
+  break-inside: avoid;
+}
+blockquote.box-rule {
+  background: #ffffff;
+  border: 1.4pt solid #059669;
+  border-left-width: 5pt;
+  border-radius: 7pt;
+}
+blockquote.box-guide {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-left: 3pt solid #64748b;
+  border-radius: 5pt;
+  font-size: 8.8pt;
+  color: #475569;
+}
+blockquote.box-tip {
+  background: #fffbeb;
+  border: 0.9pt solid #fcd34d;
+  border-left: 4pt solid #d97706;
+  border-radius: 6pt;
+}
+blockquote p { margin: 2pt 0; }
+
+.figure-box {
+  margin: 6pt 0 8pt;
+  padding: 6pt 8pt 5pt;
+  background: #fcfdff;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 7pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-box svg { max-width: 100%; height: auto; display: inline-block; }
+.figure-box figcaption {
+  margin-top: 3.5pt;
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.prob-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5pt;
+  margin: 5pt 0;
+}
+.prob-grid-2col .problem-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 28mm;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3pt;
+  font-size: 9.2pt;
+}
+pre {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 7pt 9pt;
+  margin: 6pt 0;
+  line-height: 1.45;
+  overflow: hidden;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  font-size: 8.9pt;
+}
+
+.table-wrap { margin: 7pt 0; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+}
+th, td {
+  border: 0.7pt solid #94a3b8;
+  padding: 4.5pt 6pt;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #ecfdf5;
+  font-weight: 700;
+}
+
+details {
+  margin: 6pt 0 9pt;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 0 8pt 5pt;
+  break-inside: avoid;
+}
+summary {
+  font-weight: 700;
+  color: #059669;
+  padding: 4pt 0;
+  list-style: none;
+}
+
+/* 수식 */
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 600;
+  gap: 0.07em;
+  line-height: 1.15;
+}
+.math-inline sup, .math-display sup {
+  align-self: flex-start;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  top: -0.22em;
+}
+.math-inline sub, .math-display sub {
+  align-self: flex-end;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  bottom: -0.18em;
+}
+.math-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  margin: 6pt 0;
+  padding: 5pt 8pt;
+  background: #f8fafc;
+  border: 0.6pt solid #e2e8f0;
+  border-radius: 6pt;
+  font-size: 11pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.math-mixed { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: middle; }
+.mwhole { font-size: 1.04em; }
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.mnum { padding: 0 0.22em 0.06em; border-bottom: 1.1pt solid #111827; text-align: center; }
+.mden { padding: 0.06em 0.22em 0; text-align: center; }
+.mop { padding: 0 0.15em; }
+.mtext { font-weight: 600; }
+.msym { font-size: 1.04em; padding: 0 0.05em; }
+.mparen-big { font-size: 1.3em; font-weight: 400; padding: 0 0.06em; }
+.mspace-thin { display: inline-block; width: 0.2em; }
+.mspace-med { display: inline-block; width: 0.36em; }
+.mspace-quad { display: inline-block; width: 0.9em; }
+.mspace-qquad { display: inline-block; width: 1.8em; }
+
+/* 문제집 전용 인쇄 카드 */
+.worksheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6pt 12pt;
+  padding: 7pt 10pt;
+  margin: 6pt 0 10pt;
+  border: 1.2pt solid #64748b;
+  border-radius: 6pt;
+  background: #f8fafc;
+  font-size: 9.5pt;
+}
+.problem-card {
+  border: 0.9pt solid #cbd5e1;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin: 7pt 0;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.problem-card.essay {
+  border-color: #059669;
+}
+.prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
+.prob-num {
+  display: inline-block;
+  min-width: 19pt;
+  text-align: center;
+  padding: 1pt 4pt;
+  margin-right: 5pt;
+  border-radius: 4pt;
+  background: #059669;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9pt;
+}
+.prob-expr { text-align: center; margin: 4pt 0; font-size: 10.5pt; }
+.svg-box {
+  display: flex;
+  justify-content: center;
+  margin: 5pt 0;
+  padding: 4pt;
+  break-inside: avoid;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+.work-space {
+  margin: 5pt 0;
+  padding: 4pt 7pt;
+  border: 0.8pt dashed #94a3b8;
+  border-radius: 5pt;
+  color: #64748b;
+  font-size: 8.5pt;
+}
+.work-space.small { min-height: 20mm; }
+.work-space.large {
+  min-height: 44mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 7.8mm,
+    #e2e8f0 8.1mm
+  );
+}
+.answer-line {
+  margin-top: 4pt;
+  text-align: right;
+  font-weight: 700;
+  font-size: 9.8pt;
+}
+</style>
+</head>
+<body>
+  <main class="unit-chapter first-single">
+    <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">01</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 수의 범위와 어림하기</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 2학기 1단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li><strong>이상·이하</strong>는 기준 수 <strong>포함(●)</strong>, <strong>초과·미만</strong>은 기준 수 <strong>미포함(○)</strong>!</li>
+<li><strong>반올림</strong>은 구하려는 자리의 <strong>바로 아래 자리 숫자 하나</strong>만 보고 <code>0~4</code> 버림, <code>5~9</code> 올림!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="prob-grid-2col">
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 다음 수 중 <span class="math-inline">20</span> <strong>이상</strong>인 수를 모두 쓰세요.</p>
+<p class="prob-expr"><span class="math-inline">14,<span class="mspace-quad"></span>18,<span class="mspace-quad"></span>20,<span class="mspace-quad"></span>23,<span class="mspace-quad"></span>25</span></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 다음 수 중 <span class="math-inline">20</span> <strong>미만</strong>인 수를 모두 쓰세요.</p>
+<p class="prob-expr"><span class="math-inline">14,<span class="mspace-quad"></span>18,<span class="mspace-quad"></span>20,<span class="mspace-quad"></span>23,<span class="mspace-quad"></span>25</span></p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> <span class="math-inline">10</span> <strong>초과</strong>이고 <span class="math-inline">15</span> <strong>이하</strong>인 자연수를 모두 쓰세요.</p>
+<div class="answer-line">답: ________________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 수직선에 나타낸 수의 범위를 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="20에 까만 점, 30에 빈 동그라미로 연결된 수직선" height="54" role="img" viewbox="0 0 250 58" width="235">
+<line stroke="#94a3b8" stroke-width="2" x1="16" x2="234" y1="26" y2="26"></line>
+<line stroke="#059669" stroke-width="5" x1="68" x2="178" y1="26" y2="26"></line>
+<circle cx="68" cy="26" fill="#059669" r="6"></circle>
+<circle cx="182" cy="26" fill="#ffffff" r="6" stroke="#059669" stroke-width="2.5"></circle>
+<g fill="#1e293b" font-size="12" font-weight="bold" text-anchor="middle">
+<text x="68" y="48">20</text><text x="125" y="48">25</text><text x="182" y="48">30</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: <span class="math-inline">20</span> ( ____ ) <span class="math-inline">30</span> ( ____ )</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> <span class="math-inline">342</span>를 <strong>십의 자리까지</strong> 어림하세요.</p>
+<p>(1) 올림: ________    (2) 버림: ________</p>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> <span class="math-inline">2,678</span>을 <strong>백의 자리까지 반올림</strong>하세요.</p>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> <span class="math-inline">4,500</span>을 <strong>천의 자리까지</strong> 어림하세요.</p>
+<p>(1) 올림: ________    (2) 버림: ________</p>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> <span class="math-inline">6.37</span>을 <strong>소수 첫째 자리까지 반올림</strong>하세요.</p>
+<div class="answer-line">답: ________________</div>
+</div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> <span class="math-inline">15</span> 이상 <span class="math-inline">24</span> 미만인 자연수 중에서 <strong>짝수</strong>는 모두 몇 개인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ 개</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 연필 <span class="math-inline">67</span>자루를 한 묶음에 <span class="math-inline">10</span>자루씩 묶어 팔려고 합니다. 최대한 몇 묶음까지 팔 수 있고, 남는 연필은 몇 자루인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ______ 묶음, 남는 연필: ______ 자루</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> 관람객 <span class="math-inline">124</span>명이 정원이 <span class="math-inline">10</span>명인 유람선에 모두 타려고 합니다. 유람선은 최소 몇 척이 필요한가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ 척</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 어떤 자연수를 <strong>십의 자리까지 반올림</strong>했더니 <span class="math-inline">50</span>이 되었습니다. 이 자연수의 범위를 <code>이상</code>, <code>미만</code>을 써서 나타내고, 가장 작은 자연수와 가장 큰 자연수를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">범위: ____ 이상 ____ 미만 / 최소: ____, 최대: ____</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> <span class="math-inline">3,748</span>원짜리 필통을 <span class="math-inline">1,000</span>원짜리 지폐로만 사려고 합니다. 최소 얼마를 내야 하나요?</p>
+<div class="answer-line">답: ________________ 원</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 네 자리 수 <span class="math-inline">5,<span class="msym">□</span>62</span>를 <strong>천의 자리까지 반올림</strong>했더니 <span class="math-inline">6,000</span>이 되었습니다. <span class="math-inline"><span class="msym">□</span></span> 안에 들어갈 수 있는 숫자를 모두 쓰세요.</p>
+<div class="answer-line">답: ________________________</div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 민서가 <span class="math-inline">4,485</span>를 천의 자리까지 반올림하면서 아래와 같이 풀었습니다. 민서의 풀이가 틀린 이유를 설명하고, 바른 답을 구하세요.</p>
+<blockquote><strong>민서의 풀이:</strong> "일의 자리 <span class="math-inline">5</span>를 올려 <span class="math-inline">4,490</span>, 다시 십의 자리 <span class="math-inline">9</span>를 올려 <span class="math-inline">4,500</span>, 또 백의 자리 <span class="math-inline">5</span>를 올려 <span class="math-inline">5,000</span>이야!"</blockquote>
+<div class="work-space large">이유와 바른 풀이:</div>
+<div class="answer-line">바른 답: ________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 길이가 <span class="math-inline">385<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 리본으로 한 개에 <span class="math-inline">100<span class="mspace-thin"></span><span class="mtext">cm</span></span>가 필요한 리본 장식을 최대한 많이 만들려고 합니다. 올림, 버림, 반올림 중 <strong>어느 어림 방법을 써야 하는지 이유</strong>를 쓰고, 만들 수 있는 장식 개수를 구하세요.</p>
+<div class="work-space large">이유와 풀이 과정:</div>
+<div class="answer-line">답: ________________ 개</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 어떤 자연수는 <span class="math-inline">18</span> 초과 <span class="math-inline">27</span> 이하이면서, 십의 자리까지 반올림하면 <span class="math-inline">20</span>이 됩니다. 두 조건을 모두 만족하는 자연수를 모두 구하는 풀이 과정과 답을 쓰세요.</p>
+<div class="work-space large">풀이 과정:</div>
+<div class="answer-line">답: ________________________</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> <span class="math-inline">3,000</span>을 천의 자리까지 올림한 수와 <span class="math-inline">3,001</span>을 천의 자리까지 올림한 수를 각각 구하고, 두 결과가 다른 이유를 올림의 규칙과 연결해 설명하세요.</p>
+<div class="work-space large">풀이 과정 및 설명:</div>
+<div class="answer-line"><span class="math-inline">3,000</span> 올림: ________    <span class="math-inline">3,001</span> 올림: ________</div>
+</div>
+
+  </main>
+</body>
+</html>

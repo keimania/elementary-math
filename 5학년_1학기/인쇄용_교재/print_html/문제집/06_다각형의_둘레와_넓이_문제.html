@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>6단원 연습 문제집 — 다각형의 둘레와 넓이 (인쇄용)</title>
+  <style>/* A4 인쇄용 정식 교재 스타일 */
+@page {
+  size: A4 portrait;
+  margin: 17mm 14mm 18mm 14mm;
+  @top-left {
+    content: "초등 5학년 1학기 수학 · 연습 문제집";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @top-right {
+    content: "2022 개정 교육과정";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+  }
+  @bottom-center {
+    content: "— " counter(page) " / " counter(pages) " —";
+    font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 9pt;
+    color: #475569;
+  }
+}
+
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Hancom Gothic", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 10pt;
+  line-height: 1.64;
+}
+
+/* 합본 교재 표지 (출판 교재 에디토리얼 디자인) */
+.book-cover {
+  position: relative;
+  overflow: hidden;
+  width: 210mm;
+  height: 297mm;
+  padding: 24mm 20mm 22mm 24mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border-left: 14mm solid #059669;
+  break-after: page;
+}
+.cover-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.book-cover > *:not(.cover-art-bg) { position: relative; z-index: 1; }
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cover-grade-emblem {
+  font-size: 26pt;
+  font-weight: 900;
+  color: #059669;
+  opacity: 0.9;
+  letter-spacing: -0.02em;
+}
+.cover-tag {
+  display: inline-block;
+  background: #059669;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 700;
+  padding: 5pt 14pt;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.cover-main { margin-top: 28mm; }
+.cover-sub {
+  font-family: "KoPubBatangBold", "Hancom Gothic", serif;
+  font-size: 16pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 0 0 8pt;
+}
+.cover-title {
+  font-size: 36pt;
+  line-height: 1.22;
+  font-weight: 900;
+  color: #059669;
+  margin: 0 0 14pt;
+  letter-spacing: -0.02em;
+}
+.cover-desc {
+  font-size: 11.8pt;
+  color: #334155;
+  max-width: 145mm;
+  line-height: 1.72;
+}
+.cover-info-box {
+  margin-top: 24mm;
+  border: 1.6pt solid #059669;
+  border-radius: 10pt;
+  padding: 14pt 18pt;
+  background: rgba(255, 255, 255, 0.94);
+}
+.cover-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6.5pt 0;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  font-size: 10.8pt;
+}
+.cover-info-row:last-child { border-bottom: 0; }
+.cover-footer {
+  font-family: "KoPubBatangMedium", "Hancom Gothic", serif;
+  font-size: 9.2pt;
+  color: #64748b;
+  border-top: 1pt solid #cbd5e1;
+  padding-top: 9pt;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 차례 페이지 */
+.book-toc {
+  break-after: page;
+  padding-top: 4mm;
+}
+.book-toc h1 {
+  font-size: 20pt;
+  color: #059669;
+  border-bottom: 2.5pt solid #059669;
+  padding-bottom: 6pt;
+  margin: 0 0 14pt;
+}
+.toc-book-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc-book-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10pt 12pt;
+  margin-bottom: 8pt;
+  border: 1pt solid #cbd5e1;
+  border-left: 5pt solid #059669;
+  border-radius: 6pt;
+  background: #ffffff;
+}
+.toc-unit-title { font-size: 12pt; font-weight: 800; color: #1e293b; }
+.toc-unit-code { font-size: 9pt; color: #64748b; font-family: "Consolas", monospace; }
+
+/* 단원 시작 구분 */
+.unit-chapter {
+  break-before: page;
+}
+.unit-chapter.first-single {
+  break-before: auto;
+}
+
+/* 본문 타이포그래피 & 챕터 배너 */
+.chapter-banner {
+  display: flex;
+  align-items: center;
+  gap: 10pt;
+  margin: 0 0 10pt;
+  padding: 7pt 10pt;
+  background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 78%);
+  border: 1.1pt solid #cbd5e1;
+  border-left: 5.5pt solid #059669;
+  border-radius: 8pt;
+  break-after: avoid;
+}
+.chapter-num-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 38pt;
+  height: 38pt;
+  border-radius: 7pt;
+  background: #059669;
+  color: #ffffff;
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+.chapter-num-lbl { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.08em; opacity: 0.9; }
+.chapter-num-val { font-size: 14.5pt; font-weight: 900; }
+.chapter-h1 {
+  font-size: 16pt !important;
+  line-height: 1.25 !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+h1 {
+  font-size: 17pt;
+  line-height: 1.3;
+  color: #059669;
+  border-bottom: 2.2pt solid #059669;
+  padding-bottom: 5pt;
+  margin: 0 0 10pt;
+  break-after: avoid;
+}
+h2 {
+  font-size: 12pt;
+  color: #111827;
+  background: #ecfdf5;
+  border-left: 4pt solid #059669;
+  padding: 3.5pt 8pt;
+  margin: 12pt 0 6pt;
+  border-radius: 0 5pt 5pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 10.8pt;
+  color: #059669;
+  margin: 10pt 0 4.5pt;
+  break-after: avoid;
+}
+h4 {
+  font-size: 10pt;
+  margin: 7pt 0 3.5pt;
+  break-after: avoid;
+}
+h4.warn-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 0.8pt solid #fca5a5;
+  font-size: 9.2pt;
+}
+h4.check-heading {
+  display: inline-block;
+  padding: 1.8pt 7pt;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 0.8pt solid #6ee7b7;
+  font-size: 9.2pt;
+}
+p { margin: 3.5pt 0 5.5pt; }
+ul, ol { margin: 3.5pt 0 6pt; padding-left: 17pt; }
+li { margin: 1.8pt 0; }
+hr { border: 0; border-top: 0.7pt dashed #cbd5e1; margin: 9pt 0; }
+
+blockquote {
+  margin: 6pt 0;
+  padding: 6.5pt 9.5pt;
+  background: #ecfdf5;
+  border-left: 3.5pt solid #059669;
+  border-radius: 0 6pt 6pt 0;
+  break-inside: avoid;
+}
+blockquote.box-rule {
+  background: #ffffff;
+  border: 1.4pt solid #059669;
+  border-left-width: 5pt;
+  border-radius: 7pt;
+}
+blockquote.box-guide {
+  background: #f8fafc;
+  border: 0.7pt solid #cbd5e1;
+  border-left: 3pt solid #64748b;
+  border-radius: 5pt;
+  font-size: 8.8pt;
+  color: #475569;
+}
+blockquote.box-tip {
+  background: #fffbeb;
+  border: 0.9pt solid #fcd34d;
+  border-left: 4pt solid #d97706;
+  border-radius: 6pt;
+}
+blockquote p { margin: 2pt 0; }
+
+.figure-box {
+  margin: 6pt 0 8pt;
+  padding: 6pt 8pt 5pt;
+  background: #fcfdff;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 7pt;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-box svg { max-width: 100%; height: auto; display: inline-block; }
+.figure-box figcaption {
+  margin-top: 3.5pt;
+  font-size: 8.6pt;
+  color: #475569;
+  font-weight: 600;
+}
+.prob-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5pt;
+  margin: 5pt 0;
+}
+.prob-grid-2col .problem-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 28mm;
+}
+
+code {
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  background: #f1f5f9;
+  padding: 1pt 3pt;
+  border-radius: 3pt;
+  font-size: 9.2pt;
+}
+pre {
+  background: #f8fafc;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 7pt 9pt;
+  margin: 6pt 0;
+  line-height: 1.45;
+  overflow: hidden;
+  break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  font-family: "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+  font-size: 8.9pt;
+}
+
+.table-wrap { margin: 7pt 0; break-inside: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.3pt;
+}
+th, td {
+  border: 0.7pt solid #94a3b8;
+  padding: 4.5pt 6pt;
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #ecfdf5;
+  font-weight: 700;
+}
+
+details {
+  margin: 6pt 0 9pt;
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 6pt;
+  padding: 0 8pt 5pt;
+  break-inside: avoid;
+}
+summary {
+  font-weight: 700;
+  color: #059669;
+  padding: 4pt 0;
+  list-style: none;
+}
+
+/* 수식 */
+.math-inline {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: 600;
+  gap: 0.07em;
+  line-height: 1.15;
+}
+.math-inline sup, .math-display sup {
+  align-self: flex-start;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  top: -0.22em;
+}
+.math-inline sub, .math-display sub {
+  align-self: flex-end;
+  font-size: 0.7em;
+  line-height: 1;
+  position: relative;
+  bottom: -0.18em;
+}
+.math-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  margin: 6pt 0;
+  padding: 5pt 8pt;
+  background: #f8fafc;
+  border: 0.6pt solid #e2e8f0;
+  border-radius: 6pt;
+  font-size: 11pt;
+  font-weight: 700;
+  break-inside: avoid;
+}
+.math-mixed { display: inline-flex; align-items: center; gap: 0.12em; vertical-align: middle; }
+.mwhole { font-size: 1.04em; }
+.mfrac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.1em;
+  font-size: 0.86em;
+  line-height: 1.1;
+}
+.mnum { padding: 0 0.22em 0.06em; border-bottom: 1.1pt solid #111827; text-align: center; }
+.mden { padding: 0.06em 0.22em 0; text-align: center; }
+.mop { padding: 0 0.15em; }
+.mtext { font-weight: 600; }
+.msym { font-size: 1.04em; padding: 0 0.05em; }
+.mparen-big { font-size: 1.3em; font-weight: 400; padding: 0 0.06em; }
+.mspace-thin { display: inline-block; width: 0.2em; }
+.mspace-med { display: inline-block; width: 0.36em; }
+.mspace-quad { display: inline-block; width: 0.9em; }
+.mspace-qquad { display: inline-block; width: 1.8em; }
+
+/* 문제집 전용 인쇄 카드 */
+.worksheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6pt 12pt;
+  padding: 7pt 10pt;
+  margin: 6pt 0 10pt;
+  border: 1.2pt solid #64748b;
+  border-radius: 6pt;
+  background: #f8fafc;
+  font-size: 9.5pt;
+}
+.problem-card {
+  border: 0.9pt solid #cbd5e1;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin: 7pt 0;
+  background: #ffffff;
+  break-inside: avoid;
+}
+.problem-card.essay {
+  border-color: #059669;
+}
+.prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
+.prob-num {
+  display: inline-block;
+  min-width: 19pt;
+  text-align: center;
+  padding: 1pt 4pt;
+  margin-right: 5pt;
+  border-radius: 4pt;
+  background: #059669;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9pt;
+}
+.prob-expr { text-align: center; margin: 4pt 0; font-size: 10.5pt; }
+.svg-box {
+  display: flex;
+  justify-content: center;
+  margin: 5pt 0;
+  padding: 4pt;
+  break-inside: avoid;
+}
+.svg-box svg { max-width: 100%; height: auto; }
+.work-space {
+  margin: 5pt 0;
+  padding: 4pt 7pt;
+  border: 0.8pt dashed #94a3b8;
+  border-radius: 5pt;
+  color: #64748b;
+  font-size: 8.5pt;
+}
+.work-space.small { min-height: 20mm; }
+.work-space.large {
+  min-height: 44mm;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 7.8mm,
+    #e2e8f0 8.1mm
+  );
+}
+.answer-line {
+  margin-top: 4pt;
+  text-align: right;
+  font-weight: 700;
+  font-size: 9.8pt;
+}
+</style>
+</head>
+<body>
+  <main class="unit-chapter first-single">
+    <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">06</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 다각형의 둘레와 넓이</h1></div></div>
+<div class="worksheet-meta">
+<span><strong>단원:</strong> 5학년 1학기 6단원</span>
+<span><strong>이름:</strong> ________________</span>
+<span><strong>날짜:</strong> 202__년 __월 __일</span>
+<span><strong>점수:</strong> ______ / 100점</span>
+</div>
+<blockquote class="box-tip">
+<p><strong>풀기 전에 확인해요!</strong></p>
+<ol>
+<li><strong>둘레</strong> 단위는 <code>cm, m, km</code> / <strong>넓이</strong> 단위는 <strong><code>cm², m², km²</code></strong>! 단위를 꼭 확인하세요!</li>
+<li><strong>삼각형·마름모·사다리꼴</strong>의 넓이에는 <strong><code>÷ 2</code></strong>가 꼭 들어갑니다! 높이는 언제나 <strong>수직(<span class="math-inline">90°</span>)</strong> 선분이에요!</li>
+</ol>
+</blockquote>
+<hr/>
+<h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">01</span> 한 변의 길이가 <span class="math-inline">7<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정오각형의 둘레는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">02</span> 가로가 <span class="math-inline">11<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직사각형의 둘레와 넓이를 각각 구하세요.</p>
+<div class="answer-line">둘레: ________ cm    넓이: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">03</span> 빈칸에 알맞은 수를 써 넣으세요.</p>
+<ul>
+<li>(1) <span class="math-inline">4<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup><span class="mop">=</span>(</span>            <span class="math-inline">)<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span></li>
+<li>(2) <span class="math-inline">70,000<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup><span class="mop">=</span>(</span>        <span class="math-inline">)<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span></li>
+<li>(3) <span class="math-inline">3<span class="mspace-thin"></span><span class="mtext">km</span><sup>2</sup><span class="mop">=</span>(</span>              <span class="math-inline">)<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span></li>
+</ul>
+<div class="answer-line">답: (1) __________   (2) ______   (3) ____________</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">04</span> 다음 평행사변형의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="밑변 9cm, 높이 6cm, 옆변 7cm인 평행사변형" height="118" role="img" viewbox="0 0 300 130" width="270">
+<polygon fill="#e0f2fe" points="75,22 255,22 215,102 35,102" stroke="#0369a1" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="75" x2="75" y1="22" y2="102"></line>
+<polyline fill="none" points="75,90 87,90 87,102" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5">
+<text font-weight="bold" text-anchor="middle" x="125" y="122">9 cm</text>
+<text fill="#dc2626" font-weight="bold" x="83" y="66">6 cm</text>
+<text x="242" y="68">7 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">05</span> 다음 삼각형의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="밑변 12cm, 높이 7cm인 삼각형" height="118" role="img" viewbox="0 0 300 130" width="270">
+<polygon fill="#dcfce7" points="130,20 260,102 40,102" stroke="#15803d" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="130" x2="130" y1="20" y2="102"></line>
+<polyline fill="none" points="130,90 142,90 142,102" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5">
+<text font-weight="bold" text-anchor="middle" x="150" y="122">12 cm</text>
+<text fill="#dc2626" font-weight="bold" x="138" y="68">7 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">06</span> 두 대각선의 길이가 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">cm</span></span>, <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 마름모의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="두 대각선이 10cm, 6cm인 마름모" height="128" role="img" viewbox="0 0 300 142" width="270">
+<polygon fill="#fef3c7" points="150,18 250,65 150,112 50,65" stroke="#b45309" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="1.8" x1="50" x2="250" y1="65" y2="65"></line>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="1.8" x1="150" x2="150" y1="18" y2="112"></line>
+<polyline fill="none" points="150,55 160,55 160,65" stroke="#dc2626" stroke-width="1.6"></polyline>
+<line stroke="#dc2626" stroke-width="1.3" x1="50" x2="250" y1="124" y2="124"></line>
+<line stroke="#dc2626" stroke-width="1.3" x1="50" x2="50" y1="119" y2="129"></line>
+<line stroke="#dc2626" stroke-width="1.3" x1="250" x2="250" y1="119" y2="129"></line>
+<g fill="#dc2626" font-size="13" font-weight="bold">
+<text text-anchor="middle" x="150" y="139">10 cm</text>
+<text x="160" y="45">6 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">07</span> 다음 사다리꼴의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="윗변 5cm, 아랫변 9cm, 높이 6cm인 사다리꼴" height="120" role="img" viewbox="0 0 300 132" width="270">
+<polygon fill="#ede9fe" points="95,28 205,28 255,104 45,104" stroke="#6d28d9" stroke-width="2.2"></polygon>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="95" x2="95" y1="28" y2="104"></line>
+<polyline fill="none" points="95,92 107,92 107,104" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5" font-weight="bold">
+<text text-anchor="middle" x="150" y="21">5 cm</text>
+<text text-anchor="middle" x="150" y="123">9 cm</text>
+<text fill="#dc2626" x="103" y="72">6 cm</text>
+</g>
+</svg>
+</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">08</span> 한 변의 길이가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정사각형의 둘레와 넓이를 각각 구하세요.</p>
+<div class="answer-line">둘레: ________ cm    넓이: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<hr/>
+<h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">09</span> 둘레가 <span class="math-inline">44<span class="mspace-thin"></span><span class="mtext">cm</span></span>이고 세로가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직사각형의 <strong>넓이</strong>를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">10</span> 넓이가 <span class="math-inline">45<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>이고 밑변이 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 삼각형의 <strong>높이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">11</span> 다음 색칠한 둔각삼각형의 넓이를 구하세요.</p>
+<div class="svg-box">
+<svg aria-label="밑변 8cm, 바깥 연장선에 수직으로 내린 높이가 5cm인 둔각삼각형" height="118" role="img" viewbox="0 0 320 130" width="290">
+<polygon fill="#dcfce7" points="45,22 225,102 105,102" stroke="#15803d" stroke-width="2.2"></polygon>
+<line stroke="#64748b" stroke-dasharray="4 3" stroke-width="1.8" x1="45" x2="105" y1="102" y2="102"></line>
+<line stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2" x1="45" x2="45" y1="22" y2="102"></line>
+<polyline fill="none" points="45,90 57,90 57,102" stroke="#dc2626" stroke-width="1.8"></polyline>
+<g fill="#1e293b" font-size="13.5" font-weight="bold">
+<text text-anchor="middle" x="165" y="122">8 cm</text>
+<text fill="#dc2626" x="10" y="68">5 cm</text>
+</g>
+</svg>
+</div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">12</span> 넓이가 <span class="math-inline">48<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>이고 한 대각선의 길이가 <span class="math-inline">12<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 마름모가 있습니다. 다른 대각선의 길이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">13</span> 윗변이 <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>이고 넓이가 <span class="math-inline">64<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>인 사다리꼴이 있습니다. 이 사다리꼴의 <strong>아랫변의 길이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card">
+<p class="prob-head"><span class="prob-num">14</span> 가로가 <span class="math-inline">40<span class="mspace-thin"></span><span class="mtext">m</span></span>, 세로가 <span class="math-inline">25<span class="mspace-thin"></span><span class="mtext">m</span></span>인 직사각형 모양 운동장의 넓이는 몇 <span class="math-inline"><span class="mtext">m</span><sup>2</sup></span>이고, 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: __________ <span class="math-inline"><span class="mtext">m</span><sup>2</sup></span> = ______________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<hr/>
+<h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">15</span> 현우가 "<span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><span class="mop">=</span>100<span class="mspace-thin"></span><span class="mtext">cm</span></span>이니까, <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span>도 <span class="math-inline">100<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>와 같아!"라고 말했습니다. 현우의 말이 왜 틀렸는지 <strong>정사각형의 넓이 구하는 방법</strong>을 이용해 설명하고, <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span>가 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인지 바르게 쓰세요.</p>
+<div class="work-space large">설명:</div>
+<div class="answer-line">바른 답: <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup><span class="mop">=</span></span> ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">16</span> 사다리꼴의 넓이 공식이 <code>(윗변 + 아랫변) × 높이 ÷ 2</code>가 되는 이유를, <strong>똑같은 사다리꼴 <span class="math-inline">2</span>개</strong>를 이용해 설명하세요.</p>
+<div class="work-space large">원리 설명:</div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">17</span> 그림과 같은 도형의 넓이를 <strong>두 가지 방법</strong>(① 도형을 나누어 더하기, ② 큰 직사각형에서 빈 부분을 빼기)으로 각각 구하는 풀이 과정을 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="전체 가로 12cm, 세로 10cm에서 오른쪽 위 가로 5cm, 세로 4cm가 빠진 ㄱ자 모양 도형" height="136" role="img" viewbox="0 0 320 150" width="290">
+<polygon fill="#e0f2fe" points="50,20 170,20 170,64 255,64 255,126 50,126" stroke="#0369a1" stroke-width="2.2"></polygon>
+<polyline fill="none" points="170,20 255,20 255,64" stroke="#94a3b8" stroke-dasharray="5 3" stroke-width="1.6"></polyline>
+<g fill="#1e293b" font-size="13" font-weight="bold">
+<text text-anchor="middle" x="152" y="144">12 cm</text>
+<text x="18" y="78">10 cm</text>
+<text fill="#64748b" text-anchor="middle" x="212" y="15">5 cm</text>
+<text fill="#64748b" x="262" y="46">4 cm</text>
+</g>
+</svg>
+</div>
+<div class="work-space large">방법 ①(나누어 더하기) &amp; 방법 ②(빼기):</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card essay">
+<p class="prob-head"><span class="prob-num">18</span> 아래 그림처럼 평행한 두 직선 사이의 거리가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>로 같고, 그 사이에 평행사변형 <strong>가</strong>, 삼각형 <strong>나</strong>, 사다리꼴 <strong>다</strong>가 놓여 있습니다. 세 도형의 넓이를 각각 구하고, 어떤 공통점이 있는지 쓰세요.</p>
+<div class="svg-box">
+<svg aria-label="평행선 사이 거리 8cm 안에 밑변 6cm 평행사변형 가, 밑변 12cm 삼각형 나, 윗변 4cm 아랫변 8cm 사다리꼴 다" height="126" role="img" viewbox="0 0 470 135" width="440">
+<line stroke="#64748b" stroke-dasharray="6 4" stroke-width="1.6" x1="15" x2="455" y1="24" y2="24"></line>
+<line stroke="#64748b" stroke-dasharray="6 4" stroke-width="1.6" x1="15" x2="455" y1="104" y2="104"></line>
+<line stroke="#dc2626" stroke-width="1.8" x1="28" x2="28" y1="24" y2="104"></line>
+<text fill="#dc2626" font-size="12.5" font-weight="bold" x="33" y="68">8 cm</text>
+<polygon fill="#dbeafe" points="90,24 150,24 130,104 70,104" stroke="#2563eb" stroke-width="2"></polygon>
+<text fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle" x="110" y="68">가</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="100" y="122">6 cm</text>
+<polygon fill="#dcfce7" points="225,24 295,104 175,104" stroke="#15803d" stroke-width="2"></polygon>
+<text fill="#166534" font-size="14" font-weight="bold" text-anchor="middle" x="233" y="80">나</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="235" y="122">12 cm</text>
+<polygon fill="#ede9fe" points="365,24 405,24 435,104 335,104" stroke="#6d28d9" stroke-width="2"></polygon>
+<text fill="#5b21b6" font-size="14" font-weight="bold" text-anchor="middle" x="385" y="72">다</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="385" y="18">4 cm</text>
+<text fill="#1e293b" font-size="12.5" font-weight="bold" text-anchor="middle" x="385" y="122">8 cm</text>
+</svg>
+</div>
+<div class="work-space large">세 도형의 넓이 계산 및 공통점:</div>
+<div class="answer-line">가: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>,   나: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>,   다: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+
+  </main>
+</body>
+</html>
