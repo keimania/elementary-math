@@ -6,6 +6,7 @@
   <title>1단원 연습 문제집 — 자연수의 혼합 계산 | 초등 5학년 1학기 수학</title>
   <link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/quiz.css" />
 </head>
 <body class="theme-workbook" data-recent-href="./5학년_1학기/html/문제집/01_자연수의_혼합_계산_문제.html" data-recent-label="5학년 1학기" data-recent-title="1단원 자연수의 혼합 계산 (연습 문제집)">
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -19,7 +20,7 @@
         <span class="book-badge">연습 문제집</span>
       </nav>
       <div class="toolbar" role="toolbar" aria-label="보기 및 인쇄 도구">
-        <a class="tab-link" href="../개념서/01_자연수의_혼합_계산.html">개념서</a><a class="tab-link active" href="../문제집/01_자연수의_혼합_계산_문제.html">연습 문제집</a><a class="tab-link" href="../정답과_해설/01_자연수의_혼합_계산_해설.html">정답과 해설</a><a class="tab-link pdf-link" href="../../인쇄용_교재/문제집/01_자연수의_혼합_계산_문제.pdf" target="_blank" rel="noopener">📄 인쇄용 PDF</a>
+        <a class="tab-link" href="../개념서/01_자연수의_혼합_계산.html">개념서</a><a class="tab-link active" href="../문제집/01_자연수의_혼합_계산_문제.html">연습 문제집</a><a class="tab-link" href="../정답과_해설/01_자연수의_혼합_계산_해설.html">정답과 해설</a><a class="tab-link pdf-link" href="../../인쇄용_교재/문제집/01_자연수의_혼합_계산_문제.pdf" target="_blank" rel="noopener">📄 인쇄용 PDF</a><a class="tab-link wrong-nav-btn" href="../../../wrong_notes.html">📒 오답노트 <span class="wrong-count-pill is-zero" data-wrong-count>0</span></a>
         <button class="tool-btn" type="button" data-action="font-dec" aria-label="글자 작게">가-</button>
         <button class="tool-btn" type="button" data-action="font-reset" aria-label="기본 글자 크기">가</button>
         <button class="tool-btn" type="button" data-action="font-inc" aria-label="글자 크게">가+</button>
@@ -37,21 +38,24 @@
         <li class="lvl-2"><a href="#sec-1">STEP 1. 기초 다지기 (각 4점, 총 32점)</a></li>
 <li class="lvl-2"><a href="#sec-2">STEP 2. 응용 키우기 (각 6점, 총 36점)</a></li>
 <li class="lvl-2"><a href="#sec-3">STEP 3. 서술형 도전하기 (각 8점, 총 32점)</a></li>
+<li class="lvl-2"><a href="#sec-4">STEP 4. ★ 심화·경시 도전하기 (각 10점, 보너스 20점)</a></li>
       </ul>
       <div class="sidebar-links">
         <a class="pill-btn green" href="../index.html">📚 5학년 1학기 전체 보기</a>
+        <a class="pill-btn" href="../../../wrong_notes.html" style="border-color:#f59e0b; background:#fffbeb; color:#b45309;">📒 오답노트 (<span data-wrong-count>0</span>)</a>
         <a class="pill-btn red" href="../../인쇄용_교재/문제집/01_자연수의_혼합_계산_문제.pdf" target="_blank" rel="noopener">📄 이 단원 인쇄용 PDF</a>
       </div>
     </aside>
 
     <main id="main-content" class="content-card">
+      <div class="quiz-top-banner" role="region" aria-label="자동 채점 안내"><div class="quiz-top-info"><span>⚡ <strong>태블릿·노트북 자동 채점</strong>: 답을 입력하거나 눌러 바로 채점해 보세요! 틀린 문제는 <strong>오답노트</strong>에 자동 저장됩니다.</span></div><div class="quiz-top-actions"><span id="quiz-live-progress" class="quiz-mini-pill">맞힌 문항: 0 / 20</span><a class="quiz-mini-pill" href="../../../wrong_notes.html" style="text-decoration:none;">📒 오답노트 (<span data-wrong-count>0</span>)</a></div></div>
       <article>
         <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">01</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 자연수의 혼합 계산</h1></div></div>
 <div class="worksheet-meta">
 <span><strong>단원:</strong> 5학년 1학기 1단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -63,42 +67,42 @@
 <hr/>
 <h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
 <div class="prob-grid-2col">
-<div class="problem-card">
+<div class="problem-card" data-qnum="01" id="prob-01">
 <p class="prob-head"><span class="prob-num">01</span> 다음 식을 계산하세요.</p>
 <p class="prob-expr"><div class="math-display">34<span class="mop">−</span>16<span class="mop">+</span>19</div></p>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="02" id="prob-02">
 <p class="prob-head"><span class="prob-num">02</span> 다음 식을 계산하세요.</p>
 <p class="prob-expr"><div class="math-display">52<span class="mop">−</span>(18<span class="mop">+</span>14)</div></p>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="03" id="prob-03">
 <p class="prob-head"><span class="prob-num">03</span> 다음 식을 계산하세요.</p>
 <p class="prob-expr"><div class="math-display">48<span class="mop">÷</span>6<span class="mop">×</span>4</div></p>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="04" id="prob-04">
 <p class="prob-head"><span class="prob-num">04</span> 다음 식을 계산하세요.</p>
 <p class="prob-expr"><div class="math-display">72<span class="mop">÷</span>(3<span class="mop">×</span>4)</div></p>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="05" id="prob-05">
 <p class="prob-head"><span class="prob-num">05</span> 다음 식을 계산하세요.</p>
 <p class="prob-expr"><div class="math-display">15<span class="mop">+</span>6<span class="mop">×</span>7</div></p>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="06" id="prob-06">
 <p class="prob-head"><span class="prob-num">06</span> 다음 식을 계산하세요.</p>
 <p class="prob-expr"><div class="math-display">45<span class="mop">−</span>32<span class="mop">÷</span>4<span class="mop">+</span>9</div></p>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="07" id="prob-07">
 <p class="prob-head"><span class="prob-num">07</span> 다음 식을 계산하세요.</p>
 <p class="prob-expr"><div class="math-display">(18<span class="mop">+</span>12)<span class="mop">÷</span>5<span class="mop">×</span>3</div></p>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="08" id="prob-08">
 <p class="prob-head"><span class="prob-num">08</span> 다음 식의 계산 순서를 차례대로 쓰고, 답을 구하세요.</p>
 <p class="prob-expr"><div class="math-display">60<span class="mop">−</span>(14<span class="mop">+</span>6)<span class="mop">×</span>2<span class="mop">+</span>12<span class="mop">÷</span>3</div></p>
 <div class="work-space small">계산 순서와 풀이:</div>
@@ -107,7 +111,7 @@
 </div>
 <hr/>
 <h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
-<div class="problem-card">
+<div class="problem-card" data-qnum="09" id="prob-09">
 <p class="prob-head"><span class="prob-num">09</span> 두 식 <strong>가</strong>와 <strong>나</strong>의 계산 결과를 각각 구하고, 더 큰 식의 기호와 두 결과의 차를 구하세요.</p>
 <ul>
 <li><strong>가:</strong> <span class="math-inline">42<span class="mop">−</span>18<span class="mop">÷</span>3<span class="mop">×</span>2</span></li>
@@ -116,23 +120,23 @@
 <div class="work-space small">풀이:</div>
 <div class="answer-line">더 큰 식: ________    두 결과의 차: ________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="10" id="prob-10">
 <p class="prob-head"><span class="prob-num">10</span> 다음 식이 옳게 되도록 알맞은 곳에 괄호 <code>( )</code>를 그려 넣으세요.</p>
 <p class="prob-expr"><div class="math-display">24<span class="mop">−</span>12<span class="mop">÷</span>4<span class="mop">+</span>2<span class="mop">=</span>5</div></p>
 <div class="answer-line">괄호를 넣은 식: ____________________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="11" id="prob-11">
 <p class="prob-head"><span class="prob-num">11</span> <span class="math-inline"><span class="msym">□</span></span> 안에 알맞은 수를 구하세요.</p>
 <p class="prob-expr"><div class="math-display">50<span class="mop">−</span><span class="msym">□</span><span class="mop">×</span>4<span class="mop">+</span>6<span class="mop">=</span>28</div></p>
 <div class="work-space small">풀이:</div>
 <div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="12" id="prob-12">
 <p class="prob-head"><span class="prob-num">12</span> 서연이가 문구점에서 1권에 1,200원인 공책 3권과 1자루에 600원인 연필 4자루를 사고 10,000원을 냈습니다. 거스름돈은 얼마인지 <strong>하나의 식</strong>으로 나타내고 구하세요.</p>
 <div class="work-space small">식:</div>
 <div class="answer-line">답: ________________ 원</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="13" id="prob-13">
 <p class="prob-head"><span class="prob-num">13</span> 다음 중 괄호를 <strong>없애도 계산 결과가 바뀌지 않는 식</strong>을 모두 찾아 기호를 쓰세요.</p>
 <ul>
 <li><strong>ㄱ.</strong> <span class="math-inline">(18<span class="mop">+</span>6)<span class="mop">×</span>3</span></li>
@@ -142,14 +146,14 @@
 </ul>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="14" id="prob-14">
 <p class="prob-head"><span class="prob-num">14</span> 어느 놀이공원의 입장료는 어른 1명에 12,000원, 어린이 1명에 8,000원입니다. 어른 2명과 어린이 3명이 입장하고 5,000원 할인 쿠폰 1장을 사용했습니다. 실제로 낸 금액을 <strong>하나의 식</strong>으로 쓰고 계산하세요.</p>
 <div class="work-space small">식:</div>
 <div class="answer-line">답: ________________ 원</div>
 </div>
 <hr/>
 <h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="15" id="prob-15">
 <p class="prob-head"><span class="prob-num">15</span> 민준이가 <span class="math-inline">40<span class="mop">−</span>12<span class="mop">+</span>8<span class="mop">×</span>2</span>를 아래와 같이 계산했습니다. 민준이의 풀이에서 잘못된 이유를 설명하고, 바르게 계산한 풀이 과정과 답을 쓰세요.</p>
 <blockquote>
 <strong>민준이의 풀이:</strong> "먼저 <span class="math-inline">12<span class="mop">+</span>8<span class="mop">=</span>20</span>을 계산하고, <span class="math-inline">20<span class="mop">×</span>2<span class="mop">=</span>40</span>을 한 다음, <span class="math-inline">40<span class="mop">−</span>40<span class="mop">=</span>0</span>이야!"
@@ -157,23 +161,37 @@
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">바른 답: ________________</div>
 </div>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="16" id="prob-16">
 <p class="prob-head"><span class="prob-num">16</span> 감귤 68개가 있었습니다. 가족이 12개를 먹고, 남은 감귤을 4상자에 똑같이 나누어 담았습니다. 이 중 1상자에서 이웃에게 5개를 나누어 주었다면, 그 상자에 남은 감귤은 몇 개인지 <strong>하나의 식</strong>으로 세우고 풀이 과정과 답을 쓰세요.</p>
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">답: ________________ 개</div>
 </div>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="17" id="prob-17">
 <p class="prob-head"><span class="prob-num">17</span> 두 식 <span class="math-inline">36<span class="mop">÷</span>6<span class="mop">+</span>3</span>과 <span class="math-inline">36<span class="mop">÷</span>(6<span class="mop">+</span>3)</span>의 계산 결과를 각각 구하고, 괄호 <code>( )</code>가 계산 결과에 어떤 차이를 만드는지 이유와 함께 설명하세요.</p>
 <div class="work-space large">풀이 과정 및 설명:</div>
 <div class="answer-line">두 결과의 차: ________________</div>
 </div>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="18" id="prob-18">
 <p class="prob-head"><span class="prob-num">18</span> 연필 1다스(12자루)의 가격은 6,000원이고, 지우개 1개의 가격은 700원입니다. 지아가 연필 <strong>5자루</strong>와 지우개 <strong>3개</strong>를 샀을 때, 지아가 내야 할 총 금액을 <strong>하나의 식</strong>으로 세우고 풀이 과정과 답을 쓰세요.</p>
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">답: ________________ 원</div>
 </div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad" data-qnum="19" id="prob-19">
+<p class="prob-head"><span class="prob-num">19</span> 두 수 <span class="math-inline">a</span>, <span class="math-inline">b</span>에 대하여 <span class="math-inline">a<span class="mtext"> ★ </span>b<span class="mop">=</span>(a<span class="mop">+</span>b)<span class="mop">×</span>3<span class="mop">−</span>b</span>라고 약속할 때, <span class="math-inline">(4<span class="mtext"> ★ </span>2)<span class="mtext"> ★ </span>5</span>를 계산하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card olympiad" data-qnum="20" id="prob-20">
+<p class="prob-head"><span class="prob-num">20</span> 다음 식에서 <span class="math-inline"><span class="msym">□</span></span> 안에 알맞은 자연수를 거꾸로 계산해 구하세요.</p>
+<p class="prob-expr"><div class="math-display">((<span class="msym">□</span><span class="mop">−</span>3)<span class="mop">×</span>4<span class="mop">+</span>8)<span class="mop">÷</span>5<span class="mop">=</span>12</div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________</div>
+</div>
 
       </article>
+      <section class="quiz-submit-panel" aria-label="단원 전체 채점"><div class="quiz-submit-row"><div><p class="quiz-submit-title">📝 문제를 다 풀었나요? 한 번에 자동 채점해 보세요!</p><p class="quiz-submit-sub">기본 100점 + 심화·경시 보너스 20점 자동 계산 · 틀린 문제는 오답노트에 자동 저장</p></div><div class="quiz-submit-btns"><button id="quiz-grade-all" class="quiz-grade-all-btn" type="button">✅ 전체 채점하기</button><button id="quiz-reset-all" class="q-btn" type="button">🔄 답 지우고 다시 풀기</button><a class="q-btn warn" href="../../../wrong_notes.html" style="text-decoration:none;">📒 오답노트 보기 (<span data-wrong-count>0</span>)</a></div></div><div id="quiz-score-card" class="quiz-score-card" aria-live="polite"></div></section>
       <div class="complete-stamp-box">
         <p>🎉 <strong>1단원 자연수의 혼합 계산 (연습 문제집)</strong> 공부를 마쳤나요? 도장을 찍어 진도를 기록해 보세요!</p>
         <button class="complete-stamp-btn" type="button" data-unit-stamp="5학년_1학기:01:workbook" aria-pressed="false">○ 학습 완료 도장 찍기</button>
@@ -188,5 +206,7 @@
     2022 개정 교육과정 기준 · 초등학교 5학년 1학기 수학 스스로 학습 교재
   </footer>
   <script src="../assets/app.js"></script>
+  <script id="quiz-data" type="application/json">{"semFolder": "5학년_1학기", "semLabel": "5학년 1학기", "unitNum": "01", "unitName": "자연수의 혼합 계산", "conceptHref": "./5학년_1학기/html/개념서/01_자연수의_혼합_계산.html", "workbookHref": "./5학년_1학기/html/문제집/01_자연수의_혼합_계산_문제.html", "questions": {"01": {"pts": 4, "step": "기초", "kind": "text", "ans": ["37"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "앞에서부터 차례대로: 34 − 16 = 18, 18 + 19 = 37"}, "02": {"pts": 4, "step": "기초", "kind": "text", "ans": ["20"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "괄호 안 먼저: 18 + 14 = 32, 52 − 32 = 20"}, "03": {"pts": 4, "step": "기초", "kind": "text", "ans": ["32"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "앞에서부터 차례대로: 48 ÷ 6 = 8, 8 × 4 = 32"}, "04": {"pts": 4, "step": "기초", "kind": "text", "ans": ["6"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "괄호 안 먼저: 3 × 4 = 12, 72 ÷ 12 = 6"}, "05": {"pts": 4, "step": "기초", "kind": "text", "ans": ["57"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "곱셈 먼저: 6 × 7 = 42, 15 + 42 = 57"}, "06": {"pts": 4, "step": "기초", "kind": "text", "ans": ["46"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "나눗셈 먼저: 32 ÷ 4 = 8 → 45 − 8 + 9 = 37 + 9 = 46"}, "07": {"pts": 4, "step": "기초", "kind": "text", "ans": ["18"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "괄호 안 30 → 30 ÷ 5 = 6 → 6 × 3 = 18"}, "08": {"pts": 4, "step": "기초", "kind": "text", "ans": ["24"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "① 14+6=20 ② 20×2=40 ③ 12÷3=4 ④ 60−40=20 ⑤ 20+4=24"}, "09": {"pts": 6, "step": "응용", "kind": "multi", "fields": [{"label": "더 큰 식", "ans": ["가"], "mode": "num", "unit": "", "options": ["가", "나"]}, {"label": "두 결과의 차", "ans": ["14"], "mode": "num", "unit": ""}], "explain": "가 = 30, 나 = 16 → 가가 14 더 큽니다."}, "10": {"pts": 6, "step": "응용", "kind": "text", "ans": ["(24-12)÷4+2=5", "(24-12)÷4+2"], "mode": "expr", "unit": "", "placeholder": "예: (24-12)÷4+2=5", "explain": "(24 − 12) ÷ 4 + 2 = 12 ÷ 4 + 2 = 3 + 2 = 5"}, "11": {"pts": 6, "step": "응용", "kind": "text", "ans": ["7"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "50 + 6 − (□ × 4) = 28 → □ × 4 = 28 → □ = 7"}, "12": {"pts": 6, "step": "응용", "kind": "text", "ans": ["4000"], "mode": "num", "unit": "원", "placeholder": "답 입력", "explain": "10,000 − (1,200×3 + 600×4) = 10,000 − 6,000 = 4,000원"}, "13": {"pts": 6, "step": "응용", "kind": "text", "ans": ["ㄴ,ㄹ"], "mode": "set", "unit": "", "placeholder": "예: ㄴ, ㄹ", "explain": "곱셈·나눗셈은 괄호가 없어도 덧셈·뺄셈보다 먼저 계산되므로 ㄴ, ㄹ은 결과가 같습니다."}, "14": {"pts": 6, "step": "응용", "kind": "text", "ans": ["43000"], "mode": "num", "unit": "원", "placeholder": "답 입력", "explain": "12,000×2 + 8,000×3 − 5,000 = 24,000 + 24,000 − 5,000 = 43,000원"}, "15": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [{"label": "바른 답", "ans": ["44"], "mode": "num", "unit": ""}], "self_check": false, "explain": "곱셈 먼저 8×2=16 → 40−12+16 = 28+16 = 44. 괄호가 없는데 덧셈을 먼저 계산해 틀렸습니다.", "rubric": "잘못된 이유(3점) + 바른 풀이(3점) + 답 44(2점)"}, "16": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [{"label": "남은 감귤", "ans": ["9"], "mode": "num", "unit": "개"}], "self_check": false, "explain": "식: (68 − 12) ÷ 4 − 5 = 56 ÷ 4 − 5 = 14 − 5 = 9개", "rubric": "괄호 포함 하나의 식(3점) + 단계별 계산(3점) + 답 9개(2점)"}, "17": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [{"label": "두 결과의 차", "ans": ["5"], "mode": "num", "unit": ""}], "self_check": false, "explain": "36÷6+3 = 9, 36÷(6+3) = 4, 차 = 5. 괄호 유무에 따라 나눗셈과 덧셈 순서가 바뀝니다.", "rubric": "두 식 계산(3점) + 괄호 역할 설명(3점) + 차 5(2점)"}, "18": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [{"label": "총 금액", "ans": ["4600"], "mode": "num", "unit": "원"}], "self_check": false, "explain": "식: 6,000 ÷ 12 × 5 + 700 × 3 = 500×5 + 2,100 = 4,600원", "rubric": "하나의 식(3점) + 단계별 계산(3점) + 답 4,600원(2점)"}, "19": {"pts": 10, "step": "심화·경시", "kind": "text", "ans": ["58"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "4 ★ 2 = (4+2)×3−2 = 16 → 16 ★ 5 = (16+5)×3−5 = 63−5 = 58"}, "20": {"pts": 10, "step": "심화·경시", "kind": "text", "ans": ["16"], "mode": "num", "unit": "", "placeholder": "답 입력", "explain": "거꾸로 역산: 12×5=60 → 60−8=52 → 52÷4=13 → 13+3=16"}}}</script>
+  <script src="../../../assets/quiz.js"></script>
 </body>
 </html>

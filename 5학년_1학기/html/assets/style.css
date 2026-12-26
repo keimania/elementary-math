@@ -151,6 +151,32 @@ body {
 }
 :root[data-theme="dark"] .tab-link.pdf-link { color: #fca5a5; border-color: #f87171; }
 .tab-link.pdf-link:hover { background: #fef2f2; color: #991b1b; }
+.tab-link.wrong-nav-btn {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+  font-weight: 800;
+}
+:root[data-theme="dark"] .tab-link.wrong-nav-btn {
+  background: #451a03;
+  border-color: #d97706;
+  color: #fde68a;
+}
+.wrong-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.wrong-count-pill.is-zero { background: #94a3b8; }
 
 /* 본문 + 사이드바 레이아웃 */
 .page-shell {
@@ -270,6 +296,16 @@ body {
   background: var(--accent-soft);
   border-left: 5px solid var(--accent);
   border-radius: 0 8px 8px 0;
+}
+.content-card h2.olympiad-h2 {
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+  border-left: 5px solid #d97706;
+  color: #92400e;
+}
+:root[data-theme="dark"] .content-card h2.olympiad-h2 {
+  background: linear-gradient(90deg, #451a03 0%, #3b1c07 100%);
+  border-left-color: #f59e0b;
+  color: #fde68a;
 }
 .content-card h3 {
   margin: 1.55rem 0 0.6rem;
@@ -519,6 +555,18 @@ details > ol, details > ul { padding-left: 2.3rem; }
 .problem-card.essay {
   border-color: var(--accent-border);
   background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 44px);
+}
+.problem-card.olympiad {
+  border: 1.8px solid #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, var(--surface) 52px);
+}
+:root[data-theme="dark"] .problem-card.olympiad {
+  border-color: #d97706;
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.24) 0%, var(--surface) 56px);
+}
+.problem-card.olympiad .prob-num {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fff;
 }
 .prob-head { margin: 0 0 0.55rem; font-size: 1.02rem; }
 .prob-num {

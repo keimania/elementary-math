@@ -231,6 +231,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #7c3aed;
@@ -464,6 +469,14 @@ summary {
 .problem-card.essay {
   border-color: #7c3aed;
 }
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
+}
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
   display: inline-block;
@@ -621,6 +634,16 @@ summary {
 <td style="text-align:center">8점</td>
 <td style="text-align:left"><span class="math-inline">3,000</span> / <span class="math-inline">4,000</span> <em>(해설 참고)</em></td>
 </tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">99</span></td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">10</span>개</td>
+</tr>
 </tbody>
 </table></div>
 <hr/>
@@ -693,6 +716,23 @@ summary {
 <ul>
 <li><strong>모범 답안:</strong> 올림은 구하려는 자리 아래에 <strong><code>0</code>이 아닌 숫자가 하나라도 있을 때</strong> 올려 주는 방법입니다. <span class="math-inline">3,000</span>은 천의 자리 아래가 모두 <code>0</code>(<code>000</code>)이므로 올릴 것이 없어 그대로 <strong><span class="math-inline">3,000</span></strong>이고, <span class="math-inline">3,001</span>은 일의 자리에 <code>1</code>이 있으므로 천의 자리로 올려 <strong><span class="math-inline">4,000</span></strong>이 됩니다.</li>
 <li><strong>채점 기준 (8점):</strong> 두 결과 각각 정확(4점) / <code>0</code>이 아닌 숫자의 유무로 이유 명확히 설명(4점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: <span class="math-inline">99</span></strong>
+<ul>
+<li>백의 자리까지 반올림해 <span class="math-inline">3,000</span>이 되는 수의 범위는 <span class="math-inline">2,950</span> 이상 <span class="math-inline">3,050</span> 미만입니다.</li>
+<li>따라서 가장 작은 자연수는 <span class="math-inline">2,950</span>, 가장 큰 자연수는 <span class="math-inline">3,049</span> → 차: <span class="math-inline">3,049<span class="mop">−</span>2,950<span class="mop">=</span>99</span>.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: <span class="math-inline">10</span>개</strong>
+<ul>
+<li>조건 ①(백의 자리 올림 <span class="math-inline">500</span>): 자연수 <span class="math-inline">401sim500</span>.</li>
+<li>조건 ②(십의 자리 반올림 <span class="math-inline">430</span>): 자연수 <span class="math-inline">425sim434</span>.</li>
+<li>두 조건에 모두 속하는 자연수는 <span class="math-inline">425sim434</span>의 <strong><span class="math-inline">10</span>개</strong>입니다.</li>
 </ul>
 </li>
 </ul>

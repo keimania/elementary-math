@@ -231,6 +231,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #2563eb;
@@ -463,6 +468,14 @@ summary {
 }
 .problem-card.essay {
   border-color: #2563eb;
+}
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
 }
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
@@ -710,7 +723,23 @@ summary {
 </ol>
 </details>
 <hr/>
-<h2 id="sec-10">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-10">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>복잡한 소수 곱셈 식을 세로셈 없이 3초 만에 암산하는 <strong>'같은 수 묶기'</strong>와 경시대회 단골 <strong>'소수점 잘못 옮기기 역산'</strong> 비법을 배워 봅시다!</p>
+<h3 id="sec-11">비법 ① 같은 수 묶어 암산하기 (분배법칙 활용!)</h3>
+<p><span class="math-inline">3.7<span class="mop">×</span>4.2<span class="mop">+</span>3.7<span class="mop">×</span>5.8</span>을 각각 세로셈으로 곱하면 시간이 오래 걸리죠?
+두 항에 <strong>똑같이 곱해진 <span class="math-inline">3.7</span></strong>을 하나로 묶어 보세요!
+<div class="math-display">3.7<span class="mop">×</span>4.2<span class="mop">+</span>3.7<span class="mop">×</span>5.8<span class="mop">=</span>3.7<span class="mop">×</span>(4.2<span class="mop">+</span>5.8)<span class="mop">=</span>3.7<span class="mop">×</span>10<span class="mop">=</span><strong class="mbold">37</strong></div>
+<em>(뜻: <span class="math-inline">3.7</span>이 <code>4.2</code>개 + <code>5.8</code>개 = 모두 <code>10</code>개! 뺄셈에서도 똑같이 쓸 수 있어요!)</em></p>
+<h3 id="sec-12">비법 ② 소수점을 잘못 옮겼을 때 생기는 '9배 · 99배 차이' 역산!</h3>
+<p>어떤 소수 <span class="math-inline"><span class="msym">□</span></span>의 소수점을 <strong>오른쪽으로 1칸</strong> 잘못 옮겼더니 원래 수보다 <strong><span class="math-inline">32.4</span>만큼 커졌습니다.</strong> 원래 수 <span class="math-inline"><span class="msym">□</span></span>는 얼마일까요?</p>
+<ul>
+<li>소수점을 오른쪽으로 1칸 옮기면 <strong>원래 수의 <span class="math-inline">10</span>배</strong>(<span class="math-inline"><span class="msym">□</span><span class="mop">×</span>10</span>)가 됩니다!</li>
+<li>원래 수(<span class="math-inline"><span class="msym">□</span><span class="mop">×</span>1</span>)와의 차이는: <span class="math-inline">(<span class="msym">□</span><span class="mop">×</span>10)<span class="mop">−</span>(<span class="msym">□</span><span class="mop">×</span>1)<span class="mop">=</span><strong class="mbold"><span class="msym">□</span><span class="mop">×</span>9</strong></span>!</li>
+<li>따라서 <span class="math-inline"><span class="msym">□</span><span class="mop">×</span>9<span class="mop">=</span>32.4<span class="mop">→</span><span class="msym">□</span><span class="mop">=</span>32.4<span class="mop">÷</span>9<span class="mop">=</span><strong class="mbold">3.6</strong></span>!</li>
+<li><em>(검산: <span class="math-inline">36<span class="mop">−</span>3.6<span class="mop">=</span>32.4</span> ✅ — 소수점을 오른쪽으로 <strong>2칸</strong> 옮겼다면 차이는 <strong><span class="math-inline">99</span>배</strong>가 된답니다!)</em></li>
+</ul>
+<hr/>
+<h2 id="sec-13">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -729,7 +758,7 @@ summary {
 </tr>
 <tr>
 <td style="text-align:left"><strong>곱의 크기</strong></td>
-<td style="text-align:left">곱하는 수가 <code>$1$</code>보다 작으면 작아지고, <code>$1$</code>보다 크면 커짐</td>
+<td style="text-align:left">곱하는 수가 <span class="math-inline">1</span>보다 작으면 작아지고, <span class="math-inline">1</span>보다 크면 커짐</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>10배 / 0.1배 이동</strong></td>
@@ -738,7 +767,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-11">5. 다음 단원과의 연결</h2>
+<h2 id="sec-14">5. 다음 단원과의 연결</h2>
 <p>소수점의 비밀까지 마스터했어요! 이 실력은 6학년 <strong>소수의 나눗셈</strong>으로 바로 연결됩니다.
 이제 입체도형의 세계로 들어가 상자의 구조를 해부하는 <strong>5단원: 직육면체</strong>를 만나 볼까요?</p>
 

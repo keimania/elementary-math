@@ -231,6 +231,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #2563eb;
@@ -463,6 +468,14 @@ summary {
 }
 .problem-card.essay {
   border-color: #2563eb;
+}
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
 }
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
@@ -939,7 +952,65 @@ summary {
 따라서 가장 작은 정사각형의 한 변의 길이는 <span class="math-inline">24<span class="mspace-thin"></span><span class="mtext">cm</span></span>입니다. (가로는 2장, 세로는 3장이 필요해요!)</p>
 </details>
 <hr/>
-<h2 id="sec-12">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-12">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>최대공약수와 최소공배수의 기본을 익혔다면, 경시대회에서 매번 출제되는 <strong>2가지 핵심 공식과 전략</strong>을 꼭 내 것으로 만들어 두세요!</p>
+<h3 id="sec-13">비법 ① 초강력 관계식: <code>(두 수의 곱) = (최대공약수) × (최소공배수)</code></h3>
+<p>왜 두 자연수 <span class="math-inline">A</span>와 <span class="math-inline">B</span>를 곱한 값은 항상 <strong>(최대공약수) × (최소공배수)</strong>와 똑같을까요?
+<code>ㄴ</code>자 나눗셈 그림 한 장이면 단번에 증명됩니다!</p>
+<figure class="figure-box">
+<svg aria-label="두 수 A=G×a, B=G×b, 최소공배수 L=G×a×b이므로 A×B = G×L이 되는 ㄴ자 나눗셈 증명" height="126" role="img" viewbox="0 0 530 132" width="510">
+<polyline fill="none" points="68,18 68,54 176,54" stroke="#1e293b" stroke-width="2.2"></polyline>
+<g font-size="17" font-weight="bold" text-anchor="middle">
+<text fill="#1d4ed8" x="42" y="42">G</text><text fill="#1e293b" x="98" y="42">A</text><text fill="#1e293b" x="150" y="42">B</text>
+<text fill="#047857" x="98" y="80">a</text><text fill="#047857" x="150" y="80">b</text>
+</g>
+<text fill="#64748b" font-size="11.5" text-anchor="middle" x="114" y="114">(a와 b의 공약수는 1뿐)</text>
+<rect fill="#eff6ff" height="106" rx="10" stroke="#93c5fd" stroke-width="1.6" width="316" x="202" y="14"></rect>
+<g fill="#1e293b" font-size="13" font-weight="bold">
+<text x="220" y="40">• A = <tspan fill="#1d4ed8">G</tspan> × <tspan fill="#047857">a</tspan>,   B = <tspan fill="#1d4ed8">G</tspan> × <tspan fill="#047857">b</tspan></text>
+<text x="220" y="66">• 최소공배수 L = <tspan fill="#1d4ed8">G</tspan> × <tspan fill="#047857">a</tspan> × <tspan fill="#047857">b</tspan></text>
+<text fill="#dc2626" x="220" y="96">★ A × B = (G × a) × (G × b) = G × (G × a × b) = G × L !</text>
+</g>
+</svg>
+</figure>
+<ul>
+<li><strong>검산해 볼까요?</strong> <span class="math-inline">12</span>와 <span class="math-inline">18</span>의 최대공약수는 <span class="math-inline">6</span>, 최소공배수는 <span class="math-inline">36</span>.
+<span class="math-inline">12<span class="mop">×</span>18<span class="mop">=</span><strong class="mbold">216</strong></span>, <span class="math-inline">6<span class="mop">×</span>36<span class="mop">=</span><strong class="mbold">216</strong></span>! 정말 똑같죠?</li>
+<li><strong>활용:</strong> "두 수의 곱이 <span class="math-inline">216</span>이고 최대공약수가 <span class="math-inline">6</span>일 때, 최소공배수는?" → <span class="math-inline">216<span class="mop">÷</span>6<span class="mop">=</span><strong class="mbold">36</strong></span>!</li>
+</ul>
+<h3 id="sec-14">비법 ② 나머지가 같을 때 vs 모자라는 수가 같을 때 (경시 최다 빈출!)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">문제 상황</th>
+<th style="text-align:left">숨은 뜻</th>
+<th style="text-align:left">구하는 공식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><span class="math-inline">6</span>으로 나누어도 <strong><span class="math-inline">2</span>가 남고</strong>, <span class="math-inline">9</span>로 나누어도 <strong><span class="math-inline">2</span>가 남는</strong> 수</td>
+<td style="text-align:left"><span class="math-inline">2</span>만 빼면 나누어떨어짐</td>
+<td style="text-align:left"><code>(6과 9의 공배수) + 2</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math-inline">4</span>로 나누면 <strong><span class="math-inline">3</span>이 남고</strong>, <span class="math-inline">6</span>으로 나누면 <strong><span class="math-inline">5</span>가 남는</strong> 수</td>
+<td style="text-align:left">둘 다 딱 <strong><span class="math-inline">1</span>이 모자람!</strong> (<span class="math-inline">4<span class="mop">−</span>3<span class="mop">=</span>1</span>, <span class="math-inline">6<span class="mop">−</span>5<span class="mop">=</span>1</span>)</td>
+<td style="text-align:left"><code>(4와 6의 공배수) - 1</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>예제:</strong> <span class="math-inline">4</span>로 나누면 <span class="math-inline">3</span>이 남고, <span class="math-inline">6</span>으로 나누면 <span class="math-inline">5</span>가 남는 가장 작은 자연수는?
+<ul>
+<li><span class="math-inline">3</span>은 <span class="math-inline">4</span>보다 <strong><span class="math-inline">1</span> 부족</strong>, <span class="math-inline">5</span>는 <span class="math-inline">6</span>보다 <strong><span class="math-inline">1</span> 부족</strong>합니다!</li>
+<li>따라서 <span class="math-inline">1</span>만 더 있으면 <span class="math-inline">4</span>와 <span class="math-inline">6</span>으로 모두 나누어떨어지므로: <span class="math-inline"><span class="mtext">최소공배수</span>(12)<span class="mop">−</span>1<span class="mop">=</span><strong class="mbold">11</strong></span>!</li>
+<li><em>(검산: <span class="math-inline">11<span class="mop">÷</span>4<span class="mop">=</span>2<span class="mop">⋯</span>3</span>, <span class="math-inline">11<span class="mop">÷</span>6<span class="mop">=</span>1<span class="mop">⋯</span>5</span> ✅)</em></li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="sec-15">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -982,7 +1053,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-13">5. 다음 단원과의 연결</h2>
+<h2 id="sec-16">5. 다음 단원과의 연결</h2>
 <p>2단원 수고 많았어요! 방금 배운 <strong>최대공약수</strong>와 <strong>최소공배수</strong>는 4단원 <strong>약분과 통분</strong>에서 분수를 간단히 줄이거나 분모를 똑같이 맞출 때 매일 쓰게 됩니다.</p>
 <p>잠깐 머리를 식힐 겸, 다음 <strong>3단원: 규칙과 대응</strong>에서 재미있는 규칙 찾기 퍼즐을 함께 풀어 볼까요?</p>
 

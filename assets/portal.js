@@ -2,6 +2,8 @@
   const root = document.documentElement;
   const STORAGE_PROGRESS = "kr_math_progress_v1";
   const STORAGE_RECENT = "kr_math_recent_v1";
+  const STORAGE_WRONG = "kr_math_wrong_v1";
+  const STORAGE_SCORES = "kr_math_scores_v1";
 
   // 1) 테마 및 글자 크기 복원
   const savedTheme = localStorage.getItem("math_theme");
@@ -181,7 +183,45 @@
     });
   }
 
+  function syncWrongAndScores() {
+    // 오답노트 미해결 개수 배지 갱신
+    let wrongCount = 0;
+    try {
+      const wmap = JSON.parse(localStorage.getItem(STORAGE_WRONG) || "{}");
+      wrongCount = Object.keys(wmap).filter(function (k) {
+        return wmap[k] && !wmap[k].solved;
+      }).length;
+    } catch (_e) {}
+    document.querySelectorAll("[data-wrong-count]").forEach(function (el) {
+      el.textContent = String(wrongCount);
+      el.classList.toggle("is-zero", wrongCount === 0);
+    });
+
+    // 단원별 최고 자동채점 점수 배지 표시
+    let scores = {};
+    try {
+      scores = JSON.parse(localStorage.getItem(STORAGE_SCORES) || "{}");
+    } catch (_e) {}
+    document.querySelectorAll("[data-unit-score]").forEach(function (el) {
+      const key = el.getAttribute("data-unit-score");
+      const rec = scores[key];
+      if (rec && typeof rec.base === "number") {
+        const bonusTxt = rec.bonus > 0 ? " (+" + rec.bonus + "★)" : "";
+        el.textContent = "최고 " + rec.base + "점" + bonusTxt;
+        el.style.display = "inline-block";
+      } else {
+        el.style.display = "none";
+      }
+    });
+  }
+
   loadRecent();
   syncProgressUI();
+  syncWrongAndScores();
   applyFilter();
+
+  window.addEventListener("storage", function () {
+    syncProgressUI();
+    syncWrongAndScores();
+  });
 })();

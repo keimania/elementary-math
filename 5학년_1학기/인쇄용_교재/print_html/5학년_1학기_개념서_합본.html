@@ -238,6 +238,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #2563eb;
@@ -471,6 +476,14 @@ summary {
 .problem-card.essay {
   border-color: #2563eb;
 }
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
+}
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
   display: inline-block;
@@ -542,7 +555,7 @@ summary {
       <div class="cover-main">
         <p class="cover-sub">초등학교 5학년 1학기 수학</p>
         <h1 class="cover-title" style="border:0; padding:0;">개념서</h1>
-        <p class="cover-desc">글과 그림만 읽어도 원리가 쏙쏙 이해되는 자기주도 예습 개념서</p>
+        <p class="cover-desc">글과 그림만 읽어도 원리가 쏙쏙 이해되는 자기주도 예습 개념서 (심화·경시 비법 포함)</p>
       </div>
       <div class="cover-info-box">
         <div class="cover-info-row"><strong>학습자 이름</strong><span>__________________________</span></div>
@@ -1058,7 +1071,60 @@ summary {
 </ol>
 </details>
 <hr/>
-<h2 id="sec-12">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-12">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>기본 계산 순서를 완벽히 익혔다면, 이제 <strong>경시대회나 심화 문제집에 단골로 나오는 3가지 고급 풀이 비법</strong>을 만나 볼까요? 원리는 방금 배운 혼합 계산 규칙과 똑같답니다!</p>
+<h3 id="sec-13">비법 ① 처음 보는 '약속 기호(★, ◎)' 문제 정복하기</h3>
+<p>경시대회에서는 수학 교과서에 없는 새로운 기호를 문제 속에서 약속해 놓고 계산하라고 자주 출제합니다. 당황하지 말고 <strong>약속된 자리에 숫자를 그대로 대입</strong>한 뒤 혼합 계산 규칙대로 풀면 됩니다!</p>
+<ul>
+<li><strong>예제:</strong> 두 수 <span class="math-inline">a</span>, <span class="math-inline">b</span>에 대하여 <span class="math-inline">a<span class="mtext"> ★ </span>b<span class="mop">=</span>(a<span class="mop">+</span>b)<span class="mop">×</span>2<span class="mop">−</span>a</span>라고 약속할 때, <span class="math-inline">(5<span class="mtext"> ★ </span>3)<span class="mtext"> ★ </span>2</span>를 구해 봅시다.
+<ol>
+<li><strong>괄호 안부터 (<code>5 ★ 3</code>):</strong> <span class="math-inline">a<span class="mop">=</span>5</span>, <span class="math-inline">b<span class="mop">=</span>3</span>을 약속 식에 그대로 넣습니다.
+<div class="math-display">(5<span class="mop">+</span>3)<span class="mop">×</span>2<span class="mop">−</span>5<span class="mop">=</span>8<span class="mop">×</span>2<span class="mop">−</span>5<span class="mop">=</span>16<span class="mop">−</span>5<span class="mop">=</span>11</div></li>
+<li><strong>남은 계산 (<code>11 ★ 2</code>):</strong> 이제 <span class="math-inline">a<span class="mop">=</span>11</span>, <span class="math-inline">b<span class="mop">=</span>2</span>를 넣습니다.
+<div class="math-display">(11<span class="mop">+</span>2)<span class="mop">×</span>2<span class="mop">−</span>11<span class="mop">=</span>13<span class="mop">×</span>2<span class="mop">−</span>11<span class="mop">=</span>26<span class="mop">−</span>11<span class="mop">=</span><strong class="mbold">15</strong></div></li>
+</ol>
+</li>
+</ul>
+<h3 id="sec-14">비법 ② 복잡한 식의 빈칸 <code>□</code> 찾기 — '거꾸로 화살표 역산법'</h3>
+<p><span class="math-inline"><span class="msym">□</span></span>가 괄호 깊숙이 들어 있을 때는, <strong>계산 순서의 정반대 방향</strong>으로 부호를 거꾸로(<code>+ ↔ -</code>, <code>× ↔ ÷</code>) 돌려가며 풀면 100% 실수하지 않아요!</p>
+<ul>
+<li><strong>예제:</strong> <span class="math-inline">((<span class="msym">□</span><span class="mop">+</span>5)<span class="mop">×</span>3<span class="mop">−</span>6)<span class="mop">÷</span>4<span class="mop">=</span>9</span>일 때, <span class="math-inline"><span class="msym">□</span></span>를 구해 봅시다.</li>
+</ul>
+<figure class="figure-box">
+<svg aria-label="네모에 +5, ×3, -6, ÷4를 거쳐 9가 되는 정방향 화살표와 반대로 ×4, +6, ÷3, -5로 되돌아가 네모=9를 구하는 역산 도식" height="118" role="img" viewbox="0 0 540 124" width="520">
+<g font-size="14" font-weight="bold" text-anchor="middle">
+<rect fill="#dbeafe" height="32" rx="8" stroke="#2563eb" stroke-width="2" width="46" x="16" y="18"></rect><text fill="#1d4ed8" x="39" y="39">□</text>
+<rect fill="#f8fafc" height="32" rx="8" stroke="#94a3b8" stroke-width="1.5" width="46" x="132" y="18"></rect><text fill="#475569" x="155" y="39">14</text>
+<rect fill="#f8fafc" height="32" rx="8" stroke="#94a3b8" stroke-width="1.5" width="46" x="248" y="18"></rect><text fill="#475569" x="271" y="39">42</text>
+<rect fill="#f8fafc" height="32" rx="8" stroke="#94a3b8" stroke-width="1.5" width="46" x="364" y="18"></rect><text fill="#475569" x="387" y="39">36</text>
+<rect fill="#dcfce7" height="32" rx="8" stroke="#059669" stroke-width="2" width="46" x="480" y="18"></rect><text fill="#047857" x="503" y="39">9</text>
+</g>
+<g fill="#2563eb" font-size="11.5" font-weight="bold" stroke="#2563eb" stroke-width="1.8" text-anchor="middle">
+<line x1="66" x2="124" y1="34" y2="34"></line><polygon points="128,34 120,29 120,39"></polygon><text stroke="none" x="95" y="25">+ 5</text>
+<line x1="182" x2="240" y1="34" y2="34"></line><polygon points="244,34 236,29 236,39"></polygon><text stroke="none" x="211" y="25">× 3</text>
+<line x1="298" x2="356" y1="34" y2="34"></line><polygon points="360,34 352,29 352,39"></polygon><text stroke="none" x="327" y="25">− 6</text>
+<line x1="414" x2="472" y1="34" y2="34"></line><polygon points="476,34 468,29 468,39"></polygon><text stroke="none" x="443" y="25">÷ 4</text>
+</g>
+<g fill="#dc2626" font-size="11.5" font-weight="bold" stroke="#dc2626" stroke-width="1.8" text-anchor="middle">
+<path d="M 480 62 Q 443 86 414 62" fill="none"></path><polygon points="410,60 419,61 414,68"></polygon><text stroke="none" x="445" y="92">거꾸로 × 4</text>
+<path d="M 364 62 Q 327 86 298 62" fill="none"></path><polygon points="294,60 303,61 298,68"></polygon><text stroke="none" x="329" y="92">거꾸로 + 6</text>
+<path d="M 248 62 Q 211 86 182 62" fill="none"></path><polygon points="178,60 187,61 182,68"></polygon><text stroke="none" x="213" y="92">거꾸로 ÷ 3</text>
+<path d="M 132 62 Q 95 86 66 62" fill="none"></path><polygon points="62,60 71,61 66,68"></polygon><text stroke="none" x="97" y="92">거꾸로 − 5</text>
+</g>
+<text fill="#b91c1c" font-size="12.5" font-weight="bold" text-anchor="middle" x="270" y="116">오른쪽 9에서 왼쪽으로 되감기: 9 → 36 → 42 → 14 → □ = 9 !</text>
+</svg>
+</figure>
+<h3 id="sec-15">비법 ③ 괄호로 가장 큰 값 · 가장 작은 값 만들기</h3>
+<ul>
+<li>곱셈(<code>×</code>) 양쪽에 <strong>큰 수들이 뭉치도록</strong> 덧셈을 괄호로 묶으면 결과가 크게 커집니다!
+<ul>
+<li>예: <span class="math-inline">2<span class="mop">+</span>3<span class="mop">×</span>4<span class="mop">+</span>5</span> → 괄호 없으면 <span class="math-inline">19</span>, 양쪽 덧셈을 묶어 <span class="math-inline">(2<span class="mop">+</span>3)<span class="mop">×</span>(4<span class="mop">+</span>5)<span class="mop">=</span>5<span class="mop">×</span>9<span class="mop">=</span><strong class="mbold">45</strong></span>!</li>
+</ul>
+</li>
+<li>반대로 <strong>나눗셈(<code>÷</code>) 뒤</strong>나 <strong>뺄셈(<code>-</code>) 뒤</strong>를 괄호로 크게 묶으면 결과가 아주 작아집니다!</li>
+</ul>
+<hr/>
+<h2 id="sec-16">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1101,7 +1167,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-13">5. 다음 단원과의 연결</h2>
+<h2 id="sec-17">5. 다음 단원과의 연결</h2>
 <p>1단원에서 계산 순서를 탄탄하게 익혔나요?
 특히 <strong>"괄호 안을 먼저 계산한다"</strong>는 약속은 6단원에서 배우는 <strong>사다리꼴의 넓이 공식</strong> <span class="math-inline">(<span class="mtext">윗변</span><span class="mop">+</span><span class="mtext">아랫변</span>)<span class="mop">×</span><span class="mtext">높이</span><span class="mop">÷</span>2</span>를 계산할 때 아주 중요하게 쓰입니다!</p>
 <p>이제 <strong><a href="#unit-02">2단원: 약수와 배수</a></strong>로 넘어가 볼까요? 5학년 1학기에서 가장 중요한 분수 계산의 열쇠가 바로 2단원에 숨어 있답니다!</p>
@@ -1533,7 +1599,65 @@ summary {
 따라서 가장 작은 정사각형의 한 변의 길이는 <span class="math-inline">24<span class="mspace-thin"></span><span class="mtext">cm</span></span>입니다. (가로는 2장, 세로는 3장이 필요해요!)</p>
 </details>
 <hr/>
-<h2 id="sec-12">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-12">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>최대공약수와 최소공배수의 기본을 익혔다면, 경시대회에서 매번 출제되는 <strong>2가지 핵심 공식과 전략</strong>을 꼭 내 것으로 만들어 두세요!</p>
+<h3 id="sec-13">비법 ① 초강력 관계식: <code>(두 수의 곱) = (최대공약수) × (최소공배수)</code></h3>
+<p>왜 두 자연수 <span class="math-inline">A</span>와 <span class="math-inline">B</span>를 곱한 값은 항상 <strong>(최대공약수) × (최소공배수)</strong>와 똑같을까요?
+<code>ㄴ</code>자 나눗셈 그림 한 장이면 단번에 증명됩니다!</p>
+<figure class="figure-box">
+<svg aria-label="두 수 A=G×a, B=G×b, 최소공배수 L=G×a×b이므로 A×B = G×L이 되는 ㄴ자 나눗셈 증명" height="126" role="img" viewbox="0 0 530 132" width="510">
+<polyline fill="none" points="68,18 68,54 176,54" stroke="#1e293b" stroke-width="2.2"></polyline>
+<g font-size="17" font-weight="bold" text-anchor="middle">
+<text fill="#1d4ed8" x="42" y="42">G</text><text fill="#1e293b" x="98" y="42">A</text><text fill="#1e293b" x="150" y="42">B</text>
+<text fill="#047857" x="98" y="80">a</text><text fill="#047857" x="150" y="80">b</text>
+</g>
+<text fill="#64748b" font-size="11.5" text-anchor="middle" x="114" y="114">(a와 b의 공약수는 1뿐)</text>
+<rect fill="#eff6ff" height="106" rx="10" stroke="#93c5fd" stroke-width="1.6" width="316" x="202" y="14"></rect>
+<g fill="#1e293b" font-size="13" font-weight="bold">
+<text x="220" y="40">• A = <tspan fill="#1d4ed8">G</tspan> × <tspan fill="#047857">a</tspan>,   B = <tspan fill="#1d4ed8">G</tspan> × <tspan fill="#047857">b</tspan></text>
+<text x="220" y="66">• 최소공배수 L = <tspan fill="#1d4ed8">G</tspan> × <tspan fill="#047857">a</tspan> × <tspan fill="#047857">b</tspan></text>
+<text fill="#dc2626" x="220" y="96">★ A × B = (G × a) × (G × b) = G × (G × a × b) = G × L !</text>
+</g>
+</svg>
+</figure>
+<ul>
+<li><strong>검산해 볼까요?</strong> <span class="math-inline">12</span>와 <span class="math-inline">18</span>의 최대공약수는 <span class="math-inline">6</span>, 최소공배수는 <span class="math-inline">36</span>.
+<span class="math-inline">12<span class="mop">×</span>18<span class="mop">=</span><strong class="mbold">216</strong></span>, <span class="math-inline">6<span class="mop">×</span>36<span class="mop">=</span><strong class="mbold">216</strong></span>! 정말 똑같죠?</li>
+<li><strong>활용:</strong> "두 수의 곱이 <span class="math-inline">216</span>이고 최대공약수가 <span class="math-inline">6</span>일 때, 최소공배수는?" → <span class="math-inline">216<span class="mop">÷</span>6<span class="mop">=</span><strong class="mbold">36</strong></span>!</li>
+</ul>
+<h3 id="sec-14">비법 ② 나머지가 같을 때 vs 모자라는 수가 같을 때 (경시 최다 빈출!)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">문제 상황</th>
+<th style="text-align:left">숨은 뜻</th>
+<th style="text-align:left">구하는 공식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><span class="math-inline">6</span>으로 나누어도 <strong><span class="math-inline">2</span>가 남고</strong>, <span class="math-inline">9</span>로 나누어도 <strong><span class="math-inline">2</span>가 남는</strong> 수</td>
+<td style="text-align:left"><span class="math-inline">2</span>만 빼면 나누어떨어짐</td>
+<td style="text-align:left"><code>(6과 9의 공배수) + 2</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><span class="math-inline">4</span>로 나누면 <strong><span class="math-inline">3</span>이 남고</strong>, <span class="math-inline">6</span>으로 나누면 <strong><span class="math-inline">5</span>가 남는</strong> 수</td>
+<td style="text-align:left">둘 다 딱 <strong><span class="math-inline">1</span>이 모자람!</strong> (<span class="math-inline">4<span class="mop">−</span>3<span class="mop">=</span>1</span>, <span class="math-inline">6<span class="mop">−</span>5<span class="mop">=</span>1</span>)</td>
+<td style="text-align:left"><code>(4와 6의 공배수) - 1</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>예제:</strong> <span class="math-inline">4</span>로 나누면 <span class="math-inline">3</span>이 남고, <span class="math-inline">6</span>으로 나누면 <span class="math-inline">5</span>가 남는 가장 작은 자연수는?
+<ul>
+<li><span class="math-inline">3</span>은 <span class="math-inline">4</span>보다 <strong><span class="math-inline">1</span> 부족</strong>, <span class="math-inline">5</span>는 <span class="math-inline">6</span>보다 <strong><span class="math-inline">1</span> 부족</strong>합니다!</li>
+<li>따라서 <span class="math-inline">1</span>만 더 있으면 <span class="math-inline">4</span>와 <span class="math-inline">6</span>으로 모두 나누어떨어지므로: <span class="math-inline"><span class="mtext">최소공배수</span>(12)<span class="mop">−</span>1<span class="mop">=</span><strong class="mbold">11</strong></span>!</li>
+<li><em>(검산: <span class="math-inline">11<span class="mop">÷</span>4<span class="mop">=</span>2<span class="mop">⋯</span>3</span>, <span class="math-inline">11<span class="mop">÷</span>6<span class="mop">=</span>1<span class="mop">⋯</span>5</span> ✅)</em></li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="sec-15">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1576,7 +1700,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-13">5. 다음 단원과의 연결</h2>
+<h2 id="sec-16">5. 다음 단원과의 연결</h2>
 <p>2단원 수고 많았어요! 방금 배운 <strong>최대공약수</strong>와 <strong>최소공배수</strong>는 4단원 <strong><a href="#unit-04">약분과 통분</a></strong>에서 분수를 간단히 줄이거나 분모를 똑같이 맞출 때 매일 쓰게 됩니다.</p>
 <p>잠깐 머리를 식힐 겸, 다음 <strong><a href="#unit-03">3단원: 규칙과 대응</a></strong>에서 재미있는 규칙 찾기 퍼즐을 함께 풀어 볼까요?</p>
 
@@ -1934,7 +2058,33 @@ summary {
 </ol>
 </details>
 <hr/>
-<h2 id="sec-10">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-10">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>표에서 대응식을 찾았다면, 경시대회에서 자주 나오는 <strong>'도형 이어 붙이기 둘레 규칙'</strong>과 <strong>'주기(반복)로 100번째 예측하기'</strong> 비법까지 익혀 보세요!</p>
+<h3 id="sec-11">비법 ① 도형을 이어 붙일 때 '전체 둘레'의 대응식 찾기</h3>
+<p>한 변의 길이가 <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정사각형을 옆으로 나란히 이어 붙였을 때, <strong>바깥쪽 둘레</strong>는 어떻게 변할까요?</p>
+<ul>
+<li>정사각형이 <span class="math-inline">1</span>개 늘 때마다 새로 생기는 변은 <span class="math-inline">4</span>개가 아니라 <strong>위·아래 <span class="math-inline">2</span>개씩</strong>만 바깥에 남습니다! (맞닿는 안쪽 세로 변은 둘레에서 사라지니까요!)</li>
+<li>양쪽 끝의 세로 변 <strong><span class="math-inline">2</span>개</strong>는 정사각형이 몇 개든 항상 그대로!</li>
+<li>따라서 정사각형 수 <span class="math-inline"><span class="msym">□</span></span>와 전체 둘레 <span class="math-inline"><span class="msym">△</span></span>의 관계는 <strong><span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>2<span class="mop">+</span>2</span></strong>!
+<ul>
+<li>확인: <span class="math-inline">1</span>개 → <span class="math-inline">4<span class="mspace-thin"></span><span class="mtext">cm</span></span>, <span class="math-inline">2</span>개 → <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>, <span class="math-inline">3</span>개 → <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>, <strong><span class="math-inline">50</span>개 → <span class="math-inline">50<span class="mop">×</span>2<span class="mop">+</span>2<span class="mop">=</span>102<span class="mspace-thin"></span><span class="mtext">cm</span></span></strong>!</li>
+</ul>
+</li>
+<li><strong>확장(정육각형 이어 붙이기!):</strong> 한 변 <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">cm</span></span> 정육각형을 나란히 붙이면, 하나 늘 때마다 위 <span class="math-inline">2</span>변 + 아래 <span class="math-inline">2</span>변 = <strong><span class="math-inline">4</span>씩</strong> 늘어나고 양쪽 끝 <span class="math-inline">2</span>변이 남아 <strong><span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>4<span class="mop">+</span>2</span></strong>가 됩니다!</li>
+</ul>
+<h3 id="sec-12">비법 ② 반복되는 무늬(주기)의 100번째 모양 3초 만에 찾기!</h3>
+<p>모양 <code>★, ○, △, □, ★, ○, △, □, …</code>처럼 <strong><span class="math-inline">4</span>개씩 똑같이 반복</strong>될 때, <strong><span class="math-inline">75</span>번째 모양</strong>은 무엇일까요?</p>
+<ol>
+<li><strong>반복되는 한 묶음의 개수(주기)</strong>로 나눕니다: <span class="math-inline">75<span class="mop">÷</span>4<span class="mop">=</span>18<span class="mop">⋯</span><span class="mtext">나머지 </span><strong class="mbold">3</strong></span></li>
+<li><strong>나머지</strong>가 몇 번째 모양인지 알려 줍니다!
+<ul>
+<li>나머지 <code>1</code> → 첫 번째(<code>★</code>) / 나머지 <code>2</code> → 두 번째(<code>○</code>) / 나머지 <code>3</code> → 세 번째(<strong><code>△</code></strong>)</li>
+<li><strong>⭐ 주의!</strong> 딱 나누어떨어져 <strong>나머지가 <code>0</code></strong>이면 → 그 묶음의 <strong>맨 마지막(<code>4</code>번째, <code>□</code>)</strong>입니다!</li>
+</ul>
+</li>
+</ol>
+<hr/>
+<h2 id="sec-13">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1967,7 +2117,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-11">5. 다음 단원과의 연결</h2>
+<h2 id="sec-14">5. 다음 단원과의 연결</h2>
 <p>기호(<code>□</code>, <code>△</code>)로 식을 쓰는 연습은 나중에 6학년 <strong>비와 비율</strong>, 그리고 중학교의 <strong>문자와 식, 함수(<code>y = 3x + 1</code>)</strong>로 멋지게 자라나는 씨앗이랍니다!</p>
 <p>자, 이제 다시 수의 세계로 돌아가 2단원에서 배운 <strong>약수와 배수</strong>를 신나게 써먹을 시간이에요!
 <strong><a href="#unit-04">4단원: 약분과 통분</a></strong>으로 출발해 볼까요?</p>
@@ -2381,7 +2531,38 @@ summary {
 </ol>
 </details>
 <hr/>
-<h2 id="sec-11">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-11">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>분모가 커서 통분하기 막막한 경시대회 문제! 통분하지 않고도 <strong>단 3초 만에 크기를 비교하는 고수들의 비법 2가지</strong>를 공개합니다!</p>
+<h3 id="sec-12">비법 ① <span class="math-inline">1</span>과의 차이(모자란 조각)로 1초 비교하기!</h3>
+<p><span class="math-inline"><span class="mfrac"><span class="mnum">11</span><span class="mden">12</span></span></span>과 <span class="math-inline"><span class="mfrac"><span class="mnum">13</span><span class="mden">14</span></span></span> 중 어느 분수가 더 클까요? <span class="math-inline">12</span>와 <span class="math-inline">14</span>를 통분하려면 귀찮죠?
+대신 <strong>전체 <span class="math-inline">1</span>이 되기에 모자란 조각</strong>만 비교해 보세요!</p>
+<figure class="figure-box">
+<svg aria-label="11/12는 1에서 1/12 모자라고 13/14는 1에서 1/14 모자라므로 모자란 조각이 더 작은 13/14이 더 크다는 막대 그림" height="108" role="img" viewbox="0 0 530 112" width="510">
+<text fill="#1d4ed8" font-size="13.5" font-weight="bold" x="16" y="38">11/12</text>
+<rect fill="#60a5fa" height="26" stroke="#1d4ed8" stroke-width="1.6" width="290" x="74" y="20"></rect>
+<rect fill="#fee2e2" height="26" stroke="#dc2626" stroke-dasharray="4 2" stroke-width="1.6" width="36" x="364" y="20"></rect>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="382" y="37">1/12</text>
+<text fill="#475569" font-size="12" font-weight="bold" x="410" y="38">← 1/12 모자람</text>
+<text fill="#047857" font-size="13.5" font-weight="bold" x="16" y="84">13/14</text>
+<rect fill="#34d399" height="26" stroke="#047857" stroke-width="1.6" width="299" x="74" y="66"></rect>
+<rect fill="#fee2e2" height="26" stroke="#dc2626" stroke-dasharray="4 2" stroke-width="1.6" width="27" x="373" y="66"></rect>
+<text fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle" x="386" y="83">1/14</text>
+<text fill="#047857" font-size="12" font-weight="bold" x="410" y="84">← 덜 모자람 = 더 큼!</text>
+</svg>
+</figure>
+<ul>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">12</span></span><span class="mop">&gt;</span><span class="mfrac"><span class="mnum">1</span><span class="mden">14</span></span></span>이므로 <span class="math-inline"><span class="mfrac"><span class="mnum">13</span><span class="mden">14</span></span></span>이 <code>1</code>에 더 가깝습니다 → <strong><span class="math-inline"><span class="mfrac"><span class="mnum">11</span><span class="mden">12</span></span><span class="mop">&lt;</span><span class="mfrac"><span class="mnum">13</span><span class="mden">14</span></span></span></strong>!</li>
+<li><strong>비법 정리:</strong> 분모와 분자의 차가 똑같은 진분수끼리는 <strong>분모가 클수록 <code>1</code>에 가까워져 더 큽니다!</strong></li>
+</ul>
+<h3 id="sec-13">비법 ② 기준 분수 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span>(절반)을 울타리로 세우기!</h3>
+<p><span class="math-inline"><span class="mfrac"><span class="mnum">4</span><span class="mden">9</span></span></span>과 <span class="math-inline"><span class="mfrac"><span class="mnum">6</span><span class="mden">11</span></span></span>를 통분(<span class="math-inline">99</span>)할 필요가 있을까요?</p>
+<ul>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">4</span><span class="mden">9</span></span></span>: <span class="math-inline">9</span>의 절반은 <span class="math-inline">4.5</span>인데 분자가 <span class="math-inline">4</span>뿐 → <strong><span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span>보다 작다!</strong></li>
+<li><span class="math-inline"><span class="mfrac"><span class="mnum">6</span><span class="mden">11</span></span></span>: <span class="math-inline">11</span>의 절반은 <span class="math-inline">5.5</span>인데 분자가 <span class="math-inline">6</span> → <strong><span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span>보다 크다!</strong></li>
+<li>따라서 통분 0초 만에 <strong><span class="math-inline"><span class="mfrac"><span class="mnum">4</span><span class="mden">9</span></span><span class="mop">&lt;</span><span class="mfrac"><span class="mnum">6</span><span class="mden">11</span></span></span></strong> 확정!</li>
+</ul>
+<hr/>
+<h2 id="sec-14">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -2419,7 +2600,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-12">5. 다음 단원과의 연결</h2>
+<h2 id="sec-15">5. 다음 단원과의 연결</h2>
 <p>정말 중요한 4단원을 해냈어요! 🎉
 이제 여러분은 <strong>어떤 분수도 마음대로 통분하고 약분할 수 있는 능력자</strong>가 되었습니다.
 바로 이 힘을 써서, 다음 <strong><a href="#unit-05">5단원: 분수의 덧셈과 뺄셈</a></strong>을 신나게 정복해 볼까요?</p>
@@ -2743,7 +2924,36 @@ summary {
 </ol>
 </details>
 <hr/>
-<h2 id="sec-11">4. 단원 핵심 한눈에 정리 (4단계 계산 체크리스트!)</h2>
+<h2 class="olympiad-h2" id="sec-11">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>분모가 서로 다른 분수 여러 개를 더하는 경시대회 문제! 무작정 전부 통분하면 숫자가 수백, 수천으로 커지지만, 아래 <strong>2가지 고수 비법</strong>을 알면 5초 만에 암산으로 끝납니다!</p>
+<h3 id="sec-12">비법 ① 도미노처럼 사라지는 '단위분수 쪼개기(망원합)'</h3>
+<p>연속한 두 자연수의 곱으로 만들어진 단위분수는 <strong>두 단위분수의 뺄셈</strong>으로 깔끔하게 쪼갤 수 있어요!
+<div class="math-display"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">1<span class="mop">×</span>2</span></span><span class="mop">=</span>1<span class="mop">−</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span>, <span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2<span class="mop">×</span>3</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span>, <span class="mspace-qquad"></span><span class="mfrac"><span class="mnum">1</span><span class="mden">12</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3<span class="mop">×</span>4</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></div>
+<em>(검산해 볼까요? <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">3</span><span class="mden">6</span></span><span class="mop">−</span><span class="mfrac"><span class="mnum">2</span><span class="mden">6</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span>! 정말 딱 맞죠?!)</em></p>
+<p>이제 이것을 써서 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">12</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">20</span></span></span>을 풀어 보세요!</p>
+<figure class="figure-box">
+<svg aria-label="1/2 + 1/6 + 1/12 + 1/20을 (1-1/2)+(1/2-1/3)+(1/3-1/4)+(1/4-1/5)로 쪼개어 가운데 항이 도미노처럼 사라지고 1 - 1/5 = 4/5만 남는 그림" height="94" role="img" viewbox="0 0 530 98" width="510">
+<g fill="#1e293b" font-size="14.5" font-weight="bold" text-anchor="middle">
+<text fill="#1d4ed8" x="34" y="42">1</text>
+<text fill="#94a3b8" x="72" y="42">− 1/2</text><line stroke="#dc2626" stroke-width="2" x1="52" x2="92" y1="45" y2="29"></line>
+<text fill="#94a3b8" x="122" y="42">+ 1/2</text><line stroke="#dc2626" stroke-width="2" x1="102" x2="142" y1="45" y2="29"></line>
+<text fill="#94a3b8" x="174" y="42">− 1/3</text><line stroke="#dc2626" stroke-width="2" x1="154" x2="194" y1="45" y2="29"></line>
+<text fill="#94a3b8" x="224" y="42">+ 1/3</text><line stroke="#dc2626" stroke-width="2" x1="204" x2="244" y1="45" y2="29"></line>
+<text fill="#94a3b8" x="276" y="42">− 1/4</text><line stroke="#dc2626" stroke-width="2" x1="256" x2="296" y1="45" y2="29"></line>
+<text fill="#94a3b8" x="326" y="42">+ 1/4</text><line stroke="#dc2626" stroke-width="2" x1="306" x2="346" y1="45" y2="29"></line>
+<text fill="#1d4ed8" x="378" y="42">− 1/5</text>
+<text fill="#047857" x="458" y="42">= 1 − 1/5 = 4/5 !</text>
+</g>
+<text fill="#b91c1c" font-size="12.5" font-weight="bold" text-anchor="middle" x="265" y="78">가운데 (−1/2, +1/2), (−1/3, +1/3), (−1/4, +1/4)가 모두 0으로 사라져 맨 앞과 맨 뒤만 남아요!</text>
+</svg>
+</figure>
+<h3 id="sec-13">비법 ② 짝꿍끼리 먼저 묶기 (분모가 같은 것끼리 합이 <code>1</code>!)</h3>
+<p>덧셈은 순서를 바꾸어도 결과가 같으므로, <strong>분모가 같은 분수끼리 먼저 짝지으면</strong> 통분할 필요조차 없습니다!</p>
+<ul>
+<li>예: <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">7</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">4</span><span class="mden">7</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">3</span><span class="mden">8</span></span><span class="mop">=</span><span class="mparen-big">(</span><span class="mfrac"><span class="mnum">3</span><span class="mden">7</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">4</span><span class="mden">7</span></span><span class="mparen-big">)</span><span class="mop">+</span><span class="mparen-big">(</span><span class="mfrac"><span class="mnum">5</span><span class="mden">8</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">3</span><span class="mden">8</span></span><span class="mparen-big">)</span><span class="mop">=</span>1<span class="mop">+</span>1<span class="mop">=</span><strong class="mbold">2</strong></span>!</li>
+</ul>
+<hr/>
+<h2 id="sec-14">4. 단원 핵심 한눈에 정리 (4단계 계산 체크리스트!)</h2>
 <p>분수의 덧셈·뺄셈 문제를 풀 때마다 이 4단계를 머릿속으로 체크하면 100점이에요!</p>
 <div class="table-wrap"><table>
 <thead>
@@ -2777,7 +2987,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-12">5. 다음 단원과의 연결</h2>
+<h2 id="sec-15">5. 다음 단원과의 연결</h2>
 <p>분수 계산까지 모두 정복했군요! 정말 대단해요! 👏
 이 계산 실력은 5학년 2학기 <strong>분수의 곱셈</strong>, 6학년 <strong>분수의 나눗셈</strong>, 그리고 중학교 <strong>유리수의 덧셈·뺄셈</strong>까지 쭉 이어지는 평생 실력입니다.</p>
 <p>이제 5학년 1학기의 마지막 단원! 눈과 손으로 도형을 쪼개고 붙여 넓이 공식을 직접 발견하는 <strong><a href="#unit-06">6단원: 다각형의 둘레와 넓이</a></strong>로 가 봅시다!</p>
@@ -3252,7 +3462,36 @@ summary {
 </ul>
 </details>
 <hr/>
-<h2 id="sec-14">4. 단원 핵심 한눈에 정리 (모든 다각형 공식표!)</h2>
+<h2 class="olympiad-h2" id="sec-14">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>도형 경시대회에서 가장 유명한 <strong>'밀어서 변신시키기' 비법 3가지</strong>를 알면, 복잡해 보이는 도형도 직사각형 하나로 3초 만에 풀 수 있어요!</p>
+<h3 id="sec-15">비법 ① 계단 모양 둘레 = 바깥으로 밀면 큰 직사각형 둘레!</h3>
+<p>계단처럼 들쑥날쑥 꺾인 도형의 <strong>둘레</strong>를 구할 때, 꺾인 가로·세로 선분을 바깥쪽 테두리로 쭉 밀어 보세요! 길이가 하나도 변하지 않고 <strong>반듯한 큰 직사각형의 둘레</strong>와 완벽하게 일치합니다!</p>
+<h3 id="sec-16">비법 ② 밭에 난 십자 길 — 길을 한쪽 끝으로 싹 밀어 붙이기!</h3>
+<p>가로 <span class="math-inline">14<span class="mspace-thin"></span><span class="mtext">m</span></span>, 세로 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">m</span></span>인 직사각형 밭에 폭이 <span class="math-inline">2<span class="mspace-thin"></span><span class="mtext">m</span></span>인 십자 모양 길을 냈습니다. 길을 뺀 나머지 밭의 넓이는 얼마일까요?</p>
+<ul>
+<li>길을 각각 구해 겹친 정사각형을 다시 더해도 되지만, <strong>더 똑똑한 비법!</strong></li>
+<li>가로 길을 아래쪽으로, 세로 길을 오른쪽 끝으로 <strong>싹 밀어 붙이면</strong> 남은 땅 4조각이 딱 붙어 <strong>하나의 직사각형</strong>이 됩니다!</li>
+</ul>
+<figure class="figure-box">
+<svg aria-label="가로 14m, 세로 10m 밭의 폭 2m 십자 길을 한쪽으로 밀어 붙이면 가로 12m, 세로 8m 직사각형 하나가 되어 넓이 96m²가 되는 그림" height="134" role="img" viewbox="0 0 530 140" width="510">
+<rect fill="#bbf7d0" height="100" stroke="#15803d" stroke-width="2" width="168" x="26" y="20"></rect>
+<rect fill="#fef3c7" height="100" stroke="#d97706" stroke-width="1.4" width="24" x="92" y="20"></rect>
+<rect fill="#fef3c7" height="20" stroke="#d97706" stroke-width="1.4" width="168" x="26" y="58"></rect>
+<rect fill="#fde68a" height="20" stroke="none" width="24" x="92" y="58"></rect>
+<text fill="#1e293b" font-size="12" font-weight="bold" text-anchor="middle" x="110" y="135">14 m (길 폭 2 m)</text>
+<path d="M 212 70 L 274 70" stroke="#dc2626" stroke-width="2.6"></path><polygon fill="#dc2626" points="282,70 270,63 270,77"></polygon>
+<text fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle" x="245" y="60">끝으로 밀기!</text>
+<rect fill="#fef3c7" height="100" stroke="#d97706" stroke-width="1.6" width="168" x="304" y="20"></rect>
+<rect fill="#bbf7d0" height="80" stroke="#15803d" stroke-width="2.2" width="144" x="304" y="20"></rect>
+<text fill="#166534" font-size="13.5" font-weight="bold" text-anchor="middle" x="376" y="64">(14−2) × (10−2)</text>
+<text fill="#1d4ed8" font-size="14" font-weight="bold" text-anchor="middle" x="376" y="84">= 12 × 8 = 96 m²</text>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="388" y="135">4조각이 직사각형 하나로 변신!</text>
+</svg>
+</figure>
+<h3 id="sec-17">비법 ③ 평행선 사이 등적변형 (모양은 달라져도 넓이는 그대로!)</h3>
+<p>평행한 두 직선 사이에 놓인 삼각형은 <strong>위쪽 꼭짓점을 평행선을 따라 옆으로 쭉 밀어도</strong> 밑변과 높이가 변하지 않으므로 <strong>넓이가 항상 똑같습니다!</strong> (이 원리를 써서 비스듬한 도형의 넓이를 반듯한 직각삼각형으로 바꿔 풀 수 있어요!)</p>
+<hr/>
+<h2 id="sec-18">4. 단원 핵심 한눈에 정리 (모든 다각형 공식표!)</h2>
 <p>벽에 붙여 두고 눈으로 익히면 정말 좋아요!</p>
 <div class="table-wrap"><table>
 <thead>
@@ -3307,7 +3546,7 @@ summary {
 <li><strong>큰 단위 관계:</strong> <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup><span class="mop">=</span>10,000<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span> / <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">km</span><sup>2</sup><span class="mop">=</span>1,000,000<span class="mspace-thin"></span><span class="mtext">m</span><sup>2</sup></span>!</li>
 </ul>
 <hr/>
-<h2 id="sec-15">5. 축하합니다! 5학년 1학기 예습 완주! 🎉</h2>
+<h2 id="sec-19">5. 축하합니다! 5학년 1학기 예습 완주! 🎉</h2>
 <p>1단원부터 6단원까지 긴 여행을 끝까지 읽어 낸 여러분, 정말 멋져요!
 이제 여러분은 5학년 1학기 수학의 큰 지도와 핵심 원리를 모두 머릿속에 담았습니다.</p>
 <p>이 넓이 공식들은 나중에 6학년 <strong>원의 넓이</strong>, <strong>직육면체와 각기둥의 겉넓이·부피</strong>, 그리고 중학교 도형 문제까지 계속 등장하는 소중한 무기예요. 헷갈리는 부분이 생기면 언제든 목차(README.md)로 돌아와 그 단원만 가볍게 다시 읽어 보세요!</p>

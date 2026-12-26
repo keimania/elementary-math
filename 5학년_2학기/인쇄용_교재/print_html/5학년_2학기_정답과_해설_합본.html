@@ -238,6 +238,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #7c3aed;
@@ -471,6 +476,14 @@ summary {
 .problem-card.essay {
   border-color: #7c3aed;
 }
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
+}
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
   display: inline-block;
@@ -542,7 +555,7 @@ summary {
       <div class="cover-main">
         <p class="cover-sub">초등학교 5학년 2학기 수학</p>
         <h1 class="cover-title" style="border:0; padding:0;">정답과 해설</h1>
-        <p class="cover-desc">빠른 채점표, 단계별 상세 풀이, 서술형 채점 기준표가 모두 담긴 해설지</p>
+        <p class="cover-desc">빠른 채점표, 단계별 상세 풀이, 서술형 채점 기준표 및 심화·경시 풀이가 담긴 해설지</p>
       </div>
       <div class="cover-info-box">
         <div class="cover-info-row"><strong>학습자 이름</strong><span>__________________________</span></div>
@@ -676,6 +689,16 @@ summary {
 <td style="text-align:center">8점</td>
 <td style="text-align:left"><span class="math-inline">3,000</span> / <span class="math-inline">4,000</span> <em>(해설 참고)</em></td>
 </tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">99</span></td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">10</span>개</td>
+</tr>
 </tbody>
 </table></div>
 <hr/>
@@ -748,6 +771,23 @@ summary {
 <ul>
 <li><strong>모범 답안:</strong> 올림은 구하려는 자리 아래에 <strong><code>0</code>이 아닌 숫자가 하나라도 있을 때</strong> 올려 주는 방법입니다. <span class="math-inline">3,000</span>은 천의 자리 아래가 모두 <code>0</code>(<code>000</code>)이므로 올릴 것이 없어 그대로 <strong><span class="math-inline">3,000</span></strong>이고, <span class="math-inline">3,001</span>은 일의 자리에 <code>1</code>이 있으므로 천의 자리로 올려 <strong><span class="math-inline">4,000</span></strong>이 됩니다.</li>
 <li><strong>채점 기준 (8점):</strong> 두 결과 각각 정확(4점) / <code>0</code>이 아닌 숫자의 유무로 이유 명확히 설명(4점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: <span class="math-inline">99</span></strong>
+<ul>
+<li>백의 자리까지 반올림해 <span class="math-inline">3,000</span>이 되는 수의 범위는 <span class="math-inline">2,950</span> 이상 <span class="math-inline">3,050</span> 미만입니다.</li>
+<li>따라서 가장 작은 자연수는 <span class="math-inline">2,950</span>, 가장 큰 자연수는 <span class="math-inline">3,049</span> → 차: <span class="math-inline">3,049<span class="mop">−</span>2,950<span class="mop">=</span>99</span>.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: <span class="math-inline">10</span>개</strong>
+<ul>
+<li>조건 ①(백의 자리 올림 <span class="math-inline">500</span>): 자연수 <span class="math-inline">401sim500</span>.</li>
+<li>조건 ②(십의 자리 반올림 <span class="math-inline">430</span>): 자연수 <span class="math-inline">425sim434</span>.</li>
+<li>두 조건에 모두 속하는 자연수는 <span class="math-inline">425sim434</span>의 <strong><span class="math-inline">10</span>개</strong>입니다.</li>
 </ul>
 </li>
 </ul>
@@ -861,6 +901,16 @@ summary {
 <td style="text-align:center">8점</td>
 <td style="text-align:left"><span class="math-inline">6,7,8</span></td>
 </tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">3</span></td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">30</span>개</td>
+</tr>
 </tbody>
 </table></div>
 <hr/>
@@ -949,6 +999,22 @@ summary {
 </ul>
 </li>
 <li><strong>채점 기준 (8점):</strong> <span class="math-inline"><span class="msym">□</span><span class="mop">≥</span>6</span> 조건 파악(3점) / 후보 대입 계산(3점) / 정답 <span class="math-inline">6,7,8</span>(2점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: <span class="math-inline">3</span></strong>
+<ul>
+<li>괄호 안을 가분수로 고치면 <span class="math-inline"><span class="mfrac"><span class="mnum">3</span><span class="mden">2</span></span><span class="mop">×</span><span class="mfrac"><span class="mnum">4</span><span class="mden">3</span></span><span class="mop">×</span><span class="mfrac"><span class="mnum">5</span><span class="mden">4</span></span><span class="mop">×</span><span class="mfrac"><span class="mnum">6</span><span class="mden">5</span></span></span>입니다.</li>
+<li>대각선으로 <code>3, 4, 5</code>가 도미노처럼 모두 약분되어 <span class="math-inline"><span class="mfrac"><span class="mnum">6</span><span class="mden">2</span></span><span class="mop">=</span>3</span>.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: <span class="math-inline">30</span>개</strong>
+<ul>
+<li>형이 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span></span>을 먹고 남은 비율은 <span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span></span>, 동생이 그중 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">4</span></span></span>을 먹고 최종 남은 비율은 <span class="math-inline"><span class="mfrac"><span class="mnum">2</span><span class="mden">3</span></span><span class="mop">×</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span>입니다.</li>
+<li>전체의 절반(<span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span>)이 <span class="math-inline">15</span>개이므로 처음 사탕은 <span class="math-inline">15<span class="mop">×</span>2<span class="mop">=</span>30</span>개입니다.</li>
 </ul>
 </li>
 </ul>
@@ -1062,6 +1128,16 @@ summary {
 <td style="text-align:center">8점</td>
 <td style="text-align:left"><span class="math-inline">70°</span></td>
 </tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">68<sup>°</sup></span></td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">7</span>시 <span class="math-inline">45</span>분</td>
+</tr>
 </tbody>
 </table></div>
 <hr/>
@@ -1121,6 +1197,22 @@ summary {
 <ul>
 <li><strong>모범 답안:</strong> 두 사각형이 합동이고 각 ㄷ의 대응각이 각 ㅅ이므로 <span class="math-inline"><span class="mtext">각 ㄷ</span><span class="mop">=</span>110°</span>입니다. 사각형의 네 각의 크기의 합은 <span class="math-inline">360°</span>이므로 <span class="math-inline"><span class="mtext">각 ㄹ</span><span class="mop">=</span>360°<span class="mop">−</span>(85°<span class="mop">+</span>95°<span class="mop">+</span>110°)<span class="mop">=</span>360°<span class="mop">−</span>290°<span class="mop">=</span>70°</span>입니다.</li>
 <li><strong>채점 기준 (8점):</strong> 대응각 성질로 각 ㄷ = <span class="math-inline">110°</span> 구하기(3점) / 사각형 내각 합 <span class="math-inline">360°</span> 활용(3점) / 정답 <span class="math-inline">70°</span>(2점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: <span class="math-inline">68°</span></strong>
+<ul>
+<li>접힌 부분과 원래 부분이 합동이므로 두 각 ㄱ의 크기가 같습니다.</li>
+<li><span class="math-inline">44°<span class="mop">+</span><span class="mtext">ㄱ</span><span class="mop">+</span><span class="mtext">ㄱ</span><span class="mop">=</span>180°<span class="mop">→</span><span class="mtext">ㄱ</span><span class="mop">=</span>(180°<span class="mop">−</span>44°)<span class="mop">÷</span>2<span class="mop">=</span>136°<span class="mop">÷</span>2<span class="mop">=</span>68°</span>.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: 7시 45분</strong>
+<ul>
+<li>거울 속 시계는 좌우 선대칭이므로 <code>(거울 시각) + (실제 시각) = 12시</code>.</li>
+<li><span class="math-inline">11<span class="mtext">시 </span>60<span class="mtext">분</span><span class="mop">−</span>4<span class="mtext">시 </span>15<span class="mtext">분</span><span class="mop">=</span><strong class="mbold">7<span class="mtext">시 </span>45<span class="mtext">분</span></strong></span>.</li>
 </ul>
 </li>
 </ul>
@@ -1234,6 +1326,16 @@ summary {
 <td style="text-align:center">8점</td>
 <td style="text-align:left">왼쪽으로 <span class="math-inline">2</span>칸 / <span class="math-inline">0.625</span></td>
 </tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">14</span></td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">4.5</span></td>
+</tr>
 </tbody>
 </table></div>
 <hr/>
@@ -1295,6 +1397,21 @@ summary {
 <li><strong>모범 답안:</strong> 어떤 수에 <span class="math-inline">0.01</span>을 곱하면 크기가 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">100</span></span></span>배가 되므로 <strong>소수점이 왼쪽으로 <span class="math-inline">2</span>칸</strong> 옮겨갑니다.
 <div class="math-display">62.5<span class="mop">×</span>0.01<span class="mop">=</span><span class="mfrac"><span class="mnum">625</span><span class="mden">10</span></span><span class="mop">×</span><span class="mfrac"><span class="mnum">1</span><span class="mden">100</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">625</span><span class="mden">1000</span></span><span class="mop">=</span>0.625</div></li>
 <li><strong>채점 기준 (8점):</strong> 왼쪽으로 <span class="math-inline">2</span>칸 서술(3점) / 분수 곱셈식과 결과 <span class="math-inline">0.625</span> 정확(5점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: <span class="math-inline">14</span></strong>
+<ul>
+<li>같은 수 <span class="math-inline">2.8</span>로 묶으면: <span class="math-inline">2.8<span class="mop">×</span>(6.4<span class="mop">+</span>3.6<span class="mop">−</span>5)<span class="mop">=</span>2.8<span class="mop">×</span>(10<span class="mop">−</span>5)<span class="mop">=</span>2.8<span class="mop">×</span>5<span class="mop">=</span>14</span>.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: <span class="math-inline">4.5</span></strong>
+<ul>
+<li>소수점을 오른쪽으로 <span class="math-inline">1</span>칸 옮기면 원래 수의 <span class="math-inline">10</span>배가 되므로, 원래 수와의 차는 원래 수의 <strong><span class="math-inline">9</span>배</strong>입니다.</li>
+<li><span class="math-inline"><span class="msym">□</span><span class="mop">×</span>9<span class="mop">=</span>40.5<span class="mop">→</span><span class="msym">□</span><span class="mop">=</span>40.5<span class="mop">÷</span>9<span class="mop">=</span>4.5</span>. <em>(검산: <span class="math-inline">45<span class="mop">−</span>4.5<span class="mop">=</span>40.5</span> ✅)</em></li>
 </ul>
 </li>
 </ul>
@@ -1408,6 +1525,16 @@ summary {
 <td style="text-align:center">8점</td>
 <td style="text-align:left"><span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span></td>
 </tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left">2면 <span class="math-inline">12</span>개, 1면 <span class="math-inline">6</span>개</td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">40<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span></td>
+</tr>
 </tbody>
 </table></div>
 <hr/>
@@ -1490,6 +1617,21 @@ summary {
 </ul>
 </li>
 <li><strong>채점 기준 (8점):</strong> 정육면체 모서리 합 <span class="math-inline">96<span class="mspace-thin"></span><span class="mtext">cm</span></span>(3점) / <code>÷ 4</code>로 세 모서리 합 <span class="math-inline">24<span class="mspace-thin"></span><span class="mtext">cm</span></span> 구하기(3점) / 정답 <span class="math-inline">6<span class="mspace-thin"></span><span class="mtext">cm</span></span>(2점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: 2면 색칠 <span class="math-inline">12</span>개, 1면 색칠 <span class="math-inline">6</span>개</strong>
+<ul>
+<li>2면 색칠은 <span class="math-inline">12</span>개 모서리의 한가운데 자리마다 <span class="math-inline">1</span>개씩(<span class="math-inline">12</span>개), 1면 색칠은 <span class="math-inline">6</span>개 면의 정중앙 자리마다 <span class="math-inline">1</span>개씩(<span class="math-inline">6</span>개)입니다.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: <span class="math-inline">40<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span></strong>
+<ul>
+<li>옆면(<span class="math-inline">5<span class="mspace-thin"></span><span class="mtext">cm</span><span class="mop">×</span>4<span class="mspace-thin"></span><span class="mtext">cm</span><span class="mop">=</span>20<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>)과 평행하게 한 번 자르면 잘린 단면이 양쪽에 <strong><span class="math-inline">2</span>개</strong> 새로 생깁니다!</li>
+<li>따라서 새로 생긴 면의 넓이의 합 = <span class="math-inline">20<span class="mop">×</span>2<span class="mop">=</span>40<span class="mspace-thin"></span><span class="mtext">cm</span><sup>2</sup></span>.</li>
 </ul>
 </li>
 </ul>
@@ -1603,6 +1745,16 @@ summary {
 <td style="text-align:center">8점</td>
 <td style="text-align:left"><em>(공정성 비교 해설 참고)</em></td>
 </tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">88</span>점</td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">6</span>가지 / <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span></td>
+</tr>
 </tbody>
 </table></div>
 <hr/>
@@ -1676,6 +1828,22 @@ summary {
 <li>(1) <code>1, 2, 3, 4</code> 중 짝수(<code>2, 4</code>) 2칸, 홀수(<code>1, 3</code>) 2칸이므로 갑과 을이 이길 가능성이 <strong>모두 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span>로 같아 공정합니다.</strong></li>
 <li>(2) <code>1, 2, 2, 4</code>는 짝수가 <span class="math-inline">3</span>칸, 홀수가 <span class="math-inline">1</span>칸이므로 짝수가 나올 가능성이 훨씬 큽니다. 따라서 갑에게 유리한 <strong>불공정한 게임</strong>입니다.</li>
 <li><strong>채점 기준 (8점):</strong> (1) 가능성 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span></span> 및 공정 판단(4점) / (2) 짝수 3칸 vs 홀수 1칸 근거로 불공정 판단(4점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: <span class="math-inline">88</span>점</strong>
+<ul>
+<li>남학생 총점: <span class="math-inline">10<span class="mop">×</span>82<span class="mop">=</span>820</span>점, 여학생 총점: <span class="math-inline">15<span class="mop">×</span>92<span class="mop">=</span>1,380</span>점.</li>
+<li>전체 평균: <span class="math-inline">(820<span class="mop">+</span>1,380)<span class="mop">÷</span>(10<span class="mop">+</span>15)<span class="mop">=</span>2,200<span class="mop">÷</span>25<span class="mop">=</span>88</span>점.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: 경우의 수 <span class="math-inline">6</span>가지, 가능성 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span></strong>
+<ul>
+<li>주사위 <span class="math-inline">2</span>개의 전체 경우의 수는 <span class="math-inline">6<span class="mop">×</span>6<span class="mop">=</span>36</span>가지이고, 합이 <span class="math-inline">7</span>인 경우는 <code>(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)</code>의 <strong><span class="math-inline">6</span>가지</strong>입니다.</li>
+<li>가능성: <span class="math-inline"><span class="mfrac"><span class="mnum">6</span><span class="mden">36</span></span><span class="mop">=</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span></span>.</li>
 </ul>
 </li>
 </ul>

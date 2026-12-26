@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b45309" />
+  <title>나의 오답노트 — 초등 수학 스스로 교실</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+  <link rel="stylesheet" href="./assets/quiz.css" />
+</head>
+<body class="wrong-notes-page">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="portal-header">
+    <div class="header-inner">
+      <a class="logo-wrap" href="./index.html">
+        <img class="logo-icon" src="./assets/icon.svg" alt="" width="40" height="40" />
+        <span class="logo-text">
+          <span class="logo-title">초등 수학 스스로 교실</span>
+          <span class="logo-sub">📒 나만의 맞춤 오답노트 &amp; 재도전 교실</span>
+        </span>
+      </a>
+      <div class="header-tools" role="toolbar" aria-label="화면 설정 및 이동">
+        <a class="icon-btn accent" href="./index.html" style="text-decoration:none;">🏠 전체 교재실</a>
+        <button class="icon-btn" type="button" data-action="font-dec" aria-label="글자 작게">가-</button>
+        <button class="icon-btn" type="button" data-action="font-reset" aria-label="기본 글자 크기">가</button>
+        <button class="icon-btn" type="button" data-action="font-inc" aria-label="글자 크게">가+</button>
+        <button class="icon-btn" type="button" data-action="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="portal-main">
+    <section class="wn-hero">
+      <div>
+        <span class="hero-kicker">틀린 문제를 다시 풀면 내 실력이 쑥쑥!</span>
+        <h1>📒 나의 수학 오답노트</h1>
+        <p>단원 문제집에서 틀리거나 헷갈렸던 문제가 자동으로 모입니다. 손글씨 풀이장으로 다시 풀고 맞히면 「복습 완료」로 이동해요!</p>
+      </div>
+      <div class="wn-stats" aria-live="polite">
+        <div class="wn-stat-box">
+          <span id="wn-stat-active" class="wn-stat-num">0</span>
+          <span class="wn-stat-lbl">복습할 오답</span>
+        </div>
+        <div class="wn-stat-box">
+          <span id="wn-stat-solved" class="wn-stat-num">0</span>
+          <span class="wn-stat-lbl">복습 완료</span>
+        </div>
+        <div class="wn-stat-box">
+          <span id="wn-stat-total" class="wn-stat-num">0</span>
+          <span class="wn-stat-lbl">누적 오답</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wn-controls">
+      <div class="semester-tabs" role="tablist" aria-label="오답 상태 필터">
+        <button id="wn-tab-active" class="sem-tab active" type="button" role="tab" aria-selected="true" data-wn-tab="active">📌 아직 못 푼 오답 (0)</button>
+        <button id="wn-tab-solved" class="sem-tab" type="button" role="tab" aria-selected="false" data-wn-tab="solved">🏆 복습 완료 (0)</button>
+        <button id="wn-tab-all" class="sem-tab" type="button" role="tab" aria-selected="false" data-wn-tab="all">전체 (0)</button>
+      </div>
+      <div class="wn-filter-group">
+        <select id="wn-sem-filter" class="wn-select" aria-label="학기 선택">
+          <option value="all">전체 학기</option><option value="5학년_1학기">5학년 1학기</option><option value="5학년_2학기">5학년 2학기</option>
+        </select>
+        <select id="wn-step-filter" class="wn-select" aria-label="난이도 선택">
+          <option value="all">전체 단계</option>
+          <option value="기초">STEP 1 · 기초</option>
+          <option value="응용">STEP 2 · 응용</option>
+          <option value="서술형">STEP 3 · 서술형</option>
+          <option value="심화·경시">STEP 4 · 심화·경시</option>
+        </select>
+        <button id="wn-print-btn" class="icon-btn" type="button">🖨️ 오답노트 인쇄하기</button>
+        <button id="wn-clear-solved" class="icon-btn" type="button">🧹 복습 완료 비우기</button>
+      </div>
+    </div>
+
+    <section id="wn-list" class="wn-list" aria-live="polite"></section>
+  </main>
+
+  <footer class="portal-footer">
+    오답 기록은 현재 기기 브라우저에 자동 저장됩니다 · 🖨️ 인쇄 버튼으로 나만의 A4 오답 시험지를 출력할 수도 있어요!
+  </footer>
+  <script src="./assets/portal.js"></script>
+  <script src="./assets/quiz.js"></script>
+</body>
+</html>

@@ -145,6 +145,35 @@ body {
   border-color: var(--blue-border);
   color: var(--blue);
 }
+.icon-btn.wrong-btn {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber);
+  text-decoration: none;
+}
+.icon-btn.wrong-btn:hover {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+  color: var(--amber);
+  filter: brightness(0.96);
+}
+.wrong-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.wrong-count-pill.is-zero {
+  background: #94a3b8;
+}
 
 /* 메인 컨테이너 */
 .portal-main {
@@ -467,6 +496,16 @@ body {
   font-weight: 800;
 }
 .u-card.mastered .u-master-tag { display: inline-block; }
+.u-score-pill {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: var(--green);
+  font-size: 0.73rem;
+  font-weight: 800;
+}
 .u-code { font-size: 0.74rem; color: var(--text-muted); font-family: Consolas, monospace; }
 
 .u-title { margin: 0; font-size: 1.16rem; font-weight: 900; line-height: 1.3; }

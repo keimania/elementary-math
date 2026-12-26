@@ -238,6 +238,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #059669;
@@ -471,6 +476,14 @@ summary {
 .problem-card.essay {
   border-color: #059669;
 }
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
+}
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
   display: inline-block;
@@ -542,7 +555,7 @@ summary {
       <div class="cover-main">
         <p class="cover-sub">초등학교 5학년 1학기 수학</p>
         <h1 class="cover-title" style="border:0; padding:0;">연습 문제집</h1>
-        <p class="cover-desc">기초 다지기(32점) · 응용 키우기(36점) · 서술형 도전하기(32점) 3단계 연습 문제집</p>
+        <p class="cover-desc">기초(32점) · 응용(36점) · 서술형(32점) + 심화·경시 도전(보너스 20점) 4단계 연습 문제집</p>
       </div>
       <div class="cover-info-box">
         <div class="cover-info-row"><strong>학습자 이름</strong><span>__________________________</span></div>
@@ -574,7 +587,7 @@ summary {
 <span><strong>단원:</strong> 5학년 1학기 1단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -695,6 +708,19 @@ summary {
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">답: ________________ 원</div>
 </div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">19</span> 두 수 <span class="math-inline">a</span>, <span class="math-inline">b</span>에 대하여 <span class="math-inline">a<span class="mtext"> ★ </span>b<span class="mop">=</span>(a<span class="mop">+</span>b)<span class="mop">×</span>3<span class="mop">−</span>b</span>라고 약속할 때, <span class="math-inline">(4<span class="mtext"> ★ </span>2)<span class="mtext"> ★ </span>5</span>를 계산하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">20</span> 다음 식에서 <span class="math-inline"><span class="msym">□</span></span> 안에 알맞은 자연수를 거꾸로 계산해 구하세요.</p>
+<p class="prob-expr"><div class="math-display">((<span class="msym">□</span><span class="mop">−</span>3)<span class="mop">×</span>4<span class="mop">+</span>8)<span class="mop">÷</span>5<span class="mop">=</span>12</div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: <span class="math-inline"><span class="msym">□</span><span class="mop">=</span></span> ________</div>
+</div>
 
 </section>
 <section id="unit-02" class="unit-chapter">
@@ -703,7 +729,7 @@ summary {
 <span><strong>단원:</strong> 5학년 1학기 2단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -819,6 +845,18 @@ summary {
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">답: ________________ 개</div>
 </div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">19</span> 어떤 두 자연수의 곱이 <span class="math-inline">360</span>이고 최대공약수가 <span class="math-inline">6</span>입니다. 이 두 수의 <strong>최소공배수</strong>를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">20</span> <span class="math-inline">6</span>으로 나누면 <span class="math-inline">5</span>가 남고, <span class="math-inline">8</span>로 나누면 <span class="math-inline">7</span>이 남는 <strong>가장 작은 두 자리 자연수</strong>를 구하세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
 
 </section>
 <section id="unit-03" class="unit-chapter">
@@ -827,7 +865,7 @@ summary {
 <span><strong>단원:</strong> 5학년 1학기 3단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -1087,6 +1125,18 @@ summary {
 <p class="prob-head"><span class="prob-num">18</span> 우리 주변에서 대응식 <span class="math-inline"><span class="msym">△</span><span class="mop">=</span><span class="msym">□</span><span class="mop">×</span>5</span>로 나타낼 수 있는 생활 속 상황 <span class="math-inline">1</span>가지를 직접 만들고, <span class="math-inline"><span class="msym">□</span></span>와 <span class="math-inline"><span class="msym">△</span></span>가 무엇을 뜻하는지 쓴 뒤 <span class="math-inline"><span class="msym">□</span><span class="mop">=</span>1,2,3,4</span>일 때의 표를 완성하세요.</p>
 <div class="work-space large">생활 속 상황, 기호의 뜻, 대응표:</div>
 </div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">19</span> 한 변의 길이가 <span class="math-inline">1<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정육각형을 옆으로 나란히 이어 붙입니다. 정육각형을 <strong><span class="math-inline">20</span>개</strong> 이어 붙였을 때, 전체 도형의 둘레는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
+</div>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">20</span> 숫자 <code>2, 5, 8, 3, 2, 5, 8, 3, …</code>처럼 <span class="math-inline">4</span>개의 숫자가 일정하게 반복됩니다. 처음부터 <strong><span class="math-inline">99</span>번째</strong>에 오는 숫자는 무엇인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
 
 </section>
 <section id="unit-04" class="unit-chapter">
@@ -1095,7 +1145,7 @@ summary {
 <span><strong>단원:</strong> 5학년 1학기 4단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -1207,6 +1257,18 @@ summary {
 <div class="work-space large">이유와 풀이 과정:</div>
 <div class="answer-line">비교 결과: <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">6</span></span></span> (    ) <span class="math-inline">0.85</span></div>
 </div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">19</span> 세 분수 <span class="math-inline"><span class="mfrac"><span class="mnum">11</span><span class="mden">12</span></span></span>, <span class="math-inline"><span class="mfrac"><span class="mnum">14</span><span class="mden">15</span></span></span>, <span class="math-inline"><span class="mfrac"><span class="mnum">8</span><span class="mden">9</span></span></span>을 <span class="math-inline">1</span>과의 차이를 이용해 <strong>작은 것부터</strong> 차례대로 쓰세요.</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________ , ________ , ________</div>
+</div>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">20</span> 분모가 <span class="math-inline">36</span>인 분수 중에서 <span class="math-inline"><span class="mfrac"><span class="mnum">1</span><span class="mden">3</span></span></span>보다 크고 <span class="math-inline"><span class="mfrac"><span class="mnum">5</span><span class="mden">9</span></span></span>보다 작은 <strong>기약분수</strong>는 모두 몇 개인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ 개</div>
+</div>
 
 </section>
 <section id="unit-05" class="unit-chapter">
@@ -1215,7 +1277,7 @@ summary {
 <span><strong>단원:</strong> 5학년 1학기 5단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -1347,6 +1409,20 @@ summary {
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">답: ________________ m</div>
 </div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">19</span> 단위분수 쪼개기(도미노 소거) 비법을 이용해 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">1</span><span class="mden">2</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">6</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">12</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">20</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">1</span><span class="mden">30</span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">20</span> 분모가 같은 분수끼리 먼저 묶어 다음 식을 계산하세요.</p>
+<p class="prob-expr"><div class="math-display"><span class="mfrac"><span class="mnum">2</span><span class="mden">9</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">5</span><span class="mden">11</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">7</span><span class="mden">9</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">6</span><span class="mden">11</span></span><span class="mop">+</span><span class="mfrac"><span class="mnum">3</span><span class="mden">4</span></span></div></p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________</div>
+</div>
 
 </section>
 <section id="unit-06" class="unit-chapter">
@@ -1355,7 +1431,7 @@ summary {
 <span><strong>단원:</strong> 5학년 1학기 6단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -1547,6 +1623,28 @@ summary {
 </div>
 <div class="work-space large">세 도형의 넓이 계산 및 공통점:</div>
 <div class="answer-line">가: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>,   나: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>,   다: ______ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">19</span> 가로가 <span class="math-inline">15<span class="mspace-thin"></span><span class="mtext">m</span></span>, 세로가 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">m</span></span>인 직사각형 밭에 폭이 <span class="math-inline">2<span class="mspace-thin"></span><span class="mtext">m</span></span>인 십자 모양의 길을 냈습니다. 길을 제외한 나머지 밭의 넓이는 몇 <span class="math-inline"><span class="mtext">m</span><sup>2</sup></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">m</span><sup>2</sup></span></div>
+</div>
+<div class="problem-card olympiad">
+<p class="prob-head"><span class="prob-num">20</span> 그림과 같이 가로 <span class="math-inline">14<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">9<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 큰 직사각형에서 오른쪽 위가 계단 모양으로 잘린 도형의 <strong>둘레</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
+<div class="svg-box">
+<svg aria-label="전체 가로 14cm, 세로 9cm인 계단 모양 도형" height="128" role="img" viewbox="0 0 280 138" width="260">
+<polygon fill="#e0f2fe" points="48,18 118,18 118,46 168,46 168,74 228,74 228,112 48,112" stroke="#0369a1" stroke-width="2.2"></polygon>
+<polyline fill="none" points="118,18 228,18 228,74" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.4"></polyline>
+<g fill="#1e293b" font-size="12.5" font-weight="bold">
+<text text-anchor="middle" x="138" y="130">14 cm</text>
+<text x="14" y="68">9 cm</text>
+</g>
+</svg>
+</div>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ cm</div>
 </div>
 
 </section>

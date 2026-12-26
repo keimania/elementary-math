@@ -6,6 +6,7 @@
   <title>5단원 연습 문제집 — 직육면체 | 초등 5학년 2학기 수학</title>
   <link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../../../assets/quiz.css" />
 </head>
 <body class="theme-workbook" data-recent-href="./5학년_2학기/html/문제집/05_직육면체_문제.html" data-recent-label="5학년 2학기" data-recent-title="5단원 직육면체 (연습 문제집)">
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -19,7 +20,7 @@
         <span class="book-badge">연습 문제집</span>
       </nav>
       <div class="toolbar" role="toolbar" aria-label="보기 및 인쇄 도구">
-        <a class="tab-link" href="../개념서/05_직육면체.html">개념서</a><a class="tab-link active" href="../문제집/05_직육면체_문제.html">연습 문제집</a><a class="tab-link" href="../정답과_해설/05_직육면체_해설.html">정답과 해설</a><a class="tab-link pdf-link" href="../../인쇄용_교재/문제집/05_직육면체_문제.pdf" target="_blank" rel="noopener">📄 인쇄용 PDF</a>
+        <a class="tab-link" href="../개념서/05_직육면체.html">개념서</a><a class="tab-link active" href="../문제집/05_직육면체_문제.html">연습 문제집</a><a class="tab-link" href="../정답과_해설/05_직육면체_해설.html">정답과 해설</a><a class="tab-link pdf-link" href="../../인쇄용_교재/문제집/05_직육면체_문제.pdf" target="_blank" rel="noopener">📄 인쇄용 PDF</a><a class="tab-link wrong-nav-btn" href="../../../wrong_notes.html">📒 오답노트 <span class="wrong-count-pill is-zero" data-wrong-count>0</span></a>
         <button class="tool-btn" type="button" data-action="font-dec" aria-label="글자 작게">가-</button>
         <button class="tool-btn" type="button" data-action="font-reset" aria-label="기본 글자 크기">가</button>
         <button class="tool-btn" type="button" data-action="font-inc" aria-label="글자 크게">가+</button>
@@ -37,21 +38,24 @@
         <li class="lvl-2"><a href="#sec-1">STEP 1. 기초 다지기 (각 4점, 총 32점)</a></li>
 <li class="lvl-2"><a href="#sec-2">STEP 2. 응용 키우기 (각 6점, 총 36점)</a></li>
 <li class="lvl-2"><a href="#sec-3">STEP 3. 서술형 도전하기 (각 8점, 총 32점)</a></li>
+<li class="lvl-2"><a href="#sec-4">STEP 4. ★ 심화·경시 도전하기 (각 10점, 보너스 20점)</a></li>
       </ul>
       <div class="sidebar-links">
         <a class="pill-btn green" href="../index.html">📚 5학년 2학기 전체 보기</a>
+        <a class="pill-btn" href="../../../wrong_notes.html" style="border-color:#f59e0b; background:#fffbeb; color:#b45309;">📒 오답노트 (<span data-wrong-count>0</span>)</a>
         <a class="pill-btn red" href="../../인쇄용_교재/문제집/05_직육면체_문제.pdf" target="_blank" rel="noopener">📄 이 단원 인쇄용 PDF</a>
       </div>
     </aside>
 
     <main id="main-content" class="content-card">
+      <div class="quiz-top-banner" role="region" aria-label="자동 채점 안내"><div class="quiz-top-info"><span>⚡ <strong>태블릿·노트북 자동 채점</strong>: 답을 입력하거나 눌러 바로 채점해 보세요! 틀린 문제는 <strong>오답노트</strong>에 자동 저장됩니다.</span></div><div class="quiz-top-actions"><span id="quiz-live-progress" class="quiz-mini-pill">맞힌 문항: 0 / 20</span><a class="quiz-mini-pill" href="../../../wrong_notes.html" style="text-decoration:none;">📒 오답노트 (<span data-wrong-count>0</span>)</a></div></div>
       <article>
         <div class="chapter-banner"><div class="chapter-num-box"><span class="chapter-num-lbl">UNIT</span><span class="chapter-num-val">05</span></div><div class="chapter-title-box"><h1 class="chapter-h1">연습 문제집 — 직육면체</h1></div></div>
 <div class="worksheet-meta">
 <span><strong>단원:</strong> 5학년 2학기 5단원</span>
 <span><strong>이름:</strong> ________________</span>
 <span><strong>날짜:</strong> 202__년 __월 __일</span>
-<span><strong>점수:</strong> ______ / 100점</span>
+<span><strong>점수:</strong> ______ / 100점 (+심화 20점)</span>
 </div>
 <blockquote class="box-tip">
 <p><strong>풀기 전에 확인해요!</strong></p>
@@ -63,30 +67,30 @@
 <hr/>
 <h2 id="sec-1">STEP 1. 기초 다지기 <em>(각 4점, 총 32점)</em></h2>
 <div class="prob-grid-2col">
-<div class="problem-card">
+<div class="problem-card" data-qnum="01" id="prob-01">
 <p class="prob-head"><span class="prob-num">01</span> 직육면체의 구성 요소 개수를 쓰세요.</p>
 <p>면: ___개,   모서리: ___개,   꼭짓점: ___개</p>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="02" id="prob-02">
 <p class="prob-head"><span class="prob-num">02</span> 정육면체에 대한 설명으로 <strong>옳은 것</strong>을 고르세요.</p>
 <p>① 직사각형 중 정사각형이 아닌 면이 있다.<br/>② 모든 정육면체는 직육면체라고 할 수 있다.</p>
 <div class="answer-line">답: ________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="03" id="prob-03">
 <p class="prob-head"><span class="prob-num">03</span> 직육면체의 겨냥도에서 보이는 모서리는 (      )으로 ___개, 보이지 않는 모서리는 (      )으로 ___개 그립니다.</p>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="04" id="prob-04">
 <p class="prob-head"><span class="prob-num">04</span> 직육면체에서 한 면과 <strong>평행한 면</strong>은 ___개이고, <strong>수직인 면</strong>은 ___개입니다.</p>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="05" id="prob-05">
 <p class="prob-head"><span class="prob-num">05</span> 가로 <span class="math-inline">7<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">4<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이 <span class="math-inline">5<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직육면체의 모든 모서리 길이의 합을 구하세요.</p>
 <div class="answer-line">답: ________ cm</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="06" id="prob-06">
 <p class="prob-head"><span class="prob-num">06</span> 한 모서리의 길이가 <span class="math-inline">9<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정육면체의 모든 모서리 길이의 합을 구하세요.</p>
 <div class="answer-line">답: ________ cm</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="07" id="prob-07">
 <p class="prob-head"><span class="prob-num">07</span> 전개도에서 면 <strong>나</strong>와 평행한 면, 면 <strong>가</strong>와 평행한 면을 각각 찾으세요.</p>
 <div class="svg-box">
 <svg aria-label="1-4-1 모양 전개도: 위 가, 가운데 나 다 라 마, 아래 바" height="104" role="img" viewbox="0 0 210 112" width="195">
@@ -101,13 +105,13 @@
 </div>
 <div class="answer-line">나↔____,   가↔____</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="08" id="prob-08">
 <p class="prob-head"><span class="prob-num">08</span> 전개도에서 잘린 바깥 테두리는 (      )으로, 안쪽 접히는 선은 (      )으로 그립니다.</p>
 </div>
 </div>
 <hr/>
 <h2 id="sec-2">STEP 2. 응용 키우기 <em>(각 6점, 총 36점)</em></h2>
-<div class="problem-card">
+<div class="problem-card" data-qnum="09" id="prob-09">
 <p class="prob-head"><span class="prob-num">09</span> 그림의 직육면체에서 <strong>밑면 1개의 넓이</strong>와 <strong>가장 작은 옆면 1개의 넓이</strong>를 각각 구하세요.</p>
 <div class="svg-box">
 <svg aria-label="가로 10cm, 세로 6cm, 높이 4cm인 직육면체 겨냥도" height="122" role="img" viewbox="0 0 270 132" width="250">
@@ -126,17 +130,17 @@
 </div>
 <div class="answer-line">밑면: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>    가장 작은 옆면: ________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="10" id="prob-10">
 <p class="prob-head"><span class="prob-num">10</span> 모든 모서리 길이의 합이 <span class="math-inline">84<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정육면체가 있습니다. 이 정육면체의 <strong>한 면의 넓이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인가요?</p>
 <div class="work-space small">풀이:</div>
 <div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="11" id="prob-11">
 <p class="prob-head"><span class="prob-num">11</span> 가로가 <span class="math-inline">12<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>이고 모든 모서리 길이의 합이 <span class="math-inline">100<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직육면체의 <strong>높이</strong>는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인가요?</p>
 <div class="work-space small">풀이:</div>
 <div class="answer-line">답: ________________ cm</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="12" id="prob-12">
 <p class="prob-head"><span class="prob-num">12</span> 다음 정육면체 전개도 중에서 접었을 때 <strong>정육면체를 만들 수 없는 것</strong>을 찾아 기호를 쓰세요.</p>
 <div class="svg-box">
 <svg aria-label="정육면체 전개도 보기 1번, 2번(가능), 3번(면이 겹쳐 불가능)" height="100" role="img" viewbox="0 0 460 108" width="430">
@@ -152,12 +156,12 @@
 </div>
 <div class="answer-line">답: ________________</div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="13" id="prob-13">
 <p class="prob-head"><span class="prob-num">13</span> 가로 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">5<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이 <span class="math-inline">3<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직육면체의 전개도를 펼쳤을 때, <strong><span class="math-inline">6</span>개 면의 넓이의 합</strong>은 모두 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인가요?</p>
 <div class="work-space small">풀이:</div>
 <div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
 </div>
-<div class="problem-card">
+<div class="problem-card" data-qnum="14" id="prob-14">
 <p class="prob-head"><span class="prob-num">14</span> 주사위는 마주 보는 두 면의 눈의 합이 항상 <span class="math-inline">7</span>입니다. 아래 주사위 전개도에서 ㄱ, ㄴ, ㄷ에 알맞은 수를 각각 구하세요.</p>
 <div class="svg-box">
 <svg aria-label="주사위 전개도: 위 1, 가운데 2, 3, ㄱ, ㄴ, 아래 ㄷ" height="104" role="img" viewbox="0 0 210 112" width="195">
@@ -175,12 +179,12 @@
 </div>
 <hr/>
 <h2 id="sec-3">STEP 3. 서술형 도전하기 <em>(각 8점, 총 32점)</em></h2>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="15" id="prob-15">
 <p class="prob-head"><span class="prob-num">15</span> 서준이가 "직육면체는 모두 정육면체야!"라고 말했고, 하윤이는 "아니야, 정육면체가 모두 직육면체야!"라고 말했습니다. 누구의 말이 맞는지 쓰고, 그 이유를 직사각형과 정사각형의 성질과 연결해 설명하세요.</p>
 <div class="work-space large">설명:</div>
 <div class="answer-line">맞는 사람: ________________</div>
 </div>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="16" id="prob-16">
 <p class="prob-head"><span class="prob-num">16</span> 가로 <span class="math-inline">20<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">15<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이 <span class="math-inline">10<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 선물 상자를 그림처럼 십자 모양으로 끈으로 묶으려고 합니다. 매듭을 묶는 데 <span class="math-inline">25<span class="mspace-thin"></span><span class="mtext">cm</span></span>가 더 필요하다면, 필요한 끈의 전체 길이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인지 풀이 과정과 답을 쓰세요.</p>
 <div class="svg-box">
 <svg aria-label="가로 20cm, 세로 15cm, 높이 10cm 상자를 십자 모양으로 묶은 선물 상자" height="115" role="img" viewbox="0 0 260 125" width="240">
@@ -200,17 +204,30 @@
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">답: ________________ cm</div>
 </div>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="17" id="prob-17">
 <p class="prob-head"><span class="prob-num">17</span> 어떤 학생이 직육면체 전개도를 그렸는데, 가운데 4개 면의 <strong>위쪽에 밑면 2개를 나란히</strong> 붙여 그려서 접었더니 상자가 완성되지 않았습니다. 이 전개도로 직육면체를 만들 수 없는 이유를 설명하세요.</p>
 <div class="work-space large">설명:</div>
 </div>
-<div class="problem-card essay">
+<div class="problem-card essay" data-qnum="18" id="prob-18">
 <p class="prob-head"><span class="prob-num">18</span> 한 모서리가 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 정육면체와 <strong>모든 모서리 길이의 합이 같은 직육면체</strong>를 만들려고 합니다. 직육면체의 가로가 <span class="math-inline">11<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로가 <span class="math-inline">7<span class="mspace-thin"></span><span class="mtext">cm</span></span>라면 높이는 몇 <span class="math-inline"><span class="mtext">cm</span></span>인지 풀이 과정과 답을 쓰세요.</p>
 <div class="work-space large">풀이 과정:</div>
 <div class="answer-line">답: ________________ cm</div>
 </div>
+<hr/>
+<h2 class="olympiad-h2" id="sec-4">STEP 4. ★ 심화·경시 도전하기 <em>(각 10점, 보너스 20점)</em></h2>
+<div class="problem-card olympiad" data-qnum="19" id="prob-19">
+<p class="prob-head"><span class="prob-num">19</span> 작은 정육면체 <span class="math-inline">27</span>개로 <span class="math-inline">3<span class="mop">×</span>3<span class="mop">×</span>3</span> 큰 정육면체를 만들어 바깥 <span class="math-inline">6</span>개 면에 빨간 페인트를 모두 칠한 뒤 분해했습니다. <strong><span class="math-inline">2</span>면만 색칠된</strong> 작은 정육면체와 <strong><span class="math-inline">1</span>면만 색칠된</strong> 작은 정육면체는 각각 몇 개인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">2면 색칠: ____ 개    1면 색칠: ____ 개</div>
+</div>
+<div class="problem-card olympiad" data-qnum="20" id="prob-20">
+<p class="prob-head"><span class="prob-num">20</span> 가로 <span class="math-inline">8<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 세로 <span class="math-inline">5<span class="mspace-thin"></span><span class="mtext">cm</span></span>, 높이 <span class="math-inline">4<span class="mspace-thin"></span><span class="mtext">cm</span></span>인 직육면체 두부를 옆면(<span class="math-inline">5<span class="mspace-thin"></span><span class="mtext">cm</span><span class="mop">×</span>4<span class="mspace-thin"></span><span class="mtext">cm</span></span>)과 평행하게 칼로 <strong>한 번</strong> 반듯하게 잘라 직육면체 <span class="math-inline">2</span>개로 나누었습니다. 자르기 전보다 <strong>새로 생긴 면의 넓이의 합</strong>은 몇 <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span>인가요?</p>
+<div class="work-space small">풀이:</div>
+<div class="answer-line">답: ________________ <span class="math-inline"><span class="mtext">cm</span><sup>2</sup></span></div>
+</div>
 
       </article>
+      <section class="quiz-submit-panel" aria-label="단원 전체 채점"><div class="quiz-submit-row"><div><p class="quiz-submit-title">📝 문제를 다 풀었나요? 한 번에 자동 채점해 보세요!</p><p class="quiz-submit-sub">기본 100점 + 심화·경시 보너스 20점 자동 계산 · 틀린 문제는 오답노트에 자동 저장</p></div><div class="quiz-submit-btns"><button id="quiz-grade-all" class="quiz-grade-all-btn" type="button">✅ 전체 채점하기</button><button id="quiz-reset-all" class="q-btn" type="button">🔄 답 지우고 다시 풀기</button><a class="q-btn warn" href="../../../wrong_notes.html" style="text-decoration:none;">📒 오답노트 보기 (<span data-wrong-count>0</span>)</a></div></div><div id="quiz-score-card" class="quiz-score-card" aria-live="polite"></div></section>
       <div class="complete-stamp-box">
         <p>🎉 <strong>5단원 직육면체 (연습 문제집)</strong> 공부를 마쳤나요? 도장을 찍어 진도를 기록해 보세요!</p>
         <button class="complete-stamp-btn" type="button" data-unit-stamp="5학년_2학기:05:workbook" aria-pressed="false">○ 학습 완료 도장 찍기</button>
@@ -225,5 +242,7 @@
     2022 개정 교육과정 기준 · 초등학교 5학년 2학기 수학 스스로 학습 교재
   </footer>
   <script src="../assets/app.js"></script>
+  <script id="quiz-data" type="application/json">{"semFolder": "5학년_2학기", "semLabel": "5학년 2학기", "unitNum": "05", "unitName": "직육면체", "conceptHref": "./5학년_2학기/html/개념서/05_직육면체.html", "workbookHref": "./5학년_2학기/html/문제집/05_직육면체_문제.html", "questions": {"01": {"pts": 4, "step": "기초", "kind": "multi", "fields": [{"label": "면", "ans": ["6"], "mode": "num", "unit": "개"}, {"label": "모서리", "ans": ["12"], "mode": "num", "unit": "개"}, {"label": "꼭짓점", "ans": ["8"], "mode": "num", "unit": "개"}], "explain": "면 6개, 모서리 12개, 꼭짓점 8개"}, "02": {"pts": 4, "step": "기초", "kind": "choice", "options": ["①", "②"], "ans": ["②"], "explain": "모든 정육면체는 직육면체라고 할 수 있습니다."}, "03": {"pts": 4, "step": "기초", "kind": "multi", "fields": [{"label": "보이는 선", "ans": ["실선"], "mode": "num", "unit": "", "options": ["실선", "점선"]}, {"label": "실선 수", "ans": ["9"], "mode": "num", "unit": "개"}, {"label": "안 보이는 선", "ans": ["점선"], "mode": "num", "unit": "", "options": ["실선", "점선"]}, {"label": "점선 수", "ans": ["3"], "mode": "num", "unit": "개"}], "explain": "보이는 실선 9개, 안 보이는 점선 3개"}, "04": {"pts": 4, "step": "기초", "kind": "multi", "fields": [{"label": "평행한 면", "ans": ["1"], "mode": "num", "unit": "개"}, {"label": "수직인 면", "ans": ["4"], "mode": "num", "unit": "개"}], "explain": "평행 1개, 수직 4개"}, "05": {"pts": 4, "step": "기초", "kind": "text", "ans": ["64"], "mode": "num", "unit": "cm", "placeholder": "답 입력", "explain": "(7 + 4 + 5) × 4 = 16 × 4 = 64 cm"}, "06": {"pts": 4, "step": "기초", "kind": "text", "ans": ["108"], "mode": "num", "unit": "cm", "placeholder": "답 입력", "explain": "9 × 12 = 108 cm"}, "07": {"pts": 4, "step": "기초", "kind": "multi", "fields": [{"label": "나 ↔", "ans": ["라"], "mode": "num", "unit": "", "options": ["가", "다", "라", "마", "바"]}, {"label": "가 ↔", "ans": ["바"], "mode": "num", "unit": "", "options": ["나", "다", "라", "마", "바"]}], "explain": "한 칸 건너뛴 면끼리 평행: 나↔라, 가↔바"}, "08": {"pts": 4, "step": "기초", "kind": "multi", "fields": [{"label": "바깥 테두리", "ans": ["실선"], "mode": "num", "unit": "", "options": ["실선", "점선"]}, {"label": "안쪽 접는 선", "ans": ["점선"], "mode": "num", "unit": "", "options": ["실선", "점선"]}], "explain": "잘린 바깥 선 실선, 접는 안쪽 선 점선"}, "09": {"pts": 6, "step": "응용", "kind": "multi", "fields": [{"label": "밑면 넓이", "ans": ["60"], "mode": "num", "unit": "cm²"}, {"label": "가장 작은 옆면", "ans": ["24"], "mode": "num", "unit": "cm²"}], "explain": "밑면 10×6 = 60 cm², 작은 옆면 6×4 = 24 cm²"}, "10": {"pts": 6, "step": "응용", "kind": "text", "ans": ["49"], "mode": "num", "unit": "cm²", "placeholder": "답 입력", "explain": "한 모서리 84÷12 = 7 cm → 한 면 넓이 7×7 = 49 cm²"}, "11": {"pts": 6, "step": "응용", "kind": "text", "ans": ["5"], "mode": "num", "unit": "cm", "placeholder": "답 입력", "explain": "100÷4 = 25 → 높이 25 − (12+8) = 5 cm"}, "12": {"pts": 6, "step": "응용", "kind": "choice", "options": ["①", "②", "③"], "ans": ["③"], "explain": "③은 면이 겹치고 바닥이 뚫려 접을 수 없습니다."}, "13": {"pts": 6, "step": "응용", "kind": "text", "ans": ["158"], "mode": "num", "unit": "cm²", "placeholder": "답 입력", "explain": "(8×5 + 5×3 + 8×3) × 2 = 79 × 2 = 158 cm²"}, "14": {"pts": 6, "step": "응용", "kind": "multi", "fields": [{"label": "ㄱ", "ans": ["5"], "mode": "num", "unit": ""}, {"label": "ㄴ", "ans": ["4"], "mode": "num", "unit": ""}, {"label": "ㄷ", "ans": ["6"], "mode": "num", "unit": ""}], "explain": "마주 보는 합 7: 2↔5(ㄱ), 3↔4(ㄴ), 1↔6(ㄷ)"}, "15": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [{"label": "맞는 사람", "ans": ["하윤"], "mode": "num", "unit": "", "options": ["서준", "하윤"]}], "self_check": false, "explain": "정사각형은 직사각형에 포함되므로 정육면체가 모두 직육면체입니다(하윤이 정답).", "rubric": "하윤 선택(2점) + 정사각형⊂직사각형 설명(6점)"}, "16": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [{"label": "전체 끈 길이", "ans": ["135"], "mode": "num", "unit": "cm"}], "self_check": false, "explain": "20×2 + 15×2 + 10×4 + 25 = 40+30+40+25 = 135 cm", "rubric": "가로2·세로2·높이4 파악(4점) + 답 135cm(4점)"}, "17": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [], "self_check": true, "explain": "위쪽에 밑면 2개가 몰리면 접었을 때 위쪽 두 면이 겹치고 아래쪽은 뚫리게 됩니다. 위·아래에 하나씩 나누어 놓아야 합니다.", "rubric": "겹침·뚫림 설명(5점) + 위아래 배치(3점)"}, "18": {"pts": 8, "step": "서술형", "kind": "essay", "fields": [{"label": "높이", "ans": ["6"], "mode": "num", "unit": "cm"}], "self_check": false, "explain": "정육면체 모서리 합 8×12=96 → 세 모서리 합 96÷4=24 → 높이 24−18 = 6 cm", "rubric": "96cm(3점) + 24cm(3점) + 답 6cm(2점)"}, "19": {"pts": 10, "step": "심화·경시", "kind": "multi", "fields": [{"label": "2면 색칠", "ans": ["12"], "mode": "num", "unit": "개"}, {"label": "1면 색칠", "ans": ["6"], "mode": "num", "unit": "개"}], "explain": "모서리 중앙 12개(2면), 면 중앙 6개(1면)"}, "20": {"pts": 10, "step": "심화·경시", "kind": "text", "ans": ["40"], "mode": "num", "unit": "cm²", "placeholder": "답 입력", "explain": "옆면(5×4=20 cm²) 크기의 단면이 양쪽에 2개 새로 생김: 20 × 2 = 40 cm²"}}}</script>
+  <script src="../../../assets/quiz.js"></script>
 </body>
 </html>

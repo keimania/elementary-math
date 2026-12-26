@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import html
+import json
 import os
 import pathlib
 import re
@@ -42,6 +43,14 @@ from typing import Dict, List, Optional, Tuple
 
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
+
+SCRIPTS_DIR = pathlib.Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+try:
+    from quiz_bank import QUIZ_BANK
+except ImportError:
+    QUIZ_BANK = {}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SEMESTER_RE = re.compile(r"^(\d+)학년_(\d+)학기$")
@@ -422,7 +431,21 @@ def convert_markdown_to_html(md_text: str, link_mode: str = "web", unit_anchor_m
         hid = f"sec-{sec_counter}"
         heading["id"] = hid
         level = int(heading.name[1])
-        toc.append((hid, heading.get_text(" ", strip=True), level))
+        htext = heading.get_text(" ", strip=True)
+        if heading.name == "h2" and ("심화·경시" in htext or "한 걸음 더" in htext):
+            heading["class"] = heading.get("class", []) + ["olympiad-h2"]
+        toc.append((hid, htext, level))
+
+    # 웹 문제집 자동 채점 연동용 data-qnum 부여
+    if link_mode == "web":
+        for card in soup.find_all("div", class_="problem-card"):
+            pnum = card.find("span", class_="prob-num")
+            if pnum:
+                digits = re.sub(r"\D+", "", pnum.get_text(strip=True))
+                if digits:
+                    qnum = digits.zfill(2)
+                    card["data-qnum"] = qnum
+                    card["id"] = f"prob-{qnum}"
 
     # 표를 반응형 래퍼로 감싸기
     for table in soup.find_all("table"):
@@ -706,6 +729,32 @@ body {
 }
 :root[data-theme="dark"] .tab-link.pdf-link { color: #fca5a5; border-color: #f87171; }
 .tab-link.pdf-link:hover { background: #fef2f2; color: #991b1b; }
+.tab-link.wrong-nav-btn {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+  font-weight: 800;
+}
+:root[data-theme="dark"] .tab-link.wrong-nav-btn {
+  background: #451a03;
+  border-color: #d97706;
+  color: #fde68a;
+}
+.wrong-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.wrong-count-pill.is-zero { background: #94a3b8; }
 
 /* 본문 + 사이드바 레이아웃 */
 .page-shell {
@@ -825,6 +874,16 @@ body {
   background: var(--accent-soft);
   border-left: 5px solid var(--accent);
   border-radius: 0 8px 8px 0;
+}
+.content-card h2.olympiad-h2 {
+  background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+  border-left: 5px solid #d97706;
+  color: #92400e;
+}
+:root[data-theme="dark"] .content-card h2.olympiad-h2 {
+  background: linear-gradient(90deg, #451a03 0%, #3b1c07 100%);
+  border-left-color: #f59e0b;
+  color: #fde68a;
 }
 .content-card h3 {
   margin: 1.55rem 0 0.6rem;
@@ -1074,6 +1133,18 @@ details > ol, details > ul { padding-left: 2.3rem; }
 .problem-card.essay {
   border-color: var(--accent-border);
   background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 44px);
+}
+.problem-card.olympiad {
+  border: 1.8px solid #f59e0b;
+  background: linear-gradient(180deg, #fffbeb 0%, var(--surface) 52px);
+}
+:root[data-theme="dark"] .problem-card.olympiad {
+  border-color: #d97706;
+  background: linear-gradient(180deg, rgba(180, 83, 9, 0.24) 0%, var(--surface) 56px);
+}
+.problem-card.olympiad .prob-num {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fff;
 }
 .prob-head { margin: 0 0 0.55rem; font-size: 1.02rem; }
 .prob-num {
@@ -1378,6 +1449,21 @@ WEB_JS = r"""(function () {
     });
     renderStamp();
   }
+
+  // 오답노트 미해결 개수 배지 실시간 갱신
+  function syncWrongBadge() {
+    let cnt = 0;
+    try {
+      const m = JSON.parse(localStorage.getItem("kr_math_wrong_v1") || "{}");
+      cnt = Object.keys(m).filter(function (k) { return m[k] && !m[k].solved; }).length;
+    } catch (_e) {}
+    document.querySelectorAll("[data-wrong-count]").forEach(function (el) {
+      el.textContent = String(cnt);
+      el.classList.toggle("is-zero", cnt === 0);
+    });
+  }
+  syncWrongBadge();
+  window.addEventListener("storage", syncWrongBadge);
 })();
 """
 
@@ -1625,6 +1711,11 @@ h2 {{
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }}
+h2.olympiad-h2 {{
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}}
 h3 {{
   font-size: 10.8pt;
   color: {theme_color};
@@ -1858,6 +1949,14 @@ summary {{
 .problem-card.essay {{
   border-color: {theme_color};
 }}
+.problem-card.olympiad {{
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}}
+.problem-card.olympiad .prob-num {{
+  background: #b45309;
+  color: #ffffff;
+}}
 .prob-head {{ margin: 0 0 4pt; font-size: 10.2pt; }}
 .prob-num {{
   display: inline-block;
@@ -1919,7 +2018,7 @@ BOOK_META = {
         "color": "#2563eb",
         "soft": "#eff6ff",
         "pill": "blue",
-        "desc": "글과 그림만 읽어도 원리가 쏙쏙 이해되는 자기주도 예습 개념서",
+        "desc": "글과 그림만 읽어도 원리가 쏙쏙 이해되는 자기주도 예습 개념서 (심화·경시 비법 포함)",
     },
     "workbook": {
         "ko": "연습 문제집",
@@ -1928,7 +2027,7 @@ BOOK_META = {
         "color": "#059669",
         "soft": "#ecfdf5",
         "pill": "green",
-        "desc": "기초 다지기(32점) · 응용 키우기(36점) · 서술형 도전하기(32점) 3단계 연습 문제집",
+        "desc": "기초(32점) · 응용(36점) · 서술형(32점) + 심화·경시 도전(보너스 20점) 4단계 연습 문제집",
     },
     "solution": {
         "ko": "정답과 해설",
@@ -1937,7 +2036,7 @@ BOOK_META = {
         "color": "#7c3aed",
         "soft": "#f5f3ff",
         "pill": "purple",
-        "desc": "빠른 채점표, 단계별 상세 풀이, 서술형 채점 기준표가 모두 담긴 해설지",
+        "desc": "빠른 채점표, 단계별 상세 풀이, 서술형 채점 기준표 및 심화·경시 풀이가 담긴 해설지",
     },
 }
 
@@ -1970,6 +2069,57 @@ def render_web_unit_page(
     cur_suffix = "" if kind == "concept" else ("_문제" if kind == "workbook" else "_해설")
     pdf_href = f"../../인쇄용_교재/{meta['dir']}/{unit.num}_{unit.slug}{cur_suffix}.pdf"
     sibling_links.append(f'<a class="tab-link pdf-link" href="{pdf_href}" target="_blank" rel="noopener">📄 인쇄용 PDF</a>')
+    sibling_links.append('<a class="tab-link wrong-nav-btn" href="../../../wrong_notes.html">📒 오답노트 <span class="wrong-count-pill is-zero" data-wrong-count>0</span></a>')
+
+    # 웹 문제집 자동 채점 데이터 & 위젯 주입
+    unit_quiz_key = f"{sem.folder_name}:{unit.num}"
+    has_quiz = kind == "workbook" and unit_quiz_key in QUIZ_BANK
+    quiz_head_css = '\n  <link rel="stylesheet" href="../../../assets/quiz.css" />' if has_quiz else ""
+    quiz_top_banner = ""
+    quiz_bottom_panel = ""
+    quiz_scripts = ""
+    if has_quiz:
+        quiz_payload = {
+            "semFolder": sem.folder_name,
+            "semLabel": sem.label,
+            "unitNum": unit.num,
+            "unitName": unit.display_name,
+            "conceptHref": f"./{sem.folder_name}/html/개념서/{unit.num}_{unit.slug}.html",
+            "workbookHref": f"./{sem.folder_name}/html/문제집/{unit.num}_{unit.slug}_문제.html",
+            "questions": QUIZ_BANK[unit_quiz_key],
+        }
+        quiz_json = json.dumps(quiz_payload, ensure_ascii=False).replace("</", "<\\/")
+        quiz_top_banner = (
+            '<div class="quiz-top-banner" role="region" aria-label="자동 채점 안내">'
+            '<div class="quiz-top-info">'
+            '<span>⚡ <strong>태블릿·노트북 자동 채점</strong>: 답을 입력하거나 눌러 바로 채점해 보세요! 틀린 문제는 <strong>오답노트</strong>에 자동 저장됩니다.</span>'
+            '</div>'
+            '<div class="quiz-top-actions">'
+            '<span id="quiz-live-progress" class="quiz-mini-pill">맞힌 문항: 0 / 20</span>'
+            '<a class="quiz-mini-pill" href="../../../wrong_notes.html" style="text-decoration:none;">📒 오답노트 (<span data-wrong-count>0</span>)</a>'
+            '</div>'
+            '</div>'
+        )
+        quiz_bottom_panel = (
+            '<section class="quiz-submit-panel" aria-label="단원 전체 채점">'
+            '<div class="quiz-submit-row">'
+            '<div>'
+            '<p class="quiz-submit-title">📝 문제를 다 풀었나요? 한 번에 자동 채점해 보세요!</p>'
+            '<p class="quiz-submit-sub">기본 100점 + 심화·경시 보너스 20점 자동 계산 · 틀린 문제는 오답노트에 자동 저장</p>'
+            '</div>'
+            '<div class="quiz-submit-btns">'
+            '<button id="quiz-grade-all" class="quiz-grade-all-btn" type="button">✅ 전체 채점하기</button>'
+            '<button id="quiz-reset-all" class="q-btn" type="button">🔄 답 지우고 다시 풀기</button>'
+            '<a class="q-btn warn" href="../../../wrong_notes.html" style="text-decoration:none;">📒 오답노트 보기 (<span data-wrong-count>0</span>)</a>'
+            '</div>'
+            '</div>'
+            '<div id="quiz-score-card" class="quiz-score-card" aria-live="polite"></div>'
+            '</section>'
+        )
+        quiz_scripts = (
+            f'\n  <script id="quiz-data" type="application/json">{quiz_json}</script>'
+            '\n  <script src="../../../assets/quiz.js"></script>'
+        )
 
     # 사이드바 목차
     toc_items = "\n".join(
@@ -2005,7 +2155,7 @@ def render_web_unit_page(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html.escape(title)} | 초등 {html.escape(sem.label)} 수학</title>
   <link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg" />
-  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="../assets/style.css" />{quiz_head_css}
 </head>
 <body class="{meta['theme_cls']}" data-recent-href="{html.escape(recent_href)}" data-recent-label="{html.escape(sem.label)}" data-recent-title="{html.escape(recent_title)}">
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -2038,14 +2188,17 @@ def render_web_unit_page(
       </ul>
       <div class="sidebar-links">
         <a class="pill-btn {meta['pill']}" href="../index.html">📚 {html.escape(sem.label)} 전체 보기</a>
+        <a class="pill-btn" href="../../../wrong_notes.html" style="border-color:#f59e0b; background:#fffbeb; color:#b45309;">📒 오답노트 (<span data-wrong-count>0</span>)</a>
         <a class="pill-btn red" href="{pdf_href}" target="_blank" rel="noopener">📄 이 단원 인쇄용 PDF</a>
       </div>
     </aside>
 
     <main id="main-content" class="content-card">
+      {quiz_top_banner}
       <article>
         {body_html}
       </article>
+      {quiz_bottom_panel}
       <div class="complete-stamp-box">
         <p>🎉 <strong>{int(unit.num)}단원 {html.escape(unit.display_name)} ({meta['ko']})</strong> 공부를 마쳤나요? 도장을 찍어 진도를 기록해 보세요!</p>
         <button class="complete-stamp-btn" type="button" data-unit-stamp="{html.escape(stamp_key)}" aria-pressed="false">○ 학습 완료 도장 찍기</button>
@@ -2059,7 +2212,7 @@ def render_web_unit_page(
   <footer class="site-footer">
     2022 개정 교육과정 기준 · 초등학교 {html.escape(sem.label)} 수학 스스로 학습 교재
   </footer>
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js"></script>{quiz_scripts}
 </body>
 </html>
 """
@@ -2132,6 +2285,7 @@ def render_semester_dashboard(sem: SemesterData) -> str:
         <span class="book-badge">{html.escape(sem.label)}</span>
       </nav>
       <div class="toolbar">
+        <a class="tab-link wrong-nav-btn" href="../../wrong_notes.html">📒 오답노트 <span class="wrong-count-pill is-zero" data-wrong-count>0</span></a>
         <button class="tool-btn" type="button" data-action="font-dec">가-</button>
         <button class="tool-btn" type="button" data-action="font-reset">가</button>
         <button class="tool-btn" type="button" data-action="font-inc">가+</button>
@@ -2246,6 +2400,7 @@ def render_root_portal(semesters: List[SemesterData]) -> str:
           <div class="u-head">
             <div class="u-badges">
               <span class="sem-pill {pill_cls}">{sem.grade}-{sem.term} · {int(u.num)}단원</span>
+              <span class="u-score-pill" data-unit-score="{html.escape(sem.folder_name)}:{u.num}" style="display:none;"></span>
               <span class="u-master-tag">🏆 마스터!</span>
             </div>
             <span class="u-code">{html.escape(u.curriculum_note)}</span>
@@ -2286,6 +2441,7 @@ def render_root_portal(semesters: List[SemesterData]) -> str:
         </span>
       </a>
       <div class="header-tools" role="toolbar" aria-label="화면 설정 및 안내">
+        <a class="icon-btn wrong-btn" href="./wrong_notes.html">📒 오답노트 <span class="wrong-count-pill is-zero" data-wrong-count>0</span></a>
         <button class="icon-btn accent" type="button" data-action="open-install">📱 태블릿에 앱 추가</button>
         <button class="icon-btn" type="button" data-action="font-dec" aria-label="글자 작게">가-</button>
         <button class="icon-btn" type="button" data-action="font-reset" aria-label="기본 글자 크기">가</button>
@@ -2302,7 +2458,7 @@ def render_root_portal(semesters: List[SemesterData]) -> str:
           <span class="hero-kicker">2022 개정 교육과정 (2026년 5·6학년 전면 적용)</span>
           <h1>글과 그림으로 혼자 이해하는<br />초등학교 수학 교재실</h1>
           <p class="hero-desc">
-            태블릿·노트북에서 바로 읽는 <strong>웹 HTML 교재</strong>와 가정에서 출력하는 <strong>A4 인쇄용 PDF 교재</strong>를 단원별로 한곳에 모았습니다.
+            개념서(심화·경시 비법 포함)부터 <strong>태블릿 자동 채점 문제집 · 오답노트</strong>, 가정용 <strong>A4 인쇄용 PDF 교재</strong>까지 한곳에 모았습니다.
           </p>
         </div>
         <div class="progress-widget" aria-live="polite">
@@ -2393,9 +2549,105 @@ def render_root_portal(semesters: List[SemesterData]) -> str:
   </dialog>
 
   <footer class="portal-footer">
-    2022 개정 교육과정 기준 · 한국 초등학교 수학 자기주도 학습 교재실 (학습 도장과 최근 본 단원은 현재 기기 브라우저에 자동 저장됩니다)
+    2022 개정 교육과정 기준 · 한국 초등학교 수학 자기주도 학습 교재실 (학습 도장과 최근 본 단원, 자동 채점 점수와 오답노트는 현재 기기 브라우저에 자동 저장됩니다)
   </footer>
   <script src="./assets/portal.js"></script>
+</body>
+</html>
+"""
+
+
+def render_wrong_notes_page(semesters: List[SemesterData]) -> str:
+    sem_options = ['<option value="all">전체 학기</option>'] + [
+        f'<option value="{html.escape(s.folder_name)}">{html.escape(s.label)}</option>'
+        for s in semesters
+    ]
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b45309" />
+  <title>나의 오답노트 — 초등 수학 스스로 교실</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./assets/portal.css" />
+  <link rel="stylesheet" href="./assets/quiz.css" />
+</head>
+<body class="wrong-notes-page">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
+  <header class="portal-header">
+    <div class="header-inner">
+      <a class="logo-wrap" href="./index.html">
+        <img class="logo-icon" src="./assets/icon.svg" alt="" width="40" height="40" />
+        <span class="logo-text">
+          <span class="logo-title">초등 수학 스스로 교실</span>
+          <span class="logo-sub">📒 나만의 맞춤 오답노트 &amp; 재도전 교실</span>
+        </span>
+      </a>
+      <div class="header-tools" role="toolbar" aria-label="화면 설정 및 이동">
+        <a class="icon-btn accent" href="./index.html" style="text-decoration:none;">🏠 전체 교재실</a>
+        <button class="icon-btn" type="button" data-action="font-dec" aria-label="글자 작게">가-</button>
+        <button class="icon-btn" type="button" data-action="font-reset" aria-label="기본 글자 크기">가</button>
+        <button class="icon-btn" type="button" data-action="font-inc" aria-label="글자 크게">가+</button>
+        <button class="icon-btn" type="button" data-action="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="portal-main">
+    <section class="wn-hero">
+      <div>
+        <span class="hero-kicker">틀린 문제를 다시 풀면 내 실력이 쑥쑥!</span>
+        <h1>📒 나의 수학 오답노트</h1>
+        <p>단원 문제집에서 틀리거나 헷갈렸던 문제가 자동으로 모입니다. 손글씨 풀이장으로 다시 풀고 맞히면 「복습 완료」로 이동해요!</p>
+      </div>
+      <div class="wn-stats" aria-live="polite">
+        <div class="wn-stat-box">
+          <span id="wn-stat-active" class="wn-stat-num">0</span>
+          <span class="wn-stat-lbl">복습할 오답</span>
+        </div>
+        <div class="wn-stat-box">
+          <span id="wn-stat-solved" class="wn-stat-num">0</span>
+          <span class="wn-stat-lbl">복습 완료</span>
+        </div>
+        <div class="wn-stat-box">
+          <span id="wn-stat-total" class="wn-stat-num">0</span>
+          <span class="wn-stat-lbl">누적 오답</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wn-controls">
+      <div class="semester-tabs" role="tablist" aria-label="오답 상태 필터">
+        <button id="wn-tab-active" class="sem-tab active" type="button" role="tab" aria-selected="true" data-wn-tab="active">📌 아직 못 푼 오답 (0)</button>
+        <button id="wn-tab-solved" class="sem-tab" type="button" role="tab" aria-selected="false" data-wn-tab="solved">🏆 복습 완료 (0)</button>
+        <button id="wn-tab-all" class="sem-tab" type="button" role="tab" aria-selected="false" data-wn-tab="all">전체 (0)</button>
+      </div>
+      <div class="wn-filter-group">
+        <select id="wn-sem-filter" class="wn-select" aria-label="학기 선택">
+          {"".join(sem_options)}
+        </select>
+        <select id="wn-step-filter" class="wn-select" aria-label="난이도 선택">
+          <option value="all">전체 단계</option>
+          <option value="기초">STEP 1 · 기초</option>
+          <option value="응용">STEP 2 · 응용</option>
+          <option value="서술형">STEP 3 · 서술형</option>
+          <option value="심화·경시">STEP 4 · 심화·경시</option>
+        </select>
+        <button id="wn-print-btn" class="icon-btn" type="button">🖨️ 오답노트 인쇄하기</button>
+        <button id="wn-clear-solved" class="icon-btn" type="button">🧹 복습 완료 비우기</button>
+      </div>
+    </div>
+
+    <section id="wn-list" class="wn-list" aria-live="polite"></section>
+  </main>
+
+  <footer class="portal-footer">
+    오답 기록은 현재 기기 브라우저에 자동 저장됩니다 · 🖨️ 인쇄 버튼으로 나만의 A4 오답 시험지를 출력할 수도 있어요!
+  </footer>
+  <script src="./assets/portal.js"></script>
+  <script src="./assets/quiz.js"></script>
 </body>
 </html>
 """
@@ -2521,7 +2773,7 @@ def html_to_pdf(browser: pathlib.Path, html_path: pathlib.Path, pdf_path: pathli
             f"--print-to-pdf={str(pdf_path.resolve())}",
             html_path.resolve().as_uri(),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
         ok = pdf_path.exists() and pdf_path.stat().st_size > 1000 and pdf_path.read_bytes()[:5] == b"%PDF-"
         err = res.stderr.strip() if not ok else ""
         return pdf_path, ok, err
@@ -2629,9 +2881,13 @@ def build_all(skip_pdf: bool = False) -> int:
             comp_pdf_out = print_root / f"{out_stem}.pdf"
             pdf_jobs.append((comp_html_out, comp_pdf_out))
 
-    # 최상위 포털 index.html 생성
+    # 최상위 포털 index.html 및 전용 오답노트 wrong_notes.html 생성
     root_html = render_root_portal(semesters)
     (ROOT / "index.html").write_text(root_html, encoding="utf-8")
+    html_count += 1
+
+    wrong_html = render_wrong_notes_page(semesters)
+    (ROOT / "wrong_notes.html").write_text(wrong_html, encoding="utf-8")
     html_count += 1
 
     print(f"\n[HTML 완료] 웹 HTML {html_count}개 + 인쇄용 HTML {len(pdf_jobs)}개 생성")

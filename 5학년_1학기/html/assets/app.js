@@ -73,4 +73,19 @@
     });
     renderStamp();
   }
+
+  // 오답노트 미해결 개수 배지 실시간 갱신
+  function syncWrongBadge() {
+    let cnt = 0;
+    try {
+      const m = JSON.parse(localStorage.getItem("kr_math_wrong_v1") || "{}");
+      cnt = Object.keys(m).filter(function (k) { return m[k] && !m[k].solved; }).length;
+    } catch (_e) {}
+    document.querySelectorAll("[data-wrong-count]").forEach(function (el) {
+      el.textContent = String(cnt);
+      el.classList.toggle("is-zero", cnt === 0);
+    });
+  }
+  syncWrongBadge();
+  window.addEventListener("storage", syncWrongBadge);
 })();

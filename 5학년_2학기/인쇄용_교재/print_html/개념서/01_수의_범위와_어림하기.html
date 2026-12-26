@@ -231,6 +231,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #2563eb;
@@ -463,6 +468,14 @@ summary {
 }
 .problem-card.essay {
   border-color: #2563eb;
+}
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
 }
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
@@ -713,7 +726,53 @@ summary {
 </ol>
 </details>
 <hr/>
-<h2 id="sec-9">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-9">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>경시대회에서는 "어림한 값"을 먼저 알려 주고, <strong>원래 어떤 수였는지 거꾸로 범위(최댓값·최솟값)를 추론</strong>하는 문제가 단골로 출제됩니다!</p>
+<h3 id="sec-10">비법 ① 올림·버림·반올림의 역추적 범위표 (예: <strong>천의 자리까지</strong> 어림해 <span class="math-inline">3,000</span>이 된 수)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">어림 방법</th>
+<th style="text-align:left">원래 수의 범위 (<code>이상·초과·이하·미만</code>)</th>
+<th style="text-align:center">자연수 기준 최솟값 ~ 최댓값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>올림</strong>해 <span class="math-inline">3,000</span></td>
+<td style="text-align:left"><strong><span class="math-inline">2,000</span> 초과 <span class="math-inline">3,000</span> 이하</strong></td>
+<td style="text-align:center"><span class="math-inline">2,001sim3,000</span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>버림</strong>해 <span class="math-inline">3,000</span></td>
+<td style="text-align:left"><strong><span class="math-inline">3,000</span> 이상 <span class="math-inline">4,000</span> 미만</strong></td>
+<td style="text-align:center"><span class="math-inline">3,000sim3,999</span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>반올림</strong>해 <span class="math-inline">3,000</span></td>
+<td style="text-align:left"><strong><span class="math-inline">2,500</span> 이상 <span class="math-inline">3,500</span> 미만</strong></td>
+<td style="text-align:center"><span class="math-inline">2,500sim3,499</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>⭐ 기억 팁:</strong>
+<ul>
+<li><strong>올림</strong>은 기준에서 <strong>아래쪽</strong>에 있던 수들이 올라온 것! (<code>2,000</code>은 그대로 <code>2,000</code>이라 미포함 → <code>초과</code>!)</li>
+<li><strong>버림</strong>은 기준에서 <strong>위쪽</strong>에 있던 수들이 내려온 것! (<code>4,000</code>은 그대로 <code>4,000</code>이라 미포함 → <code>미만</code>!)</li>
+<li><strong>반올림</strong>은 기준을 중심으로 <strong>양쪽 절반씩</strong> (<code>-500</code> 이상, <code>+500</code> 미만)!</li>
+<li><em>(주의! 만약 <strong>백의 자리까지</strong> 반올림해 <span class="math-inline">3,000</span>이라면, 십의 자리에서 반올림한 것이므로 <span class="math-inline">2,950</span> 이상 <span class="math-inline">3,050</span> 미만, 즉 자연수는 <span class="math-inline">2,950sim3,049</span>가 됩니다!)</em></li>
+</ul>
+</li>
+</ul>
+<h3 id="sec-11">비법 ② 두 가지 어림 조건이 겹치는 수 찾기 (수직선 교집합!)</h3>
+<ul>
+<li>조건 ①: 백의 자리까지 올림하면 <span class="math-inline">400</span> → 자연수 <span class="math-inline">301sim400</span></li>
+<li>조건 ②: 십의 자리까지 반올림하면 <span class="math-inline">310</span> → 자연수 <span class="math-inline">305sim314</span></li>
+<li>두 조건을 <strong>모두 만족하는 겹치는 범위</strong>는? → <strong><span class="math-inline">305sim314</span></strong> (모두 <span class="math-inline">10</span>개)!</li>
+</ul>
+<hr/>
+<h2 id="sec-12">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -751,7 +810,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-10">5. 다음 단원과의 연결</h2>
+<h2 id="sec-13">5. 다음 단원과의 연결</h2>
 <p>수의 범위와 어림을 잘 익히면 계산 결과가 대충 얼마쯤 나올지 미리 <strong>어림(검산)</strong>하는 힘이 생겨요!
 이제 5학년 1학기에서 열심히 배운 약분 실력을 멋지게 써먹을 <strong>2단원: 분수의 곱셈</strong>으로 넘어가 볼까요?</p>
 

@@ -231,6 +231,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #7c3aed;
@@ -464,6 +469,14 @@ summary {
 .problem-card.essay {
   border-color: #7c3aed;
 }
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
+}
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
   display: inline-block;
@@ -620,6 +633,16 @@ summary {
 <td style="text-align:center">서술</td>
 <td style="text-align:center">8점</td>
 <td style="text-align:left"><span class="math-inline">38</span>개</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>19</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">60</span></td>
+<td style="text-align:center"><strong>20</strong></td>
+<td style="text-align:center">심화</td>
+<td style="text-align:center">10점★</td>
+<td style="text-align:left"><span class="math-inline">23</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -789,6 +812,22 @@ summary {
 </ul>
 </li>
 <li><strong>채점 기준 (8점):</strong> "공배수 + 2" 원리 파악(3점) / 공배수 나열 후 조건(<span class="math-inline">30<span class="mop">&lt;</span><span class="mtext">수</span><span class="mop">&lt;</span>50</span>) 적용(3점) / 정답 <span class="math-inline">38</span>개(2점)</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="sec-6">STEP 4. ★ 심화·경시 도전하기 <em>(보너스 각 10점)</em></h3>
+<ul>
+<li><strong>19번 — 정답: <span class="math-inline">60</span></strong>
+<ul>
+<li><code>(두 수의 곱) = (최대공약수) × (최소공배수)</code>이므로 <span class="math-inline"><span class="mtext">최소공배수</span><span class="mop">=</span>360<span class="mop">÷</span>6<span class="mop">=</span>60</span>.</li>
+</ul>
+</li>
+<li><strong>20번 — 정답: <span class="math-inline">23</span></strong>
+<ul>
+<li><span class="math-inline">6</span>으로 나누어 <span class="math-inline">5</span>가 남으면 <strong><span class="math-inline">1</span> 부족</strong>, <span class="math-inline">8</span>로 나누어 <span class="math-inline">7</span>이 남으면 <strong><span class="math-inline">1</span> 부족</strong>합니다.</li>
+<li><span class="math-inline">6</span>과 <span class="math-inline">8</span>의 최소공배수는 <span class="math-inline">24</span>이므로 가장 작은 두 자리 자연수는 <span class="math-inline">24<span class="mop">−</span>1<span class="mop">=</span>23</span>.</li>
+<li><em>(검산: <span class="math-inline">23<span class="mop">÷</span>6<span class="mop">=</span>3<span class="mop">⋯</span>5</span>, <span class="math-inline">23<span class="mop">÷</span>8<span class="mop">=</span>2<span class="mop">⋯</span>7</span> ✅)</em></li>
 </ul>
 </li>
 </ul>

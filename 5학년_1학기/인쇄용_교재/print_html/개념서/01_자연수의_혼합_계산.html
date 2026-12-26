@@ -231,6 +231,11 @@ h2 {
   border-radius: 0 5pt 5pt 0;
   break-after: avoid;
 }
+h2.olympiad-h2 {
+  background: #fffbeb;
+  border-left: 4.5pt solid #d97706;
+  color: #92400e;
+}
 h3 {
   font-size: 10.8pt;
   color: #2563eb;
@@ -463,6 +468,14 @@ summary {
 }
 .problem-card.essay {
   border-color: #2563eb;
+}
+.problem-card.olympiad {
+  border: 1.3pt solid #d97706;
+  background: #fffdf5;
+}
+.problem-card.olympiad .prob-num {
+  background: #b45309;
+  color: #ffffff;
 }
 .prob-head { margin: 0 0 4pt; font-size: 10.2pt; }
 .prob-num {
@@ -1003,7 +1016,60 @@ summary {
 </ol>
 </details>
 <hr/>
-<h2 id="sec-12">4. 단원 핵심 한눈에 정리</h2>
+<h2 class="olympiad-h2" id="sec-12">★ 한 걸음 더! 심화·경시 비법</h2>
+<p>기본 계산 순서를 완벽히 익혔다면, 이제 <strong>경시대회나 심화 문제집에 단골로 나오는 3가지 고급 풀이 비법</strong>을 만나 볼까요? 원리는 방금 배운 혼합 계산 규칙과 똑같답니다!</p>
+<h3 id="sec-13">비법 ① 처음 보는 '약속 기호(★, ◎)' 문제 정복하기</h3>
+<p>경시대회에서는 수학 교과서에 없는 새로운 기호를 문제 속에서 약속해 놓고 계산하라고 자주 출제합니다. 당황하지 말고 <strong>약속된 자리에 숫자를 그대로 대입</strong>한 뒤 혼합 계산 규칙대로 풀면 됩니다!</p>
+<ul>
+<li><strong>예제:</strong> 두 수 <span class="math-inline">a</span>, <span class="math-inline">b</span>에 대하여 <span class="math-inline">a<span class="mtext"> ★ </span>b<span class="mop">=</span>(a<span class="mop">+</span>b)<span class="mop">×</span>2<span class="mop">−</span>a</span>라고 약속할 때, <span class="math-inline">(5<span class="mtext"> ★ </span>3)<span class="mtext"> ★ </span>2</span>를 구해 봅시다.
+<ol>
+<li><strong>괄호 안부터 (<code>5 ★ 3</code>):</strong> <span class="math-inline">a<span class="mop">=</span>5</span>, <span class="math-inline">b<span class="mop">=</span>3</span>을 약속 식에 그대로 넣습니다.
+<div class="math-display">(5<span class="mop">+</span>3)<span class="mop">×</span>2<span class="mop">−</span>5<span class="mop">=</span>8<span class="mop">×</span>2<span class="mop">−</span>5<span class="mop">=</span>16<span class="mop">−</span>5<span class="mop">=</span>11</div></li>
+<li><strong>남은 계산 (<code>11 ★ 2</code>):</strong> 이제 <span class="math-inline">a<span class="mop">=</span>11</span>, <span class="math-inline">b<span class="mop">=</span>2</span>를 넣습니다.
+<div class="math-display">(11<span class="mop">+</span>2)<span class="mop">×</span>2<span class="mop">−</span>11<span class="mop">=</span>13<span class="mop">×</span>2<span class="mop">−</span>11<span class="mop">=</span>26<span class="mop">−</span>11<span class="mop">=</span><strong class="mbold">15</strong></div></li>
+</ol>
+</li>
+</ul>
+<h3 id="sec-14">비법 ② 복잡한 식의 빈칸 <code>□</code> 찾기 — '거꾸로 화살표 역산법'</h3>
+<p><span class="math-inline"><span class="msym">□</span></span>가 괄호 깊숙이 들어 있을 때는, <strong>계산 순서의 정반대 방향</strong>으로 부호를 거꾸로(<code>+ ↔ -</code>, <code>× ↔ ÷</code>) 돌려가며 풀면 100% 실수하지 않아요!</p>
+<ul>
+<li><strong>예제:</strong> <span class="math-inline">((<span class="msym">□</span><span class="mop">+</span>5)<span class="mop">×</span>3<span class="mop">−</span>6)<span class="mop">÷</span>4<span class="mop">=</span>9</span>일 때, <span class="math-inline"><span class="msym">□</span></span>를 구해 봅시다.</li>
+</ul>
+<figure class="figure-box">
+<svg aria-label="네모에 +5, ×3, -6, ÷4를 거쳐 9가 되는 정방향 화살표와 반대로 ×4, +6, ÷3, -5로 되돌아가 네모=9를 구하는 역산 도식" height="118" role="img" viewbox="0 0 540 124" width="520">
+<g font-size="14" font-weight="bold" text-anchor="middle">
+<rect fill="#dbeafe" height="32" rx="8" stroke="#2563eb" stroke-width="2" width="46" x="16" y="18"></rect><text fill="#1d4ed8" x="39" y="39">□</text>
+<rect fill="#f8fafc" height="32" rx="8" stroke="#94a3b8" stroke-width="1.5" width="46" x="132" y="18"></rect><text fill="#475569" x="155" y="39">14</text>
+<rect fill="#f8fafc" height="32" rx="8" stroke="#94a3b8" stroke-width="1.5" width="46" x="248" y="18"></rect><text fill="#475569" x="271" y="39">42</text>
+<rect fill="#f8fafc" height="32" rx="8" stroke="#94a3b8" stroke-width="1.5" width="46" x="364" y="18"></rect><text fill="#475569" x="387" y="39">36</text>
+<rect fill="#dcfce7" height="32" rx="8" stroke="#059669" stroke-width="2" width="46" x="480" y="18"></rect><text fill="#047857" x="503" y="39">9</text>
+</g>
+<g fill="#2563eb" font-size="11.5" font-weight="bold" stroke="#2563eb" stroke-width="1.8" text-anchor="middle">
+<line x1="66" x2="124" y1="34" y2="34"></line><polygon points="128,34 120,29 120,39"></polygon><text stroke="none" x="95" y="25">+ 5</text>
+<line x1="182" x2="240" y1="34" y2="34"></line><polygon points="244,34 236,29 236,39"></polygon><text stroke="none" x="211" y="25">× 3</text>
+<line x1="298" x2="356" y1="34" y2="34"></line><polygon points="360,34 352,29 352,39"></polygon><text stroke="none" x="327" y="25">− 6</text>
+<line x1="414" x2="472" y1="34" y2="34"></line><polygon points="476,34 468,29 468,39"></polygon><text stroke="none" x="443" y="25">÷ 4</text>
+</g>
+<g fill="#dc2626" font-size="11.5" font-weight="bold" stroke="#dc2626" stroke-width="1.8" text-anchor="middle">
+<path d="M 480 62 Q 443 86 414 62" fill="none"></path><polygon points="410,60 419,61 414,68"></polygon><text stroke="none" x="445" y="92">거꾸로 × 4</text>
+<path d="M 364 62 Q 327 86 298 62" fill="none"></path><polygon points="294,60 303,61 298,68"></polygon><text stroke="none" x="329" y="92">거꾸로 + 6</text>
+<path d="M 248 62 Q 211 86 182 62" fill="none"></path><polygon points="178,60 187,61 182,68"></polygon><text stroke="none" x="213" y="92">거꾸로 ÷ 3</text>
+<path d="M 132 62 Q 95 86 66 62" fill="none"></path><polygon points="62,60 71,61 66,68"></polygon><text stroke="none" x="97" y="92">거꾸로 − 5</text>
+</g>
+<text fill="#b91c1c" font-size="12.5" font-weight="bold" text-anchor="middle" x="270" y="116">오른쪽 9에서 왼쪽으로 되감기: 9 → 36 → 42 → 14 → □ = 9 !</text>
+</svg>
+</figure>
+<h3 id="sec-15">비법 ③ 괄호로 가장 큰 값 · 가장 작은 값 만들기</h3>
+<ul>
+<li>곱셈(<code>×</code>) 양쪽에 <strong>큰 수들이 뭉치도록</strong> 덧셈을 괄호로 묶으면 결과가 크게 커집니다!
+<ul>
+<li>예: <span class="math-inline">2<span class="mop">+</span>3<span class="mop">×</span>4<span class="mop">+</span>5</span> → 괄호 없으면 <span class="math-inline">19</span>, 양쪽 덧셈을 묶어 <span class="math-inline">(2<span class="mop">+</span>3)<span class="mop">×</span>(4<span class="mop">+</span>5)<span class="mop">=</span>5<span class="mop">×</span>9<span class="mop">=</span><strong class="mbold">45</strong></span>!</li>
+</ul>
+</li>
+<li>반대로 <strong>나눗셈(<code>÷</code>) 뒤</strong>나 <strong>뺄셈(<code>-</code>) 뒤</strong>를 괄호로 크게 묶으면 결과가 아주 작아집니다!</li>
+</ul>
+<hr/>
+<h2 id="sec-16">4. 단원 핵심 한눈에 정리</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -1046,7 +1112,7 @@ summary {
 </tbody>
 </table></div>
 <hr/>
-<h2 id="sec-13">5. 다음 단원과의 연결</h2>
+<h2 id="sec-17">5. 다음 단원과의 연결</h2>
 <p>1단원에서 계산 순서를 탄탄하게 익혔나요?
 특히 <strong>"괄호 안을 먼저 계산한다"</strong>는 약속은 6단원에서 배우는 <strong>사다리꼴의 넓이 공식</strong> <span class="math-inline">(<span class="mtext">윗변</span><span class="mop">+</span><span class="mtext">아랫변</span>)<span class="mop">×</span><span class="mtext">높이</span><span class="mop">÷</span>2</span>를 계산할 때 아주 중요하게 쓰입니다!</p>
 <p>이제 <strong>2단원: 약수와 배수</strong>로 넘어가 볼까요? 5학년 1학기에서 가장 중요한 분수 계산의 열쇠가 바로 2단원에 숨어 있답니다!</p>
